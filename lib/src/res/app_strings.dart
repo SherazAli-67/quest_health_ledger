@@ -1,0 +1,1 @@
+const appTitle = 'QUEST Health Ledger App';
