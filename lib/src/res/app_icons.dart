@@ -1,7 +1,9 @@
 class AppIcons {
+  static const splashBgImg = 'assets/images/pngs/splash_bg_img.png';
   static const icTimeRemaining = 'assets/images/pngs/ic_time_remaining.png';
   static const icLogoGrey = 'assets/images/pngs/u103.png';
   static const icLogoBlack = 'assets/images/pngs/u104.png';
   static const icPlusGrey = 'assets/images/pngs/u109.png';
   static const icPlusBlack = 'assets/images/pngs/u110.png';
+  static const icSnake = 'assets/images/pngs/u2727.png';
 }

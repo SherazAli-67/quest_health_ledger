@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/widgets/timer_main_page.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/timer_main_page.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_page.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
