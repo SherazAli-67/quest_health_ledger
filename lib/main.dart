@@ -13,7 +13,6 @@ void main() {
         ChangeNotifierProvider<FastingProvider>(
           create: (_) => FastingProvider(),
         ),
-
       ],
       child: const MyApp()));
 }
@@ -29,6 +28,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_)=> MainMenuTabChangeBloc())
       ],
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         title: appTitle,
         theme: AppTheme.darkTheme,
         home: const FastingLedgerPage()

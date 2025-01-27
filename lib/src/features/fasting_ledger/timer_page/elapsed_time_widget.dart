@@ -19,19 +19,18 @@ class ElapsedTimeWidget extends StatelessWidget{
           child: Image.asset(AppIcons.icTimeRemaining, height: 45),
         ),
         const SizedBox(height: 5),
-        const Text("Elapsed", style: AppTextStyles.headingTextStyle),
+         Text("Elapsed",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500)),
         currentFast != null && currentFast!.remainingTime > Duration.zero
             ? Text(
             '${elapsedTime.inHours}:${(elapsedTime.inMinutes % 60).toString().padLeft(2, '0')}:${(elapsedTime.inSeconds % 60).toString().padLeft(2, '0')}',
                 style: AppTextStyles.titleLargeTextStyle)
             : const Text("00:00:00", style: AppTextStyles.titleLargeTextStyle),
-        const Text("16:8 Fast", style: AppTextStyles.headingTextStyle),
+         Text("16:8 Fast",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500)),
       ],
     );
   }
 
   Duration get elapsedTime {
-
     final DateTime now = DateTime.now();
     return now.difference(currentFast!.startDateTime);
   }

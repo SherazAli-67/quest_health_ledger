@@ -42,7 +42,7 @@ class EndFast extends StatelessWidget{
                       ),
                       ElevatedButton(
                         onPressed: (){
-                          Navigator.pop(context, false);
+                          Navigator.pop(context, true);
                         },
                         style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red[800],

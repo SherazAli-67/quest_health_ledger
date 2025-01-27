@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:quest_health_ledger/src/bloc_cubit/main_menu_bloc/main_menu_bloc.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/graph/graph_page.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/widgets/ledger_page.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger/ledger_page/ledger_page.dart';
 import 'package:quest_health_ledger/src/features/main_menu_page.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
+import 'package:quest_health_ledger/src/res/app_icons.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 
 class FastingLedgerPage extends StatelessWidget{
@@ -23,7 +25,7 @@ class FastingLedgerPage extends StatelessWidget{
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("QUEST*", style: AppTextStyles.headingTextStyle),
-                  Text("FASTING LEDGER", style: TextStyle(fontSize: 24),)
+                  Text("FASTING LEDGER", style: TextStyle(fontSize: 24, color: Colors.white),)
                 ],
               ),
               const SizedBox(height: 10,),
@@ -31,36 +33,63 @@ class FastingLedgerPage extends StatelessWidget{
                   builder: (_, state) {
                     return Container(
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(5),
+                          borderRadius: BorderRadius.circular(8),
                           color: AppColors.primaryBgColor
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Expanded(
-                            child: _buildTabWidget(
-                                selectedTabIndex: state.tabIndex,
-                                tabIndex: 0,
-                                title: "Timer",
-                                onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 0))
+                      child: IntrinsicHeight(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Expanded(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: _buildTabWidget(
+                                        selectedTabIndex: state.tabIndex,
+                                        tabIndex: 0,
+                                        title: "Timer",
+                                        onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 0))
+                                    ),
+                                  ),
+                                  if(state.tabIndex == 2)
+                                    SvgPicture.asset(AppIcons.icVerticalDivider, height: 45,),
+                                ],
+                              ),
                             ),
-                          ),
-                          Expanded(
-                              child: _buildTabWidget(
-                                  selectedTabIndex: state.tabIndex,
-                                  tabIndex: 1,
-                                  title: "Ledger",
-                                  onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 1))
-                              )),
-                          Expanded(
-                              child: _buildTabWidget(
-                                  selectedTabIndex: state.tabIndex,
-                                  tabIndex: 2,
-                                  title: "Graph",
-                                  onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 2))
 
-                              ))
-                        ],
+                            Expanded(
+                                child: _buildTabWidget(
+                                    selectedTabIndex: state.tabIndex,
+                                    tabIndex: 1,
+                                    title: "Ledger",
+                                    onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 1))
+                                )),
+
+                            Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    if(state.tabIndex == 0)
+                                      SvgPicture.asset(
+                                        AppIcons.icVerticalDivider,
+                                        height: 45,
+                                        colorFilter: const ColorFilter.mode(
+                                            Colors.white, BlendMode.srcIn),
+                                      ),
+                                    Expanded(
+                                      child: _buildTabWidget(
+                                          selectedTabIndex: state.tabIndex,
+                                          tabIndex: 2,
+                                          title: "Graph",
+                                          onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 2))
+
+                                      ),
+                                    ),
+                          ],
+                                ))
+                          ],
+                        ),
                       ),
                     );
                   }
@@ -128,7 +157,8 @@ class FastingLedgerPage extends StatelessWidget{
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(6),
+        padding: const EdgeInsets.all(5),
+        margin: const EdgeInsets.all(5),
         decoration: isSelected ? _buildSelectedBoxDecoration() : null,
         child:  Text(
           title,
@@ -141,7 +171,7 @@ class FastingLedgerPage extends StatelessWidget{
 
   BoxDecoration _buildSelectedBoxDecoration() {
     return BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
+        borderRadius: BorderRadius.circular(10),
         color: Colors.white
     );
   }

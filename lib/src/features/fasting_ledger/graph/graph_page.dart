@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/graph/graph_chart_widget.dart';
+import 'package:quest_health_ledger/src/models/fasting_data_model.dart';
+import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
+
+import '../../../models/fast_model.dart';
 
 class GraphPage extends StatefulWidget{
   const GraphPage({super.key});
@@ -14,6 +19,7 @@ class _GraphPageState extends State<GraphPage> {
   int selectedTabIndex = 0;
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<FastingProvider>(context);
     return SizedBox(
       width: double.infinity,
       child: Card(
@@ -63,7 +69,7 @@ class _GraphPageState extends State<GraphPage> {
               )),
               const Divider(),
               const SizedBox(height: 20,),
-              const Expanded(child: GraphChartWidget())
+               Expanded(child: GraphChartWidget(fastingData: prepareData(provider.completedFastList),))
             ],
           ),
         ),
@@ -91,5 +97,12 @@ class _GraphPageState extends State<GraphPage> {
         ),
       ),
     );
+  }
+
+  List<FastingData> prepareData(List<FastModel> fastingList) {
+    return fastingList.map((fast) {
+      final hours = fast.endDateTime.difference(fast.startDateTime).inMinutes.toDouble();
+      return FastingData(fast.startDateTime, hours);
+    }).toList();
   }
 }
