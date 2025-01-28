@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/timer_main_page.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger_page.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_page.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
-import 'package:quest_health_ledger/src/res/app_icons.dart';
 
 class MainMenuPage extends StatefulWidget{
   const MainMenuPage({super.key});
@@ -16,7 +15,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
   late PageController _pageController;
   final List<Widget> _pages = [
     const FoodLedgerPage(),
-    const TimerMainPage(),
+    const FastingLedgerPage(),
     const WeightLedger()
   ];
   int _currentIndex = 1;
@@ -38,53 +37,57 @@ class _MainMenuPageState extends State<MainMenuPage> {
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
-        itemCount:  _pages.length,
-        controller: _pageController,
-        onPageChanged: (index){
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        itemBuilder: (ctx, index){
-          return Column(
-            children: [
-              Expanded(child: _pages[index]),
-              // const Spacer(),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Image.asset(AppIcons.icLogoGrey, height: 25,),
-                    Row(
+    return Scaffold(
+      body: SafeArea(
+        child: PageView.builder(
+            itemCount:  _pages.length,
+            controller: _pageController,
+            onPageChanged: (index){
+              setState(() {
+                _currentIndex = index;
+              });
+            },
+            itemBuilder: (ctx, index){
+              return Column(
+                children: [
+                  Expanded(child: _pages[index]),
+                  // const Spacer(),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        _buildDotWidget(pageIndex: 0),
-                        const SizedBox(width: 5,),
-                        _buildDotWidget(pageIndex: 1),
-                        const SizedBox(width: 5,),
-                        _buildDotWidget(pageIndex: 2),
+                        Image.asset('assets/images/pngs/u104.png', height: 25,),
+                        Row(
+                          children: [
+                            _buildDotWidget(pageIndex: 0),
+                            const SizedBox(width: 10,),
+                            _buildDotWidget(pageIndex: 1),
+                            const SizedBox(width: 10,),
+                            _buildDotWidget(pageIndex: 2),
+                          ],
+                        ),
+                        const CircleAvatar(
+                          radius: 15,
+                          backgroundColor: AppColors.primaryBgColor,
+                          child: CircleAvatar(
+                            radius: 12,
+                            backgroundColor: Colors.black,
+                            child: CircleAvatar(
+                              radius: 9,
+                              backgroundColor: AppColors.primaryBgColor,
+                            ),
+                          ),
+        
+                        )
                       ],
                     ),
-                    const CircleAvatar(
-                      radius: 15,
-                      backgroundColor: AppColors.primaryBgColor,
-                      child: CircleAvatar(
-                        radius: 12,
-                        backgroundColor: Colors.black,
-                        child: CircleAvatar(
-                          radius: 9,
-                          backgroundColor: AppColors.primaryBgColor,
-                        ),
-                      ),
-
-                    )
-                  ],
-                ),
-              )
-            ],
-          );
-    });
+                  )
+                ],
+              );
+        }),
+      ),
+    );
   }
 
   Widget _buildDotWidget({required int pageIndex,}) {
@@ -98,10 +101,10 @@ class _MainMenuPageState extends State<MainMenuPage> {
         );
       },
       child: CircleAvatar(
-        radius: 10,
+        radius: 13,
         backgroundColor: _currentIndex == pageIndex
-            ? Colors.grey
-            : Colors.grey.withOpacity(0.2),
+            ? Colors.white
+            : AppColors.primaryBgColor,
       ),
     );
   }

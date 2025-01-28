@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../helpers/date_time_helper.dart';
 import '../../../models/fast_model.dart';
 import '../../../res/app_colors.dart';
@@ -34,7 +35,11 @@ class _LedgerItemWidgetState extends State<LedgerItemWidget> {
           // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(key, style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500),),
-            Image.asset(AppIcons.icTimeRemaining, height: 25,)
+            SvgPicture.asset(
+              AppIcons.icTimeRemaining,
+              height: 25,
+              colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+            )
           ],
         ),
       ),
@@ -55,7 +60,7 @@ class _LedgerItemWidgetState extends State<LedgerItemWidget> {
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                     color: AppColors.primaryBgColor,
-                    borderRadius: BorderRadius.circular(5)
+                    borderRadius: BorderRadius.circular(10)
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -43,7 +43,7 @@ dependencies:
   provider: ^6.1.2
   intl:
   shared_preferences:
-  percent_indicator: ^4.2.4
+#  percent_indicator: ^4.2.4
   modal_bottom_sheet: ^3.0.0
   syncfusion_flutter_charts: ^27.2.2
 

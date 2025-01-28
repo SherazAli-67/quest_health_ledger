@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/end_fast.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/elapsed_time_widget.dart';
@@ -11,6 +10,7 @@ import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
+import 'package:quest_health_ledger/src/widgets/custom_circular_progress_indicator.dart';
 import 'dart:math';
 
 class TimerMainPage extends StatefulWidget {
@@ -39,8 +39,8 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
     _animation = Tween<double>(begin: 0.0, end: 1.0).animate(_controller);
     WidgetsBinding.instance.addPostFrameCallback((callBack){
       fastingProvider = Provider.of<FastingProvider>(context,listen: false);
-      Future.delayed(const Duration(seconds: 2)).then((_){
-       loadFast();
+      Future.delayed(const Duration(seconds: 1)).then((_){
+        loadFast();
       });
       debugPrint("Loading fast from timer page");
 
@@ -52,142 +52,143 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
     timer?.cancel();
     super.dispose();
   }
-
+  
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.only(bottom: 20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: AppColors.primaryBgColor,
-            ),
-            padding: const EdgeInsets.all(20),
-            child:  CircularPercentIndicator(
-              radius: 150.0,
-              lineWidth: 35.0,
-              percent: currentFast != null ? elapsedTimePercentage() : 0.0,
-              center: Center(
-                child: AnimatedBuilder(
-                  animation: _animation,
-                  builder: (context, child) {
-                    // Calculate rotation angle
-                    final angle = _animation.value * pi;
-                    final isFront = angle <= pi / 2; // Check which side is visible
-      
-                    return Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.identity()
-                        ..setEntry(3, 2, 0.001) // Perspective effect
-                        ..rotateY(angle), // Apply Y-axis rotation
-                      child: isFront
-                          ? FastingTimeWidget(toggleCard: _toggleCard, currentFast: currentFast,)
-                          : Transform(
-                          alignment: Alignment.center,
-                          transform: Matrix4.identity()..rotateY(pi),
-                          child: ElapsedTimeWidget(toggleCard: _toggleCard, currentFast: currentFast,)
-                      ),
-                    );
-                  },
-                ),
+    return Column(
+      children: [
+        Expanded(
+          child: Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: AppColors.primaryBgColor,
               ),
-              backgroundColor: Colors.white,
-              progressColor: Colors.blue.withOpacity(0.5),
-              circularStrokeCap: CircularStrokeCap.square,
-            ),
-          ),
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.only(bottom: 20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: AppColors.primaryBgColor,
-            ),
-            child:  IntrinsicHeight(
-              child: Row(
+              padding: const EdgeInsets.all(20),
+              child: Stack(
+                alignment: Alignment.center,
                 children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(15),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text("Start Time",
-                              style: AppTextStyles.headingTextStyle
-                                  .copyWith(fontWeight: FontWeight.w500, color: Colors.white)),
-                          const SizedBox(height: 2),
-                          currentFast != null
-                              ? Text(
-                                  DateFormat.jm()
-                                      .format(currentFast!.startDateTime),
-                            style: const TextStyle(fontSize: 30, color: Colors.white, fontWeight: FontWeight.w600),
-                                )
-                              : const Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text('- - ', style: AppTextStyles.headingTextStyle),
-                              Text(': ', style: AppTextStyles.headingTextStyle),
-                              Text('- -', style: AppTextStyles.headingTextStyle),
-                            ],
-                          ) ,
-                          Text("Today", style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500)),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const VerticalDivider(),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(15),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text("End Time",
-                              style: AppTextStyles.headingTextStyle.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.white)),
-                          currentFast != null
-                              ? Text(
-                            DateFormat.jm().format(currentFast!.endDateTime),
-                            style: const TextStyle(fontSize: 30, color: Colors.white, fontWeight: FontWeight.w600),
-                          )
-                              : const Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text('- - ', style: AppTextStyles.headingTextStyle),
-                              Text(': ', style: AppTextStyles.headingTextStyle),
-                              Text('- -', style: AppTextStyles.headingTextStyle),
-                            ],
+                  CustomCircularProgressIndicator(
+                    radius: 160,
+                    lineWidth: 40,
+                    percent: currentFast != null ? elapsedTimePercentage(): 0.0,
+                    backgroundColor: Colors.white,
+                    progressColor: AppColors.progressBlueColor,),
+                  Center(
+                    child: AnimatedBuilder(
+                      animation: _animation,
+                      builder: (context, child) {
+                        // Calculate rotation angle
+                        final angle = _animation.value * pi;
+                        final isFront = angle <= pi / 2; // Check which side is visible
+
+                        return Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.identity()
+                            ..setEntry(3, 2, 0.001) // Perspective effect
+                            ..rotateY(angle), // Apply Y-axis rotation
+                          child: isFront
+                              ? FastingTimeWidget(toggleCard: _toggleCard, currentFast: currentFast,)
+                              : Transform(
+                              alignment: Alignment.center,
+                              transform: Matrix4.identity()..rotateY(pi),
+                              child: ElapsedTimeWidget(toggleCard: _toggleCard, currentFast: currentFast,)
                           ),
-                          const SizedBox(height: 2),
-                          Text("Tomorrow", style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500, color: Colors.white)),
-                        ],
-                      ),
+                        );
+                      },
+                    ),)
+                ],
+              )
+
+          ),
+        ),
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: AppColors.primaryBgColor,
+          ),
+          child:  IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text("Start Time",
+                            style: TextStyle(fontSize: 20, color: Colors.white)),
+                        const SizedBox(height: 2),
+                        currentFast != null
+                            ? Text(
+                          DateFormat.jm()
+                              .format(currentFast!.startDateTime),
+                          style: const TextStyle(fontSize: 30, color: Colors.white, fontWeight: FontWeight.w600),
+                        )
+                            : const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('- - ', style: AppTextStyles.headingTextStyle),
+                            Text(': ', style: AppTextStyles.headingTextStyle),
+                            Text('- -', style: AppTextStyles.headingTextStyle),
+                          ],
+                        ) ,
+                        const Text("Today", style: TextStyle(fontSize: 20, color: Colors.white)),
+                      ],
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(
-            height: 75,
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryBgColor,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
                 ),
-              ),
-              onPressed: currentFast != null ? ()=> endFast(isCancelled: true) : startNewFast,
-              child: Text(currentFast !=null ? 'END FAST' : 'Start Fasting', style: AppTextStyles.headingTextStyle),
+                const VerticalDivider(),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text("End Time", style: TextStyle(fontSize: 20, color: Colors.white)),
+                        currentFast != null
+                            ? Text(
+                          DateFormat.jm().format(currentFast!.endDateTime),
+                          style: const TextStyle(fontSize: 30,  fontWeight: FontWeight.w600),
+                        )
+                            : const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('- - ', style: AppTextStyles.headingTextStyle),
+                            Text(': ', style: AppTextStyles.headingTextStyle),
+                            Text('- -', style: AppTextStyles.headingTextStyle),
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        const Text("Tomorrow", style: TextStyle(fontSize: 20, color: Colors.white)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primaryBgColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 15)
+            ),
+            onPressed: currentFast != null ? ()=> endFast(isCancelled: true) : startNewFast,
+            child: Text(currentFast != null ? 'END FAST' : 'START FAST',
+                style: AppTextStyles.headingTextStyle
+                    .copyWith(fontWeight: FontWeight.w600)),
+          ),
+        ),
+      ],
     );
   }
 
@@ -206,7 +207,6 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
   /// Load FastModel from SharedPreferences
   Future<void> loadFast() async {
     final fastingList = fastingProvider.fastingList.where((fast)=> fast.status == 'running').toList();
-    debugPrint("Fasting list received: ${fastingList.length}");
     if (fastingList.isNotEmpty) {
       setState(()=> currentFast = fastingList.first);
       startTimer();
@@ -249,7 +249,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
   /// End the current fasting session
   Future<void> endFast({bool isCancelled = false}) async {
     if (currentFast != null) {
-    bool? isEnd =  await showCupertinoModalBottomSheet(
+    bool? isEnd =  await showMaterialModalBottomSheet(
         context: context,
         builder: (context) {
           return const EndFast();

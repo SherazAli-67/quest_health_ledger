@@ -14,6 +14,7 @@ class LedgerPage extends StatelessWidget{
   Widget build(BuildContext context) {
     final ledgerProvider = Provider.of<FastingProvider>(context);
     final fastingLedgerList = ledgerProvider.completedFastList;
+    fastingLedgerList.sort((a, b)=> b.endDateTime.compareTo(a.endDateTime));
     Map<String, List<FastModel>> groupedFasts = groupByMonth(fastingLedgerList);
 
     return groupedFasts.isEmpty ? const Center(child: Text("No Ledger Found",textAlign: TextAlign.center, style: AppTextStyles.headingTextStyle,),) : ListView.builder(

@@ -7,7 +7,7 @@ class EndFast extends StatelessWidget{
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return SizedBox(
-      height: size.height * 0.89, // Restrict height to 60%
+      height: size.height * 0.87, // Restrict height to 60%
       child: Scaffold(
 
         body: Stack(
@@ -15,8 +15,8 @@ class EndFast extends StatelessWidget{
           children: [
             Image.asset(AppIcons.icSnake),
             Container(
-              height:size.height * 0.89,
-              color: Colors.black87,
+              height:size.height * 0.87,
+              color: Colors.black.withOpacity(0.83),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -37,7 +37,7 @@ class EndFast extends StatelessWidget{
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)
                           ),
-                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 25)
+                          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25)
                         ), child: const Text("CANCEL",style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500, color: Colors.black),),
                       ),
                       ElevatedButton(
@@ -49,17 +49,17 @@ class EndFast extends StatelessWidget{
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10)
                             ),
-                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 25)
-                        ), child: const Text("END FAST",style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500, color: Colors.white),),
+                            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25)
+                        ), child: const Text("END FAST",style: TextStyle(fontSize: 25, fontWeight: FontWeight.w600, color: Colors.white),),
                       )
                     ],
                   ),
                 ],
               ),
             ),
-            const Positioned(
+             const Positioned(
                 bottom:40,
-                child: Text("ACME X LLCS"))
+                child: Text("ACME X LLCS", style:TextStyle( fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white),))
           ],
         )
       ),

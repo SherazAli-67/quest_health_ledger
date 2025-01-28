@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 
 import '../../../models/fast_model.dart';
@@ -16,15 +17,14 @@ class FastingTimeWidget extends StatelessWidget{
       children: [
         GestureDetector(
           onTap: toggleCard,
-          child: Image.asset(AppIcons.icTimeRemaining, height: 45,color: Colors.white,),
+          child: SvgPicture.asset(AppIcons.icToggle, height: 45, colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),),
         ),
-        const SizedBox(height: 5),
-        Text("Remaining", style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500)),
+        Text("Remaining", style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500, color: Colors.white)),
         currentFast != null ? Text(
             '${currentFast!.remainingTime.inHours}:${(currentFast!.remainingTime.inMinutes % 60).toString().padLeft(2, '0')}:${(currentFast!.remainingTime.inSeconds % 60).toString().padLeft(2, '0')}',
             style: AppTextStyles.titleLargeTextStyle) :
         const Text("16:00:00", style: AppTextStyles.titleLargeTextStyle),
-         Text("16:8 Fast",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500)),
+         Text("16:8 Fast",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500,  color: Colors.white)),
       ],
     );
   }

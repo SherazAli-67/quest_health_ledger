@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:quest_health_ledger/src/bloc_cubit/main_menu_bloc/main_menu_bloc.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/graph/graph_page.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/ledger_page/ledger_page.dart';
-import 'package:quest_health_ledger/src/features/main_menu_page.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/timer_main_page.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
@@ -14,121 +14,111 @@ class FastingLedgerPage extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.primaryColorBlack,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
-          child: Column(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
+      child: Column(
+        children: [
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-               const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("QUEST*", style: AppTextStyles.headingTextStyle),
-                  Text("FASTING LEDGER", style: TextStyle(fontSize: 24, color: Colors.white),)
-                ],
-              ),
-              const SizedBox(height: 10,),
-              BlocBuilder<MainMenuTabChangeBloc, MainMenuState>(
-                  builder: (_, state) {
-                    return Container(
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: AppColors.primaryBgColor
-                      ),
-                      child: IntrinsicHeight(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Expanded(
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: _buildTabWidget(
-                                        selectedTabIndex: state.tabIndex,
-                                        tabIndex: 0,
-                                        title: "Timer",
-                                        onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 0))
-                                    ),
-                                  ),
-                                  if(state.tabIndex == 2)
-                                    SvgPicture.asset(AppIcons.icVerticalDivider, height: 45,),
-                                ],
-                              ),
-                            ),
-
-                            Expanded(
-                                child: _buildTabWidget(
-                                    selectedTabIndex: state.tabIndex,
-                                    tabIndex: 1,
-                                    title: "Ledger",
-                                    onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 1))
-                                )),
-
-                            Expanded(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    if(state.tabIndex == 0)
-                                      SvgPicture.asset(
-                                        AppIcons.icVerticalDivider,
-                                        height: 45,
-                                        colorFilter: const ColorFilter.mode(
-                                            Colors.white, BlendMode.srcIn),
-                                      ),
-                                    Expanded(
-                                      child: _buildTabWidget(
-                                          selectedTabIndex: state.tabIndex,
-                                          tabIndex: 2,
-                                          title: "Graph",
-                                          onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 2))
-
-                                      ),
-                                    ),
-                          ],
-                                ))
-                          ],
-                        ),
-                      ),
-                    );
-                  }
-              ),
-              const SizedBox(height: 20,),
-              Expanded(
-                child: BlocBuilder<MainMenuTabChangeBloc, MainMenuState>(
-                  builder: (_, state) {
-                    return AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 600),
-                      transitionBuilder: (child, animation) {
-                        return AnimatedBuilder(
-                          animation: animation,
-                          child: child,
-                          builder: (context, child) {
-                            double value = animation.value;
-                            return Transform(
-                              transform: Matrix4.rotationY(value * 3.14159), // Rotate on Y-axis
-                              alignment: Alignment.center,
-                              child: value > 0.5
-                                  ? Transform(
-                                transform: Matrix4.rotationY(3.14159),
-                                alignment: Alignment.center,
-                                child: child,
-                              )
-                                  : child,
-                            );
-                          },
-                        );
-                      },
-                      child: _buildPage(state.tabIndex),
-                    );
-                  },
-                ),
-              ),
-
+              Text("QUEST*", style: AppTextStyles.headingTextStyle),
+              Text("FASTING LEDGER", style: TextStyle(fontSize: 24, color: Colors.white),)
             ],
           ),
-        ),
+          const SizedBox(height: 10,),
+          BlocBuilder<MainMenuTabChangeBloc, MainMenuState>(
+              builder: (_, state) {
+                return Container(
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: AppColors.primaryBgColor
+                  ),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: _buildTabWidget(
+                                    selectedTabIndex: state.tabIndex,
+                                    tabIndex: 0,
+                                    title: "Timer",
+                                    onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 0))
+                                ),
+                              ),
+                              if(state.tabIndex == 2)
+                                SvgPicture.asset(AppIcons.icVerticalDivider, height: 35,),
+                            ],
+                          ),
+                        ),
+
+                        Expanded(
+                            child: _buildTabWidget(
+                                selectedTabIndex: state.tabIndex,
+                                tabIndex: 1,
+                                title: "Ledger",
+                                onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 1))
+                            )),
+
+                        Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if(state.tabIndex == 0)
+                                  SvgPicture.asset(AppIcons.icVerticalDivider, height: 35,),
+                                Expanded(
+                                  child: _buildTabWidget(
+                                      selectedTabIndex: state.tabIndex,
+                                      tabIndex: 2,
+                                      title: "Graph",
+                                      onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 2))
+
+                                  ),
+                                ),
+                              ],
+                            ))
+                      ],
+                    ),
+                  ),
+                );
+              }
+          ),
+          const SizedBox(height: 10,),
+          Expanded(
+            child: BlocBuilder<MainMenuTabChangeBloc, MainMenuState>(
+              builder: (_, state) {
+                return AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 600),
+                  transitionBuilder: (child, animation) {
+                    return AnimatedBuilder(
+                      animation: animation,
+                      child: child,
+                      builder: (context, child) {
+                        double value = animation.value;
+                        return Transform(
+                          transform: Matrix4.rotationY(value * 3.14159), // Rotate on Y-axis
+                          alignment: Alignment.center,
+                          child: value > 0.5
+                              ? Transform(
+                            transform: Matrix4.rotationY(3.14159),
+                            alignment: Alignment.center,
+                            child: child,
+                          )
+                              : child,
+                        );
+                      },
+                    );
+                  },
+                  child: _buildPage(state.tabIndex),
+                );
+              },
+            ),
+          ),
+
+        ],
       ),
     );
   }
@@ -137,13 +127,13 @@ class FastingLedgerPage extends StatelessWidget{
   Widget _buildPage(int tabIndex) {
     switch (tabIndex) {
       case 0:
-        return const MainMenuPage(key: ValueKey(0));
+        return const TimerMainPage(key: ValueKey(0));
       case 1:
         return const LedgerPage(key: ValueKey(1));
       case 2:
         return const GraphPage(key: ValueKey(2));
       default:
-        return const MainMenuPage(key: ValueKey(0));
+        return const TimerMainPage(key: ValueKey(0));
     }
   }
 
@@ -157,13 +147,13 @@ class FastingLedgerPage extends StatelessWidget{
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(5),
+        padding: const EdgeInsets.all(4),
         margin: const EdgeInsets.all(5),
         decoration: isSelected ? _buildSelectedBoxDecoration() : null,
         child:  Text(
           title,
           textAlign: TextAlign.center,
-          style:  TextStyle(fontSize: 18, color: isSelected ? Colors.black : Colors.white),
+          style:  TextStyle(fontSize: 16, color: isSelected ? Colors.black : Colors.white),
         ),
       ),
     );
@@ -171,7 +161,7 @@ class FastingLedgerPage extends StatelessWidget{
 
   BoxDecoration _buildSelectedBoxDecoration() {
     return BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         color: Colors.white
     );
   }
