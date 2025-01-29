@@ -6,12 +6,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class FastingProvider extends ChangeNotifier {
   static const String _fastingKey = 'fastingList';
+  static const String _startingTimeKey = 'fastStartingTime';
+  static const String _endingTimeKey = 'fastEndingTime';
 
   List<FastModel> _fastingList = [];
+  String _startingTime = '';
+  String _endingTime = '';
   List<FastModel> get fastingList => _fastingList;
+  String get startingTime => _startingTime;
+  String get endingTime => _endingTime;
 
   FastingProvider() {
     _loadFastingList();
+    _loadStartEndTime();
   }
 
   Future<void> _loadFastingList() async {
@@ -26,6 +33,14 @@ class FastingProvider extends ChangeNotifier {
     }
   }
 
+  void _loadStartEndTime() async{
+    final prefs = await SharedPreferences.getInstance();
+    _startingTime =  prefs.getString(_startingTimeKey) ?? '';
+    _endingTime =  prefs.getString(_endingTimeKey) ?? '';
+    debugPrint("Start time found: $_startingTime, Ending Time: $_endingTime");
+    notifyListeners();
+  }
+
   Future<void> addToFastingList(FastModel fastModel) async {
 
     _fastingList.add(fastModel);
@@ -37,7 +52,8 @@ class FastingProvider extends ChangeNotifier {
     // debugPrint("Updated the fasting: ${jsonEncode(encodedData)}");
     await prefs.setString(_fastingKey, json.encode(encodedData));
   }
-  Future<void> removeScannedCode(FastModel fast) async {
+
+  Future<void> removeFast(FastModel fast) async {
     _fastingList.remove(fast);
     notifyListeners();
 
@@ -59,5 +75,25 @@ class FastingProvider extends ChangeNotifier {
 
   List<FastModel> get completedFastList {
     return fastingList.where((fast)=> fast.status != 'running').toList();
+  }
+
+  Future<void> setStartTime({required int hour, required int minutes, required String selectedPeriod}) async {
+    _startingTime = '$hour:$minutes:$selectedPeriod';
+    notifyListeners();
+
+
+    final prefs = await SharedPreferences.getInstance();
+    bool result = await prefs.setString(_startingTimeKey, _startingTime);
+    debugPrint("Start time set: $_startingTime, Result: $result");
+  }
+
+  Future<void> setEndTime({required int hour, required int minutes,  required String selectedPeriod}) async {
+    _endingTime = '$hour:$minutes:$selectedPeriod';
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    bool result = await prefs.setString(_endingTimeKey, _endingTime);
+
+    debugPrint("End time set: $_endingTime, Result: $result");
   }
 }

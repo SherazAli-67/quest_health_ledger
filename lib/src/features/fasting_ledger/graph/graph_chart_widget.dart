@@ -9,14 +9,26 @@ class GraphChartWidget extends StatelessWidget {
   final List<FastModel> fastingData;
   @override
   Widget build(BuildContext context) {
+
     return SfCartesianChart(
-      primaryXAxis:  DateTimeAxis(
+      primaryXAxis: DateTimeAxis(
         dateFormat: DateFormat.MMMd(),
+        majorGridLines: const MajorGridLines(width: 0), // Disable vertical grid lines
       ),
-      primaryYAxis: const NumericAxis(
-        minimum: 0,
-        maximum: 23,
+      primaryYAxis: NumericAxis(
+        minimum: 1,
+        maximum: 24,
         interval: 1,
+        majorGridLines: const MajorGridLines(
+          width: 1,
+          dashArray: <double>[5, 5], // Dotted lines for horizontal grid lines
+        ),
+        axisLabelFormatter: (AxisLabelRenderDetails details) {
+          if (details.value == 24) {
+            return ChartAxisLabel('-', const TextStyle(fontSize: 14)); // Custom label for the last item
+          }
+          return ChartAxisLabel(details.value.toInt().toString(), const TextStyle(fontSize: 12)); // Default label for other items
+        },
       ),
       series: <CartesianSeries<FastModel, DateTime>>[
         LineSeries<FastModel, DateTime>(

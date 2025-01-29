@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/end_fast.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/elapsed_time_widget.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/fasting_time_widget.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/start_end_time_page.dart';
 import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
@@ -111,64 +111,68 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
             color: AppColors.primaryBgColor,
           ),
           child:  IntrinsicHeight(
-            child: Row(
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(15),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text("Start Time",
-                            style: TextStyle(fontSize: 20, color: Colors.white)),
-                        const SizedBox(height: 2),
-                        currentFast != null
-                            ? Text(
-                          DateFormat.jm()
-                              .format(currentFast!.startDateTime),
-                          style: const TextStyle(fontSize: 30, color: Colors.white, fontWeight: FontWeight.w600),
-                        )
-                            : const Row(
+            child: Consumer<FastingProvider>(
+              builder: (context, fastingProvider, _) {
+                return Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(15),
+                        child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text('- - ', style: AppTextStyles.headingTextStyle),
-                            Text(': ', style: AppTextStyles.headingTextStyle),
-                            Text('- -', style: AppTextStyles.headingTextStyle),
-                          ],
-                        ) ,
-                        const Text("Today", style: TextStyle(fontSize: 20, color: Colors.white)),
-                      ],
-                    ),
-                  ),
-                ),
-                const VerticalDivider(),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(15),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text("End Time", style: TextStyle(fontSize: 20, color: Colors.white)),
-                        currentFast != null
-                            ? Text(
-                          DateFormat.jm().format(currentFast!.endDateTime),
-                          style: const TextStyle(fontSize: 30,  fontWeight: FontWeight.w600),
-                        )
-                            : const Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text('- - ', style: AppTextStyles.headingTextStyle),
-                            Text(': ', style: AppTextStyles.headingTextStyle),
-                            Text('- -', style: AppTextStyles.headingTextStyle),
+                            GestureDetector(onTap: ()=> onStartAndEndTimeTap(comingForStart: true), child: const Text("Start Time", style: TextStyle(fontSize: 20, color: Colors.white),)),
+                            // const Text("Start Time", style: TextStyle(fontSize: 20, color: Colors.white)),
+                            const SizedBox(height: 2),
+                            fastingProvider.startingTime.isNotEmpty
+                                ? Text(
+                              fastingProvider.startingTime,
+                              style: const TextStyle(fontSize: 30, color: Colors.white, fontWeight: FontWeight.w600),
+                            )
+                                : const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text('- - ', style: AppTextStyles.headingTextStyle),
+                                Text(': ', style: AppTextStyles.headingTextStyle),
+                                Text('- -', style: AppTextStyles.headingTextStyle),
+                              ],
+                            ),
+                            const SizedBox(height: 2),
+                            const Text("Today", style: TextStyle(fontSize: 20, color: Colors.white)),
                           ],
                         ),
-                        const SizedBox(height: 2),
-                        const Text("Tomorrow", style: TextStyle(fontSize: 20, color: Colors.white)),
-                      ],
+                      ),
                     ),
-                  ),
-                ),
-              ],
+                    const VerticalDivider(),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(15),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            GestureDetector(onTap: ()=> onStartAndEndTimeTap(comingForStart: false), child: const Text("End Time", style: TextStyle(fontSize: 20, color: Colors.white),)),
+                            fastingProvider.endingTime.isNotEmpty
+                                ? Text(
+                              fastingProvider.endingTime,
+                              style: const TextStyle(fontSize: 30,  fontWeight: FontWeight.w600),
+                            )
+                                : const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text('- - ', style: AppTextStyles.headingTextStyle),
+                                Text(': ', style: AppTextStyles.headingTextStyle),
+                                Text('- -', style: AppTextStyles.headingTextStyle),
+                              ],
+                            ),
+                            const SizedBox(height: 2),
+                            const Text("Tomorrow", style: TextStyle(fontSize: 20, color: Colors.white)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -289,5 +293,28 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
     // Ensure percentage is between 0 and 1
     percentageElapsed = percentageElapsed.clamp(0.0, 1.0);
     return percentageElapsed;
+  }
+
+  void onStartAndEndTimeTap({required bool comingForStart}) {
+    Navigator.push(
+      context,
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 600), // Adjust duration as needed
+        reverseTransitionDuration: const Duration(milliseconds: 600), // Ensures the same duration when popping
+        pageBuilder: (context, animation, secondaryAnimation) =>  StartEndTimePage(comingForStartTime: comingForStart,),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, -1), // Start from up
+              end: const Offset(0, 0),    // End at normal position
+            ).animate(CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeInOut, // Smooth transition
+            )),
+            child: child,
+          );
+        },
+      ),
+    );
   }
 }

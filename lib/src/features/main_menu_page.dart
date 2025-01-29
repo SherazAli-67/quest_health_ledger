@@ -42,6 +42,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
         child: PageView.builder(
             itemCount:  _pages.length,
             controller: _pageController,
+            physics: const NeverScrollableScrollPhysics(),
             onPageChanged: (index){
               setState(() {
                 _currentIndex = index;

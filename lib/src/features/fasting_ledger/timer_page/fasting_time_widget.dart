@@ -17,14 +17,15 @@ class FastingTimeWidget extends StatelessWidget{
       children: [
         GestureDetector(
           onTap: toggleCard,
-          child: SvgPicture.asset(AppIcons.icToggle, height: 45, colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),),
+          child: SvgPicture.asset(AppIcons.icToggle, height: 40, colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),),
         ),
         Text("Remaining", style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500, color: Colors.white)),
-        currentFast != null ? Text(
-            '${currentFast!.remainingTime.inHours}:${(currentFast!.remainingTime.inMinutes % 60).toString().padLeft(2, '0')}:${(currentFast!.remainingTime.inSeconds % 60).toString().padLeft(2, '0')}',
-            style: AppTextStyles.titleLargeTextStyle) :
-        const Text("16:00:00", style: AppTextStyles.titleLargeTextStyle),
-         Text("16:8 Fast",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500,  color: Colors.white)),
+        currentFast != null
+            ? Text(
+                '${currentFast!.remainingTime.inHours}:${(currentFast!.remainingTime.inMinutes % 60).toString().padLeft(2, '0')}:${(currentFast!.remainingTime.inSeconds % 60).toString().padLeft(2, '0')}',
+                style: AppTextStyles.titleLargeTextStyle)
+            : const Text("16:00:00", style: AppTextStyles.titleLargeTextStyle),
+        Text("16:8 Fast",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500,  color: Colors.white)),
       ],
     );
   }
