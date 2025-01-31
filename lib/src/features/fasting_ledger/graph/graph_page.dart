@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/graph/graph_chart_widget.dart';
-import 'package:quest_health_ledger/src/helpers/filter_graph_data_helper.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
@@ -18,6 +16,9 @@ class GraphPage extends StatefulWidget{
 
 class _GraphPageState extends State<GraphPage> {
   int selectedTabIndex = 0;
+  String? selectedDate;
+  String? selectedHours;
+
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<FastingProvider>(context);
@@ -104,10 +105,12 @@ class _GraphPageState extends State<GraphPage> {
                 ),
               ),
               const Divider(),
-              Row(
+              if(selectedDate != null && selectedHours != null)
+                Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(DateFormat('MMM d, yyyy').format(DateTime.now()), textAlign: TextAlign.center, style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
+
+                  Text(selectedDate!, textAlign: TextAlign.center, style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
                   const SizedBox(
                     width: 10,
                   ),
@@ -118,10 +121,10 @@ class _GraphPageState extends State<GraphPage> {
                   const SizedBox(
                     width: 10,
                   ),
-                  Text(FilterGraphDataHelper.calculateTotalFasting(provider.fastingList), textAlign: TextAlign.center,  style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
+                  Text(selectedHours!, textAlign: TextAlign.center,  style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
                 ],
               ),
-              Expanded(child: GraphChartWidget(fastingData: provider.completedFastList,))
+              Expanded(child: GraphChartWidget(fastingData: provider.completedFastList, trackedHours: trackedHours,))
             ],
           ),
         ),
@@ -156,5 +159,10 @@ class _GraphPageState extends State<GraphPage> {
     );
   }
 
+  void trackedHours(String date, String hours){
+    selectedDate = date;
+    selectedHours = hours;
+    setState(() {});
+  }
 
 }
