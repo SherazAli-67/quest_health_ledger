@@ -5,4 +5,5 @@ class AppColors {
   static const primaryBgColor = Color(0xff22262d);
   static const progressBlueColor = Color(0xff64d3ff);
   static const darkRedColor = Color(0xffbd2d2d);
+  static const dividerColor =  Color(0xff404040);
 }

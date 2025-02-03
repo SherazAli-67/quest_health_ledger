@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:quest_health_ledger/src/bloc_cubit/main_menu_bloc/main_menu_bloc.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/graph/graph_page.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/ledger_page/ledger_page.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/timer_main_page.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
-import 'package:quest_health_ledger/src/res/app_text_styles.dart';
+import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
+
+import '../bloc_cubit/fasting_ledger_tab_change/fasting_ledger_tab_change_bloc.dart';
 
 class FastingLedgerPage extends StatelessWidget{
   const FastingLedgerPage({super.key});
@@ -18,15 +19,9 @@ class FastingLedgerPage extends StatelessWidget{
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
       child: Column(
         children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("QUEST*", style: AppTextStyles.headingTextStyle),
-              Text("FASTING LEDGER", style: TextStyle(fontSize: 24, color: Colors.white),)
-            ],
-          ),
+          const TitleRowWidget(title: 'QUEST*', pageTitle: "FASTING LEDGER"),
           const SizedBox(height: 10,),
-          BlocBuilder<MainMenuTabChangeBloc, MainMenuState>(
+          BlocBuilder<FastingLedgerTabChangeBloc, FastingLedgerTabChangeState>(
               builder: (_, state) {
                 return Container(
                   decoration: BoxDecoration(
@@ -46,7 +41,7 @@ class FastingLedgerPage extends StatelessWidget{
                                     selectedTabIndex: state.tabIndex,
                                     tabIndex: 0,
                                     title: "Timer",
-                                    onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 0))
+                                    onTap: ()=> context.read<FastingLedgerTabChangeBloc>().add(TabChangeEvent(tabIndex: 0))
                                 ),
                               ),
                               if(state.tabIndex == 2)
@@ -60,7 +55,7 @@ class FastingLedgerPage extends StatelessWidget{
                                 selectedTabIndex: state.tabIndex,
                                 tabIndex: 1,
                                 title: "Ledger",
-                                onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 1))
+                                onTap: ()=> context.read<FastingLedgerTabChangeBloc>().add(TabChangeEvent(tabIndex: 1))
                             )),
 
                         Expanded(
@@ -74,7 +69,7 @@ class FastingLedgerPage extends StatelessWidget{
                                       selectedTabIndex: state.tabIndex,
                                       tabIndex: 2,
                                       title: "Graph",
-                                      onTap: ()=> context.read<MainMenuTabChangeBloc>().add(TabChangeEvent(tabIndex: 2))
+                                      onTap: ()=> context.read<FastingLedgerTabChangeBloc>().add(TabChangeEvent(tabIndex: 2))
 
                                   ),
                                 ),
@@ -88,7 +83,7 @@ class FastingLedgerPage extends StatelessWidget{
           ),
           const SizedBox(height: 10,),
           Expanded(
-            child: BlocBuilder<MainMenuTabChangeBloc, MainMenuState>(
+            child: BlocBuilder<FastingLedgerTabChangeBloc, FastingLedgerTabChangeState>(
               builder: (_, state) {
                 return AnimatedSwitcher(
                   duration: const Duration(milliseconds: 600),

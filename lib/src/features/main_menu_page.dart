@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger_page.dart';
-import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_page.dart';
+import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_main_menu.dart';
+import 'package:quest_health_ledger/src/features/food_ledger/widgets/add_food_page.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger.dart';
+import 'package:quest_health_ledger/src/helpers/page_open_helper.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
+import 'package:quest_health_ledger/src/res/app_icons.dart';
 
 class MainMenuPage extends StatefulWidget{
   const MainMenuPage({super.key});
@@ -14,7 +18,7 @@ class MainMenuPage extends StatefulWidget{
 class _MainMenuPageState extends State<MainMenuPage> {
   late PageController _pageController;
   final List<Widget> _pages = [
-    const FoodLedgerPage(),
+    const FoodLedgerMainMenu(),
     const FastingLedgerPage(),
     const WeightLedger()
   ];
@@ -42,7 +46,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
         child: PageView.builder(
             itemCount:  _pages.length,
             controller: _pageController,
-            physics: const NeverScrollableScrollPhysics(),
+            // physics: const NeverScrollableScrollPhysics(),
             onPageChanged: (index){
               setState(() {
                 _currentIndex = index;
@@ -68,7 +72,9 @@ class _MainMenuPageState extends State<MainMenuPage> {
                             _buildDotWidget(pageIndex: 2),
                           ],
                         ),
-                        const CircleAvatar(
+                       _currentIndex == 0 ? IconButton(onPressed: (){
+                         PageOpenHelper.openPageFromBottom(context: context, child: const AddFoodPage());
+                       }, icon: const Icon(Icons.add_rounded, color: Colors.white, size: 45,)) : const CircleAvatar(
                           radius: 15,
                           backgroundColor: AppColors.primaryBgColor,
                           child: CircleAvatar(
@@ -79,7 +85,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
                               backgroundColor: AppColors.primaryBgColor,
                             ),
                           ),
-        
+
                         )
                       ],
                     ),

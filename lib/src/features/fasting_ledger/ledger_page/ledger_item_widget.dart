@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/remove_ledger.dart';
+import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
+import 'package:quest_health_ledger/src/widgets/delete_entry_page.dart';
 import '../../../helpers/date_time_helper.dart';
+import '../../../helpers/page_open_helper.dart';
 import '../../../models/fast_model.dart';
 import '../../../res/app_colors.dart';
 import '../../../res/app_icons.dart';
@@ -68,27 +72,15 @@ class _LedgerItemWidgetState extends State<LedgerItemWidget> {
                     children: [
                       SlidableAction(
                         onPressed: (context) {
-                          Navigator.push(
-                            context,
-                            PageRouteBuilder(
-                              transitionDuration: const Duration(milliseconds: 600), // Adjust animation speed
-                              reverseTransitionDuration: const Duration(milliseconds: 600),
-                              pageBuilder: (context, animation, secondaryAnimation) =>  RemoveLedger(fast: fast,),
-                              transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                                const begin = Offset(0.0, 1.0); // Start from bottom
-                                const end = Offset.zero; // End at normal position
-                                const curve = Curves.easeInOut;
-
-                                var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
-                                var offsetAnimation = animation.drive(tween);
-
-                                return SlideTransition(
-                                  position: offsetAnimation,
-                                  child: child,
-                                );
-                              },
-                            ),
-                          );
+                          PageOpenHelper.openPageFromBottom(
+                              context: context,
+                              child: DeleteEntryPage(
+                                  title: "QUEST*",
+                                  subTitle: "ASTING LEDGER",
+                                  onConfirmTap: () {
+                                    context.read<FastingProvider>().removeFast(fast);
+                                    Navigator.pop(context, true);
+                                  }));
                         },
                         backgroundColor: AppColors.darkRedColor, // Red background
                         foregroundColor: Colors.white,

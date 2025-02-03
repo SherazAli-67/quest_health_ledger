@@ -8,4 +8,5 @@ class AppIcons {
   static const icSnake = 'assets/images/pngs/u2727.png';
   static const icVerticalDivider = 'assets/images/svgs/rectangle_20_u3450.svg';
   static const icToggle = 'assets/images/svgs/ic_toggle.svg';
+  static const icAdd  = 'assets/images/svgs/u5239.svg';
 }

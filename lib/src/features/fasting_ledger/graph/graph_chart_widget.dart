@@ -25,7 +25,7 @@ class _GraphChartWidgetState extends State<GraphChartWidget> {
       tooltipAlignment: ChartAlignment.center,
       lineWidth: 1.5,
       lineColor: Colors.white,
-      lineDashArray: [8, 8], // Dotted trackball line
+      lineDashArray: const [8, 8], // Dotted trackball line
       tooltipDisplayMode: TrackballDisplayMode.floatAllPoints,
       tooltipSettings: const InteractiveTooltip(
         enable: true,
