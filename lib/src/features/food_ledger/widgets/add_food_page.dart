@@ -138,7 +138,22 @@ class _AddFoodPageState extends State<AddFoodPage> {
                               borderRadius: BorderRadius.circular(5)
                           )
                       ),
-                      onPressed: (){}, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),
+                      onPressed: (){
+                        if(selectedFood != null){
+                          String number = _servicesCountController.text.replaceAll('x', '');
+                          if(number.isNotEmpty){
+                            int count = int.parse(number);
+                            FoodsModel food = FoodsModel(foodID: selectedFood!.foodID, foodName: selectedFood!.foodName, caloriesCount: (count * selectedFood!.caloriesCount), createdAt: DateTime.now());
+                            context.read<FoodsProvider>().addFoodToConsumption(food);
+                          }else{
+                            FoodsModel food = FoodsModel(foodID: selectedFood!.foodID, foodName: selectedFood!.foodName, caloriesCount:selectedFood!.caloriesCount, createdAt: DateTime.now());
+
+                            context.read<FoodsProvider>().addFoodToConsumption(food);
+                          }
+
+                          Navigator.pop(context, true);
+                        }
+                      }, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),
 
                 ],
               ),
@@ -182,8 +197,8 @@ class _AddFoodPageState extends State<AddFoodPage> {
                                                         title: "QUEST*",
                                                         subTitle: "ADD FOOD",
                                                         onConfirmTap: () {
-                                                          // foodsService.remo
-                                                          // Navigator.pop(context, true);
+                                                       /*   foodsService.addFoodToConsumption(food);
+                                                          Navigator.pop(context, true);*/
                                                         }));
                                               },
                                               backgroundColor: AppColors.darkRedColor, // Red background

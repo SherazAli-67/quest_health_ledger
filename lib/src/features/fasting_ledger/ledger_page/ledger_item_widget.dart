@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/remove_ledger.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/widgets/delete_entry_page.dart';

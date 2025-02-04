@@ -7,11 +7,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 class FoodsProvider extends ChangeNotifier{
 
   final String _questFoodsKey = 'questFoods';
+  final String _caloriesLimitKey = 'caloriesLimit';
+  final String _foodsConsumedKey = 'foodsConsumed';
 
-  final bool _areFoodsInitialized = false;
+
+  bool _areFoodsInitialized = false;
+  int? _caloriesLimit;
   List<FoodsModel> _myFoods = [];
-
   List<FoodsModel> get myFoods => _myFoods;
+
+  List<FoodsModel> _foodsConsumed = [];
+  List<FoodsModel> get foodsConsumed  => _foodsConsumed;
+
+  int? get caloriesLimit => _caloriesLimit;
 
   bool get areFoodsInitialized => _areFoodsInitialized;
   FoodsProvider(){
@@ -20,12 +28,15 @@ class FoodsProvider extends ChangeNotifier{
   void setFoodInitialized()async{
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
 
-    bool areFoodsInitialized = sharedPreferences.getBool(_questFoodsKey) ?? false;
-    if(!areFoodsInitialized){
+    final String? storedData = sharedPreferences.getString(_questFoodsKey);
+    _areFoodsInitialized = storedData != null;
+    if(!_areFoodsInitialized){
      await _initFoods();
-    }else{
-      _loadFoods();
     }
+
+    _loadFoods();
+    _initCaloriesLimit();
+    _initFoodsConsumed();
   }
 
   Future<void> _initFoods()async{
@@ -39,7 +50,7 @@ class FoodsProvider extends ChangeNotifier{
     await prefs.setString(_questFoodsKey, json.encode(encodedData));
   }
 
-  void _loadFoods() async{
+  Future<void> _loadFoods() async{
     final prefs = await SharedPreferences.getInstance();
     final String? storedData = prefs.getString(_questFoodsKey);
 
@@ -50,4 +61,49 @@ class FoodsProvider extends ChangeNotifier{
       notifyListeners();
     }
   }
+
+  Future<void> _initFoodsConsumed() async{
+    final prefs = await SharedPreferences.getInstance();
+    final String? storedData = prefs.getString(_foodsConsumedKey);
+
+    debugPrint("Stored data: $storedData");
+    if (storedData != null) {
+      final List<dynamic> decodedData = json.decode(storedData);
+      _foodsConsumed = decodedData.map((item) => FoodsModel.fromJson(item)).toList();
+      notifyListeners();
+    }
+  }
+
+  void _initCaloriesLimit() async{
+    final prefs = await SharedPreferences.getInstance();
+    _caloriesLimit = prefs.getInt(_caloriesLimitKey);
+    notifyListeners();
+  }
+
+  Future<void> setCaloriesLimit({required int limit})async{
+    _caloriesLimit = limit;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_caloriesLimitKey, limit);
+  }
+
+
+  Future<void> addFoodToConsumption(FoodsModel food) async {
+    _foodsConsumed.add(food);
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    final List<Map<String, dynamic>> encodedData = _foodsConsumed.map((code) => code.toJson()).toList();
+    await prefs.setString(_foodsConsumedKey, json.encode(encodedData));
+  }
+
+  Future<void> removeFoodToConsumption(FoodsModel food) async {
+    _foodsConsumed.remove(food);
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    final List<Map<String, dynamic>> encodedData = _foodsConsumed.map((code) => code.toJson()).toList();
+    await prefs.setString(_foodsConsumedKey, json.encode(encodedData));
+  }
+
 }

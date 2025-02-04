@@ -20,17 +20,22 @@ class AppData {
 
   static  List<FoodsModel> get getFoodsList {
     return [
-      FoodsModel(foodID: 1, foodName: "Espresso", caloriesCount: 50),
-      FoodsModel(foodID: 2, foodName: "Soda", caloriesCount: 85),
-      FoodsModel(foodID: 3, foodName: "Five Guys Burger", caloriesCount: 785),
-      FoodsModel(foodID: 4, foodName: "Taco", caloriesCount: 200),
-      FoodsModel(foodID: 1, foodName: "Steak", caloriesCount: 85),
-      FoodsModel(foodID: 2, foodName: "Salad", caloriesCount: 200),
-      FoodsModel(foodID: 3, foodName: "Egg", caloriesCount: 785),
+      FoodsModel(foodID: 1, foodName: "Espresso", caloriesCount: 50, createdAt: DateTime.now()),
+      FoodsModel(foodID: 2, foodName: "Soda", caloriesCount: 85, createdAt: DateTime.now()),
+      FoodsModel(foodID: 3, foodName: "Five Guys Burger", caloriesCount: 785, createdAt: DateTime.now()),
+      FoodsModel(foodID: 4, foodName: "Taco", caloriesCount: 200, createdAt: DateTime.now()),
+      FoodsModel(foodID: 1, foodName: "Steak", caloriesCount: 85, createdAt: DateTime.now()),
+      FoodsModel(foodID: 2, foodName: "Salad", caloriesCount: 200, createdAt: DateTime.now()),
+      FoodsModel(foodID: 3, foodName: "Egg", caloriesCount: 785, createdAt: DateTime.now()),
     ];
   }
 
-  static List<Map<String, dynamic>> ledgerList = [
+  static int getServingCount({required FoodsModel food}) {
+    FoodsModel foodFromDB = getFoodsList.firstWhere((dbFood)=> dbFood.foodName == food.foodName);
+    double result =  food.caloriesCount / foodFromDB.caloriesCount;
+    return result.ceil();
+  }
+/*  static List<Map<String, dynamic>> ledgerList = [
     {
       "date": DateTime(2024, 2, 1),
       "food": [
@@ -61,5 +66,5 @@ class AppData {
         FoodsModel(foodID: 3, foodName: "Five Guys Burger", caloriesCount: 785),
       ],
     },
-  ];
+  ];*/
 }

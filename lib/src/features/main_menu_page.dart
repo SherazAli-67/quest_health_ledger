@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger_page.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_main_menu.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/widgets/add_food_page.dart';
@@ -74,7 +73,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
                         ),
                        _currentIndex == 0 ? IconButton(onPressed: (){
                          PageOpenHelper.openPageFromBottom(context: context, child: const AddFoodPage());
-                       }, icon: const Icon(Icons.add_rounded, color: Colors.white, size: 45,)) : const CircleAvatar(
+                       }, icon: Image.asset(AppIcons.icAddDisabled, height: 45,)) : const CircleAvatar(
                           radius: 15,
                           backgroundColor: AppColors.primaryBgColor,
                           child: CircleAvatar(

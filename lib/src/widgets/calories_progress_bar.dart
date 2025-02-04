@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
+import 'package:quest_health_ledger/src/res/app_strings.dart';
 
 class CalorieProgressBar extends StatelessWidget {
   final int currentCalories;
   final int goalCalories;
-
+  final bool isEmpty;
   const CalorieProgressBar({
     super.key,
     required this.currentCalories,
     required this.goalCalories,
+    this.isEmpty = false
   });
 
   @override
@@ -17,6 +19,7 @@ class CalorieProgressBar extends StatelessWidget {
     double progress = (currentCalories / goalCalories).clamp(0.0, 1.0);
     double maxWidth = size.width*0.8; // Adjust as needed
 
+    bool isCompleted = currentCalories >= goalCalories;
     return Stack(
       children: [
         // Background Bar
@@ -36,27 +39,28 @@ class CalorieProgressBar extends StatelessWidget {
           width: maxWidth * progress,
           height: 40,
           decoration: BoxDecoration(
-            color: AppColors.progressBlueColor,
+            color: currentCalories >= goalCalories ? AppColors.colorRed : AppColors.progressBlueColor,
             borderRadius: BorderRadius.circular(99),
           ),
           alignment: Alignment.center,
           child: Text(
             "$currentCalories Cal",
-            style: const TextStyle(fontSize: 18, color: AppColors.primaryBgColor,),
+            style:  isCompleted ? TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white) : const TextStyle(fontSize: 18, color: AppColors.primaryBgColor,),
           ),
         ),
         // Total Calories Goal
-        Positioned(
-          right: 20,
-          top: 0,
-          bottom: 0,
-          child: Center(
-            child: Text(
-              "$goalCalories",
-              style: const TextStyle(fontSize: 18, color: AppColors.primaryBgColor,),
+        if(!isCompleted)
+          Positioned(
+            right: 20,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: Text(
+                isEmpty ? "" : "$goalCalories",
+                style: const TextStyle(fontSize: 18, color: AppColors.primaryBgColor,),
+              ),
             ),
           ),
-        ),
       ],
     );
   }
