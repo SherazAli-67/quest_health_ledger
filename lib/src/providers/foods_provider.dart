@@ -12,7 +12,7 @@ class FoodsProvider extends ChangeNotifier{
 
 
   bool _areFoodsInitialized = false;
-  int? _caloriesLimit;
+  int _caloriesLimit = 2000;
   List<FoodsModel> _myFoods = [];
   List<FoodsModel> get myFoods => _myFoods;
 
@@ -22,7 +22,7 @@ class FoodsProvider extends ChangeNotifier{
      return _foodsConsumed;
   }
 
-  int? get caloriesLimit => _caloriesLimit;
+  int get caloriesLimit => _caloriesLimit;
 
   bool get areFoodsInitialized => _areFoodsInitialized;
   FoodsProvider(){
@@ -78,7 +78,7 @@ class FoodsProvider extends ChangeNotifier{
 
   void _initCaloriesLimit() async{
     final prefs = await SharedPreferences.getInstance();
-    _caloriesLimit = prefs.getInt(_caloriesLimitKey);
+    _caloriesLimit = prefs.getInt(_caloriesLimitKey) ?? 2000;
     notifyListeners();
   }
 

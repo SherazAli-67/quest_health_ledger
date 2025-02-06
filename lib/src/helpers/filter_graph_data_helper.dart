@@ -1,3 +1,5 @@
+import 'package:quest_health_ledger/src/models/foods_model.dart';
+
 import '../models/fast_model.dart';
 
 class FilterGraphDataHelper{
@@ -33,4 +35,24 @@ class FilterGraphDataHelper{
 
     return '${totalDuration.inHours}:${totalDuration.inMinutes %60} Hrs';
   }
+
+  static List<FoodsModel> filterFoodByYear(List<FoodsModel> foods,) {
+    return foods.where((food) => food.createdAt.year == DateTime.now().year).toList();
+  }
+
+  static List<FoodsModel> filterFoodByMonth(List<FoodsModel> foods,) {
+    return foods.where((food) =>
+    food.createdAt.year == DateTime.now().year && food.createdAt.month == DateTime.now().month
+    ).toList();
+  }
+
+  static List<FoodsModel> filterFoodsByWeek(List<FoodsModel> fastingList, ) {
+    DateTime startOfWeek = DateTime.now();
+    DateTime endOfWeek = startOfWeek.add(const Duration(days: 6));
+    return fastingList.where((fast) =>
+    fast.createdAt.isAfter(startOfWeek.subtract(const Duration(days: 1))) &&
+        fast.createdAt.isBefore(endOfWeek.add(const Duration(days: 1)))
+    ).toList();
+  }
+
 }

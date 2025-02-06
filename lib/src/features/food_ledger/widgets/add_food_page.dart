@@ -143,8 +143,13 @@ class _AddFoodPageState extends State<AddFoodPage> {
                           String number = _servicesCountController.text.replaceAll('x', '');
                           if(number.isNotEmpty){
                             int count = int.parse(number);
-                            FoodsModel food = FoodsModel(foodID: selectedFood!.foodID, foodName: selectedFood!.foodName, caloriesCount: (count * selectedFood!.caloriesCount), createdAt: DateTime.now());
-                            context.read<FoodsProvider>().addFoodToConsumption(food);
+                                FoodsModel food = FoodsModel(
+                                    foodID: selectedFood!.foodID,
+                                    foodName: selectedFood!.foodName,
+                                    caloriesCount:
+                                        (count * selectedFood!.caloriesCount),
+                                    createdAt: DateTime.now());
+                                context.read<FoodsProvider>().addFoodToConsumption(food);
                           }else{
                             FoodsModel food = FoodsModel(foodID: selectedFood!.foodID, foodName: selectedFood!.foodName, caloriesCount:selectedFood!.caloriesCount, createdAt: DateTime.now());
 

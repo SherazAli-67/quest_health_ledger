@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/edit_food_page.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
@@ -22,16 +22,15 @@ class FoodLedgerItemWidget extends StatefulWidget{
 class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
   bool viewMore = false;
 
-  int caloriesCount = 0;
+  late FoodsProvider foodsProvider;
   @override
   void initState() {
-    for (var food in widget.foodsLedger) {
-      caloriesCount+= food.caloriesCount;
-    }
+
     super.initState();
   }
   @override
   Widget build(BuildContext context) {
+    foodsProvider = Provider.of<FoodsProvider>(context);
     return AnimatedCrossFade(firstChild: _buildCollapsedWidget(),
       secondChild: _buildExpandedWidget(),
       crossFadeState: viewMore ? CrossFadeState.showSecond : CrossFadeState.showFirst,
@@ -85,60 +84,57 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                 FoodsModel food = widget.foodsLedger[index];
                 return Column(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.all(5),
-                      child: Slidable(
-                        endActionPane: ActionPane(
-                          extentRatio: 0.3, // Adjust width
-                          motion: const BehindMotion(),
-                          children: [
-                            SlidableAction(
-                              onPressed: (context) {
-                                PageOpenHelper.openPageFromBottom(
-                                    context: context,
-                                    child:  EditFoodPage(food: food,));
-                              },
-                              backgroundColor: Colors.white, // Red background
-                              foregroundColor: Colors.black,
-                              icon: Icons.more_horiz_rounded, // Close (X) icon
-                              padding: EdgeInsets.zero, // Remove default padding
+                    Slidable(
+                      endActionPane: ActionPane(
+                        extentRatio: 0.35, // Adjust width
+                        motion: const BehindMotion(),
+                        children: [
+                          SlidableAction(
+                            onPressed: (context) {
+                              PageOpenHelper.openPageFromBottom(
+                                  context: context,
+                                  child:  EditFoodPage(food: food,));
+                            },
+                            backgroundColor: Colors.white, // Red background
+                            foregroundColor: Colors.black,
+                            icon: Icons.more_horiz_rounded, // Close (X) icon
+                            padding: EdgeInsets.zero, // Remove default padding
 
-                            ),
-                            SlidableAction(
-                              onPressed: (context) {
-                                PageOpenHelper.openPageFromBottom(
-                                    context: context,
-                                    child: DeleteEntryPage(
-                                        title: "QUEST*",
-                                        subTitle: "FOOD LEDGER",
-                                        onConfirmTap: () {
-                                           context.read<FoodsProvider>().removeFoodToConsumption(food);
-                                          Navigator.pop(context, true);
-                                        }));
-                              },
-                              backgroundColor: AppColors.colorRed, // Red background
-                              foregroundColor: Colors.white,
-                              icon: Icons.cancel_outlined, // Close (X) icon
-                              padding: EdgeInsets.zero, // Remove default padding
-
-                            ),
-
-                          ],
-                        ),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(food.foodName,
-                                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white,fontFamily: fontFamilyHelvetica)),
-                              Text(food.caloriesCount.toString(),
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.white,)),
-                            ],
                           ),
+                          SlidableAction(
+                            onPressed: (context) {
+                              PageOpenHelper.openPageFromBottom(
+                                  context: context,
+                                  child: DeleteEntryPage(
+                                      title: "QUEST*",
+                                      subTitle: "FOOD LEDGER",
+                                      onConfirmTap: () {
+                                        debugPrint("Delete tap");
+                                        foodsProvider.removeFoodToConsumption(food);
+                                      }));
+                            },
+                            backgroundColor: AppColors.colorRed, // Red background
+                            foregroundColor: Colors.white,
+                            icon: Icons.cancel_outlined, // Close (X) icon
+                            padding: EdgeInsets.zero, // Remove default padding
+
+                          ),
+
+                        ],
+                      ),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(food.foodName,
+                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white,fontFamily: fontFamilyHelvetica)),
+                            Text(food.caloriesCount.toString(),
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.white,)),
+                          ],
                         ),
                       ),
                     ),
@@ -161,5 +157,13 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
   bool isToday(DateTime date) {
     final now = DateTime.now();
     return date.year == now.year && date.month == now.month && date.day == now.day;
+  }
+
+  int get caloriesCount {
+    int caloriesCount = 0;
+    for (var food in widget.foodsLedger) {
+      caloriesCount+= food.caloriesCount;
+    }
+    return caloriesCount;
   }
 }

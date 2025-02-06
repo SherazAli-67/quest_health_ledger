@@ -22,8 +22,6 @@ class _FoodLedgerListPageState extends State<FoodLedgerListPage> {
         children: groupedFoods.entries.map((entry) {
           DateTime date = entry.key;
           List<FoodsModel> foodsOnDate = entry.value;
-
-
           return FoodLedgerItemWidget(dateTime: date, foodsLedger: foodsOnDate);
         }).toList(),
       );

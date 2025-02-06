@@ -56,8 +56,7 @@ class DeleteEntryPage extends StatelessWidget{
                     ElevatedButton(
                       onPressed: (){
                         onConfirmTap();
-                        // context.read<FastingProvider>().removeFast(fast);
-                        // Navigator.pop(context, true);
+                        Navigator.pop(context, false);
                       },
                       style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.red[800],

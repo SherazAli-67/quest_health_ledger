@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger_page.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_main_menu.dart';
@@ -25,6 +26,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
   @override
   void initState() {
     _pageController = PageController(initialPage: 1);
+
     super.initState();
   }
 
@@ -57,7 +59,50 @@ class _MainMenuPageState extends State<MainMenuPage> {
                   Expanded(child: _pages[index]),
                   // const Spacer(),
                   Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: AppBar(
+                      leading: Image.asset('assets/images/pngs/u104.png'),
+                      leadingWidth: 25,
+                      title: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _buildDotWidget(pageIndex: 0),
+                          const SizedBox(width: 10,),
+                          _buildDotWidget(pageIndex: 1),
+                          const SizedBox(width: 10,),
+                          _buildDotWidget(pageIndex: 2),
+                        ],
+                      ),
+                      centerTitle: true,
+                      actions: [
+                        _currentIndex == 0
+                            ? GestureDetector(
+                            onTap: () {
+                              PageOpenHelper.openPageFromBottom(
+                                  context: context,
+                                  child: const AddFoodPage());
+                            },
+                            child: Image.asset(
+                              AppIcons.icAddDisabled,
+                              height: 25,
+                            ))
+                            : const CircleAvatar(
+                          radius: 15,
+                          backgroundColor: AppColors.primaryBgColor,
+                          child: CircleAvatar(
+                            radius: 12,
+                            backgroundColor: Colors.black,
+                            child: CircleAvatar(
+                              radius: 9,
+                              backgroundColor: AppColors.primaryBgColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                  /*Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -71,24 +116,35 @@ class _MainMenuPageState extends State<MainMenuPage> {
                             _buildDotWidget(pageIndex: 2),
                           ],
                         ),
-                       _currentIndex == 0 ? IconButton(onPressed: (){
-                         PageOpenHelper.openPageFromBottom(context: context, child: const AddFoodPage());
-                       }, icon: Image.asset(AppIcons.icAddDisabled, height: 45,)) : const CircleAvatar(
-                          radius: 15,
-                          backgroundColor: AppColors.primaryBgColor,
-                          child: CircleAvatar(
-                            radius: 12,
-                            backgroundColor: Colors.black,
-                            child: CircleAvatar(
-                              radius: 9,
-                              backgroundColor: AppColors.primaryBgColor,
-                            ),
-                          ),
-
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8.0),
+                          child: _currentIndex == 0
+                              ? GestureDetector(
+                                  onTap: () {
+                                    PageOpenHelper.openPageFromBottom(
+                                        context: context,
+                                        child: const AddFoodPage());
+                                  },
+                                  child: Image.asset(
+                                    AppIcons.icAddDisabled,
+                                    height: 25,
+                                  ))
+                              : const CircleAvatar(
+                                  radius: 15,
+                                  backgroundColor: AppColors.primaryBgColor,
+                                  child: CircleAvatar(
+                                    radius: 12,
+                                    backgroundColor: Colors.black,
+                                    child: CircleAvatar(
+                                      radius: 9,
+                                      backgroundColor: AppColors.primaryBgColor,
+                                    ),
+                                  ),
+                                ),
                         )
                       ],
                     ),
-                  )
+                  )*/
                 ],
               );
         }),
@@ -107,7 +163,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
         );
       },
       child: CircleAvatar(
-        radius: 13,
+        radius: 10,
         backgroundColor: _currentIndex == pageIndex
             ? Colors.white
             : AppColors.primaryBgColor,

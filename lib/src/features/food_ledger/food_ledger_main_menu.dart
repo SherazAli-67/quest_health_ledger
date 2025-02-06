@@ -60,7 +60,7 @@ class _FoodLedgerMainMenuState extends State<FoodLedgerMainMenu> with TickerProv
               },
             ),),
           const SizedBox(height: 20,),
-          const Expanded(child:HorizontalScrollSwitcher())
+          const Expanded(child:FoodLedgerAnimatedTabs())
         ],
       ),
     );

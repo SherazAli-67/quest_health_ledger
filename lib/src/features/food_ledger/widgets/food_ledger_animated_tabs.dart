@@ -6,14 +6,14 @@ import 'package:quest_health_ledger/src/features/food_ledger/widgets/food_graph_
 
 import 'food_ledger_list_page.dart';
 
-class HorizontalScrollSwitcher extends StatefulWidget {
-  const HorizontalScrollSwitcher({super.key});
+class FoodLedgerAnimatedTabs extends StatefulWidget {
+  const FoodLedgerAnimatedTabs({super.key});
 
   @override
-  HorizontalScrollSwitcherState createState() => HorizontalScrollSwitcherState();
+  FoodLedgerAnimatedTabsState createState() => FoodLedgerAnimatedTabsState();
 }
 
-class HorizontalScrollSwitcherState extends State<HorizontalScrollSwitcher> with TickerProviderStateMixin{
+class FoodLedgerAnimatedTabsState extends State<FoodLedgerAnimatedTabs> with TickerProviderStateMixin{
   final PageController _pageController = PageController();
 
 
@@ -72,7 +72,7 @@ class HorizontalScrollSwitcherState extends State<HorizontalScrollSwitcher> with
                       : Transform(
                       alignment: Alignment.center,
                       transform: Matrix4.identity()..rotateY(pi),
-                      child: FoodGraphPage()
+                      child: const FoodGraphPage()
                   ),
                 );
               },
