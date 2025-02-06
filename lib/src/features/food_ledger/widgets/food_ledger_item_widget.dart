@@ -35,7 +35,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
     return AnimatedCrossFade(firstChild: _buildCollapsedWidget(),
       secondChild: _buildExpandedWidget(),
       crossFadeState: viewMore ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-      duration: const Duration(milliseconds: 400),);
+      duration: const Duration(milliseconds: 600),);
   }
 
   _buildCollapsedWidget() {
@@ -127,10 +127,6 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                         ),
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
-                          // decoration: BoxDecoration(
-                          //   color: AppColors.primaryBgColor, // Dark background color
-                          //   borderRadius: BorderRadius.circular(10),
-                          // ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [

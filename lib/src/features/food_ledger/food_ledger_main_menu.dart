@@ -2,8 +2,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/calories_remain_widget.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/daily_calories_limit_edit.dart';
-import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_tabs.dart';
+import 'package:quest_health_ledger/src/features/food_ledger/widgets/food_ledger_animated_tabs.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
+
 
 class FoodLedgerMainMenu extends StatefulWidget{
   const FoodLedgerMainMenu({super.key});
@@ -16,7 +17,7 @@ class _FoodLedgerMainMenuState extends State<FoodLedgerMainMenu> with TickerProv
 
   late AnimationController _controller;
   late Animation<double> _animation;
-  bool showElapsedTime = false;
+  bool _showDailyLimit = false;
 
   @override
   void initState() {
@@ -30,7 +31,7 @@ class _FoodLedgerMainMenuState extends State<FoodLedgerMainMenu> with TickerProv
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
       child: Column(
         children: [
           const TitleRowWidget(pageTitle: "FOOD LEDGER"),
@@ -59,20 +60,18 @@ class _FoodLedgerMainMenuState extends State<FoodLedgerMainMenu> with TickerProv
               },
             ),),
           const SizedBox(height: 20,),
-          const Expanded(child: FoodLedgerTabs())
+          const Expanded(child:HorizontalScrollSwitcher())
         ],
       ),
     );
   }
 
   void _toggleCard() {
-    if (showElapsedTime) {
+    if (_showDailyLimit) {
       _controller.forward(); // Animate forward to flip
     } else {
       _controller.reverse(); // Animate backward to flip back
     }
-    setState(() {
-      showElapsedTime = !showElapsedTime;
-    });
+    setState(() => _showDailyLimit = !_showDailyLimit);
   }
 }

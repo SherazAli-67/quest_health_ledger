@@ -39,7 +39,7 @@ dependencies:
   flutter_bloc: ^9.0.0
   flip_card: ^0.7.0
   flutter_svg: ^2.0.17
-  fl_chart: ^0.69.2
+  fl_chart: ^0.66.2
   provider: ^6.1.2
   intl:
   shared_preferences:

@@ -27,7 +27,7 @@ class FoodsModel {
       foodID: json['foodID'],
       foodName: json['foodName'],
       caloriesCount: json['caloriesCount'],
-      createdAt: json['createdAt'] != null ? DateTime.now() : DateTime.parse(json['createdAt']),
+      createdAt: json['createdAt'] == null ? DateTime.now() : DateTime.parse(json['createdAt']),
     );
   }
 }

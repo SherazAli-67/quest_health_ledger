@@ -17,7 +17,10 @@ class FoodsProvider extends ChangeNotifier{
   List<FoodsModel> get myFoods => _myFoods;
 
   List<FoodsModel> _foodsConsumed = [];
-  List<FoodsModel> get foodsConsumed  => _foodsConsumed;
+  List<FoodsModel> get foodsConsumed {
+     _foodsConsumed.sort((a, b)=> b.createdAt.compareTo(a.createdAt));
+     return _foodsConsumed;
+  }
 
   int? get caloriesLimit => _caloriesLimit;
 
@@ -66,7 +69,6 @@ class FoodsProvider extends ChangeNotifier{
     final prefs = await SharedPreferences.getInstance();
     final String? storedData = prefs.getString(_foodsConsumedKey);
 
-    debugPrint("Stored data: $storedData");
     if (storedData != null) {
       final List<dynamic> decodedData = json.decode(storedData);
       _foodsConsumed = decodedData.map((item) => FoodsModel.fromJson(item)).toList();
