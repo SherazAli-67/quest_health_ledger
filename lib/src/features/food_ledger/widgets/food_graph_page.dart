@@ -146,16 +146,16 @@ class _LineChartSampleState extends State<LineChartSample> {
                 labelStyle: const TextStyle(color: Colors.transparent, fontSize: 1),
                 axisLine: const AxisLine(width: 0),
                 tickPosition: TickPosition.inside,
-                plotBands: const <PlotBand>[
+                plotBands:  <PlotBand>[
                   PlotBand(
                     isVisible: true,
                     start: 1500,
                     end: 1500,
                     borderWidth: 1.5,
-                    dashArray: <double>[5, 5],
+                    dashArray: const <double>[5, 5],
                     borderColor: AppColors.dividerColor,
-                    text: '1500',
-                    textStyle: TextStyle(color: Colors.white, fontSize: 12),
+                    text: widget.caloriesLimit.toString(),
+                    textStyle: const TextStyle(color: Colors.white, fontSize: 12),
                     verticalTextAlignment: TextAnchor.start,
                     horizontalTextAlignment: TextAnchor.start,
                   ),

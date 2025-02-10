@@ -38,11 +38,8 @@ class _DailyCaloriesLimitEditState extends State<DailyCaloriesLimitEdit> {
       ),
       padding: const EdgeInsets.only(bottom: 20),
       child: Consumer<FoodsProvider>(builder: (ctx, foodProviderService, _){
-        int? limit = foodProviderService.caloriesLimit;
-        // debugPrint("Limit found: $limit");
-        if(limit != null){
-          _limitController.text = limit.toString();
-        }
+        int limit = foodProviderService.caloriesLimit;
+        _limitController.text = limit.toString();
         return Column(
           children: [
             Padding(

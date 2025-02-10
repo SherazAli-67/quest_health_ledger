@@ -5,6 +5,7 @@ import 'package:quest_health_ledger/src/bloc_cubit/food_ledger_tab_change/food_l
 import 'package:quest_health_ledger/src/features/main_menu_page.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
+import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/theme/app_theme.dart';
 
@@ -18,6 +19,9 @@ void main() {
         ),
         ChangeNotifierProvider<FoodsProvider>(
           create: (_) => FoodsProvider(),
+        ),
+        ChangeNotifierProvider<WeightProvider>(
+          create: (_) => WeightProvider(),
         ),
       ],
       child: const MyApp()));

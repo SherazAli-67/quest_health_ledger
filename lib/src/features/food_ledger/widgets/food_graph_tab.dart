@@ -14,62 +14,63 @@ class FoodGraphTab extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        SizedBox(
-          height: 50,
-          child: BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(
-              builder: (_, state) {
-                return IntrinsicHeight(
-                  child: Row(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 50,
+            child: BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(
+                builder: (_, state) {
+                  return IntrinsicHeight(
+                    child: Row(
 
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            color: AppColors.primaryBgColor),
-                        padding: const EdgeInsets.only(right: 5),
-                        child: Row(
-                          children: [
-
-                            QuestCustomTabWidget(
-                                selectedTabIndex: state.tabIndex,
-                                tabIndex: 0,
-                                title: "Ledger",
-                                onTap: (){
-                                  context
-                                      .read<FoodLedgerTabChangeBloc>()
-                                      .add(TabChangeEvent(tabIndex: 0));
-                                  toggleView();
-                                }),
-                            QuestCustomTabWidget(
-                                selectedTabIndex: state.tabIndex,
-                                tabIndex: 1,
-                                title: "Graph",
-                                isExpandedView: true,
-                                onTap: () {
-                                  context
-                                      .read<FoodLedgerTabChangeBloc>()
-                                      .add(TabChangeEvent(tabIndex: 1));
-                                })
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 10,),
-                      Expanded(
-                        child: Container(
+                      children: [
+                        Container(
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
                               color: AppColors.primaryBgColor),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: 75,
-                                  child: Row(
+                          padding: const EdgeInsets.only(right: 5),
+                          child: Row(
+                            children: [
+
+                              QuestCustomTabWidget(
+                                  selectedTabIndex: state.tabIndex,
+                                  tabIndex: 0,
+                                  title: "Ledger",
+                                  onTap: (){
+                                    context
+                                        .read<FoodLedgerTabChangeBloc>()
+                                        .add(TabChangeEvent(tabIndex: 0));
+                                    toggleView();
+                                  }),
+                              QuestCustomTabWidget(
+                                  selectedTabIndex: state.tabIndex,
+                                  tabIndex: 1,
+                                  title: "Graph",
+                                  isExpandedView: true,
+                                  onTap: () {
+                                    context
+                                        .read<FoodLedgerTabChangeBloc>()
+                                        .add(TabChangeEvent(tabIndex: 1));
+                                  })
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 5,),
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                color: AppColors.primaryBgColor),
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                children: [
+                                  Row(
                                     children: [
-                                      Expanded(
+                                      SizedBox(
+                                        width: 45,
                                         child: QuestCustomTabWidget(
                                             selectedTabIndex: state.tabIndex,
                                             tabIndex: 2,
@@ -84,68 +85,58 @@ class FoodGraphTab extends StatelessWidget{
                                         SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
                                     ],
                                   ),
-                                ),
 
-                                SizedBox(
-                                  width: 75,
-                                  child: Row(
+                                  Row(
                                     children: [
-                                      Expanded(
-                                        child: QuestCustomTabWidget(
-                                            selectedTabIndex: state.tabIndex,
-                                            tabIndex: 3,
-                                            title: "Year",
-                                            onTap: () {
-                                              context
-                                                  .read<FoodLedgerTabChangeBloc>()
-                                                  .add(TabChangeEvent(tabIndex: 3));
-                                            }),
-                                      ),
+                                      QuestCustomTabWidget(
+                                          selectedTabIndex: state.tabIndex,
+                                          tabIndex: 3,
+                                          title: "Year",
+                                          onTap: () {
+                                            context
+                                                .read<FoodLedgerTabChangeBloc>()
+                                                .add(TabChangeEvent(tabIndex: 3));
+                                          }),
                                       if(state.tabIndex == 2 || state.tabIndex == 5)
                                         SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
                                     ],
                                   ),
-                                ),
-                                SizedBox(
-                                  width: 75,
-                                  child: Row(
+                                  Row(
                                     children: [
-                                      Expanded(
-                                        child: QuestCustomTabWidget(
-                                            selectedTabIndex: state.tabIndex,
-                                            tabIndex: 4,
-                                            title: "Month",
-                                            onTap: () {
-                                              context
-                                                  .read<FoodLedgerTabChangeBloc>()
-                                                  .add(TabChangeEvent(tabIndex: 4));
-                                            }),
-                                      ),
+                                      QuestCustomTabWidget(
+                                          selectedTabIndex: state.tabIndex,
+                                          tabIndex: 4,
+                                          title: "Month",
+                                          onTap: () {
+                                            context
+                                                .read<FoodLedgerTabChangeBloc>()
+                                                .add(TabChangeEvent(tabIndex: 4));
+                                          }),
                                       if(state.tabIndex == 2 || state.tabIndex == 3)
                                         SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
                                     ],
                                   ),
-                                ),
-                                QuestCustomTabWidget(
-                                    selectedTabIndex: state.tabIndex,
-                                    tabIndex: 5,
-                                    title: "Week",
-                                    onTap: () {
-                                      context
-                                          .read<FoodLedgerTabChangeBloc>()
-                                          .add(TabChangeEvent(tabIndex: 5));
-                                    })
-                              ],
+                                  QuestCustomTabWidget(
+                                      selectedTabIndex: state.tabIndex,
+                                      tabIndex: 5,
+                                      title: "Week",
+                                      onTap: () {
+                                        context
+                                            .read<FoodLedgerTabChangeBloc>()
+                                            .add(TabChangeEvent(tabIndex: 5));
+                                      })
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                );
-              }),
-        ),
-      ],
+                      ],
+                    ),
+                  );
+                }),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -54,29 +54,32 @@ class FoodLedgerAnimatedTabsState extends State<FoodLedgerAnimatedTabs> with Tic
           ),
         ),
         Expanded(
-          child: Center(
-            child: AnimatedBuilder(
-              animation: _animation,
-              builder: (context, child) {
-                // Calculate rotation angle
-                final angle = _animation.value * pi;
-                final isFront = angle <= pi / 2; // Check which side is visible
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10.0),
+            child: Center(
+              child: AnimatedBuilder(
+                animation: _animation,
+                builder: (context, child) {
+                  // Calculate rotation angle
+                  final angle = _animation.value * pi;
+                  final isFront = angle <= pi / 2; // Check which side is visible
 
-                return Transform(
-                  alignment: Alignment.center,
-                  transform: Matrix4.identity()
-                    ..setEntry(3, 2, 0.001) // Perspective effect
-                    ..rotateY(angle), // Apply Y-axis rotation
-                  child: isFront
-                      ? const FoodLedgerListPage(key: ValueKey(0))
-                      : Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.identity()..rotateY(pi),
-                      child: const FoodGraphPage()
-                  ),
-                );
-              },
-            ),),
+                  return Transform(
+                    alignment: Alignment.center,
+                    transform: Matrix4.identity()
+                      ..setEntry(3, 2, 0.001) // Perspective effect
+                      ..rotateY(angle), // Apply Y-axis rotation
+                    child: isFront
+                        ? const FoodLedgerListPage(key: ValueKey(0))
+                        : Transform(
+                        alignment: Alignment.center,
+                        transform: Matrix4.identity()..rotateY(pi),
+                        child: const FoodGraphPage()
+                    ),
+                  );
+                },
+              ),),
+          ),
         ),
       ],
     );

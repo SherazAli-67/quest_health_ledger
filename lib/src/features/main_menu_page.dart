@@ -1,9 +1,9 @@
-
 import 'package:flutter/material.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger_page.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_main_menu.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/widgets/add_food_page.dart';
-import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger.dart';
+import 'package:quest_health_ledger/src/features/weight_ledger/add_weight_page.dart';
+import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger_main_menu.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger_page.dart';
 import 'package:quest_health_ledger/src/helpers/page_open_helper.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
@@ -20,7 +20,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
   final List<Widget> _pages = [
     const FoodLedgerMainMenu(),
     const FastingLedgerPage(),
-    const WeightLedger()
+    const WeightLedgerMainMenu()
   ];
   int _currentIndex = 1;
   @override
@@ -75,19 +75,26 @@ class _MainMenuPageState extends State<MainMenuPage> {
                       ),
                       centerTitle: true,
                       actions: [
-                        _currentIndex == 0
+                        _currentIndex != 1
                             ? GestureDetector(
                             onTap: () {
-                              PageOpenHelper.openPageFromBottom(
-                                  context: context,
-                                  child: const AddFoodPage());
+                              if(_currentIndex == 0){
+                                PageOpenHelper.openPageFromBottom(
+                                    context: context,
+                                    child: const AddFoodPage());
+                              }else{
+                                PageOpenHelper.openPageFromBottom(
+                                    context: context,
+                                    child: const AddWeightPage());
+                              }
+
                             },
                             child: Image.asset(
                               AppIcons.icAddDisabled,
                               height: 25,
                             ))
                             : const CircleAvatar(
-                          radius: 15,
+                          radius: 14,
                           backgroundColor: AppColors.primaryBgColor,
                           child: CircleAvatar(
                             radius: 12,
@@ -101,50 +108,6 @@ class _MainMenuPageState extends State<MainMenuPage> {
                       ],
                     ),
                   )
-                  /*Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset('assets/images/pngs/u104.png', height: 25,),
-                        Row(
-                          children: [
-                            _buildDotWidget(pageIndex: 0),
-                            const SizedBox(width: 10,),
-                            _buildDotWidget(pageIndex: 1),
-                            const SizedBox(width: 10,),
-                            _buildDotWidget(pageIndex: 2),
-                          ],
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8.0),
-                          child: _currentIndex == 0
-                              ? GestureDetector(
-                                  onTap: () {
-                                    PageOpenHelper.openPageFromBottom(
-                                        context: context,
-                                        child: const AddFoodPage());
-                                  },
-                                  child: Image.asset(
-                                    AppIcons.icAddDisabled,
-                                    height: 25,
-                                  ))
-                              : const CircleAvatar(
-                                  radius: 15,
-                                  backgroundColor: AppColors.primaryBgColor,
-                                  child: CircleAvatar(
-                                    radius: 12,
-                                    backgroundColor: Colors.black,
-                                    child: CircleAvatar(
-                                      radius: 9,
-                                      backgroundColor: AppColors.primaryBgColor,
-                                    ),
-                                  ),
-                                ),
-                        )
-                      ],
-                    ),
-                  )*/
                 ],
               );
         }),
@@ -153,7 +116,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
   }
 
   Widget _buildDotWidget({required int pageIndex,}) {
-
+    bool isSelected = _currentIndex == pageIndex;
     return GestureDetector(
       onTap: () {
         _pageController.animateToPage(
@@ -163,8 +126,8 @@ class _MainMenuPageState extends State<MainMenuPage> {
         );
       },
       child: CircleAvatar(
-        radius: 10,
-        backgroundColor: _currentIndex == pageIndex
+        radius: isSelected ? 10 : 11,
+        backgroundColor: isSelected
             ? Colors.white
             : AppColors.primaryBgColor,
       ),

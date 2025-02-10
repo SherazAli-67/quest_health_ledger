@@ -20,49 +20,49 @@ class FoodLedgerTab extends StatelessWidget {
         BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(
             builder: (_, state) {
 
-          return Container(
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: AppColors.primaryBgColor),
-            child: IntrinsicHeight(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
+              return Container(
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    color: AppColors.primaryBgColor),
+                child: IntrinsicHeight(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Expanded(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: QuestCustomTabWidget(
+                                  selectedTabIndex: state.tabIndex,
+                                  tabIndex: 0,
+                                  title: "Ledger",
+                                  onTap: () {
+                                    context
+                                        .read<FoodLedgerTabChangeBloc>()
+                                        .add(TabChangeEvent(tabIndex: 0));
+                                    toggleTabs();
+                                  }),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
                           child: QuestCustomTabWidget(
                               selectedTabIndex: state.tabIndex,
-                              tabIndex: 0,
-                              title: "Ledger",
+                              tabIndex: 1,
+                              title: "Graph",
                               onTap: () {
                                 context
                                     .read<FoodLedgerTabChangeBloc>()
-                                    .add(TabChangeEvent(tabIndex: 0));
+                                    .add(TabChangeEvent(tabIndex: 2));
                                 toggleTabs();
-                              }),
-                        ),
-                      ],
-                    ),
+                              })),
+                    ],
                   ),
-                  Expanded(
-                      child: QuestCustomTabWidget(
-                          selectedTabIndex: state.tabIndex,
-                          tabIndex: 1,
-                          title: "Graph",
-                          onTap: () {
-                            context
-                                .read<FoodLedgerTabChangeBloc>()
-                                .add(TabChangeEvent(tabIndex: 2));
-                            toggleTabs();
-                          })),
-                ],
-              ),
-            ),
-          );
-        }),
+                ),
+              );
+            }),
       ],
     );
   }
