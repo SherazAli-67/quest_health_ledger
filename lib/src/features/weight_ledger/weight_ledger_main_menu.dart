@@ -1,6 +1,5 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:quest_health_ledger/src/features/food_ledger/widgets/food_ledger_animated_tabs.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/remaining_weight_ledger_widget.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger_animated_tabs.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger_edit_widget.dart';

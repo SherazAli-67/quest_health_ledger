@@ -22,7 +22,7 @@ class WeightModel {
   factory WeightModel.fromJson(Map<String, dynamic> json) {
     return WeightModel(
       weightID: json['weightID'] as String,
-      dateTime: DateTime.parse(json['startDateTime'] as String),
+      dateTime: DateTime.parse(json['dateTime'] as String),
       weight: json['weight'] ?? 200
     );
   }

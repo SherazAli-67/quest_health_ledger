@@ -8,7 +8,7 @@ class WeightProvider extends ChangeNotifier{
   final String _weightGoalKey = 'weightGoal';
   final String _weightConsumedKey = 'weightConsumed';
 
-  int _weightGoal = 200;
+  int _weightGoal = 0;
 
   List<WeightModel> _weightConsumed = [];
   List<WeightModel> get weightConsumed {
@@ -30,8 +30,11 @@ class WeightProvider extends ChangeNotifier{
     _initWeightLedger();
   }
 
-  Future<void> addWeightToConsumption(WeightModel food) async {
-    _weightConsumed.add(food);
+  Future<void> addWeightToConsumption(int weight) async {
+    String weightID = DateTime.now().microsecondsSinceEpoch.toString();
+    DateTime dateTime = DateTime.now();
+    WeightModel weightModel = WeightModel(weight: weight, weightID: weightID, dateTime: dateTime);
+    _weightConsumed.add(weightModel);
     notifyListeners();
 
     final prefs = await SharedPreferences.getInstance();
@@ -39,8 +42,8 @@ class WeightProvider extends ChangeNotifier{
     await prefs.setString(_weightConsumedKey, json.encode(encodedData));
   }
 
-  Future<void> removeWeightFromConsumption(WeightModel food) async {
-    _weightConsumed.remove(food);
+  Future<void> removeWeightFromConsumption(WeightModel weight) async {
+    _weightConsumed.remove(weight);
     notifyListeners();
 
     final prefs = await SharedPreferences.getInstance();
@@ -75,7 +78,7 @@ class WeightProvider extends ChangeNotifier{
 
   void _initWeightGoal() async{
     final prefs = await SharedPreferences.getInstance();
-    _weightGoal = prefs.getInt(_weightGoalKey) ?? 200;
+    _weightGoal = prefs.getInt(_weightGoalKey) ?? 0;
     notifyListeners();
   }
 
