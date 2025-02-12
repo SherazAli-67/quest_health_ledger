@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_tab.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/widgets/food_graph_tab.dart';
+import 'package:quest_health_ledger/src/features/weight_ledger/weight_graph_page.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger_list_page.dart';
 
 
@@ -72,7 +73,7 @@ class WeightLedgerAnimatedTabsState extends State<WeightLedgerAnimatedTabs> with
                       : Transform(
                       alignment: Alignment.center,
                       transform: Matrix4.identity()..rotateY(pi),
-                      child: const Center(child: Text("Graphs Page"),)
+                      child: const WeightGraphPage()
                   ),
                 );
               },

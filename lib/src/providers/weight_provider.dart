@@ -30,10 +30,10 @@ class WeightProvider extends ChangeNotifier{
     _initWeightLedger();
   }
 
-  Future<void> addWeightToConsumption(int weight) async {
+  Future<void> addWeightToConsumption(int weight, DateTime dateTime) async {
     String weightID = DateTime.now().microsecondsSinceEpoch.toString();
-    DateTime dateTime = DateTime.now();
     WeightModel weightModel = WeightModel(weight: weight, weightID: weightID, dateTime: dateTime);
+    // debugPrint("Weight: ${weightModel.toJson()}");
     _weightConsumed.add(weightModel);
     notifyListeners();
 
@@ -44,6 +44,18 @@ class WeightProvider extends ChangeNotifier{
 
   Future<void> removeWeightFromConsumption(WeightModel weight) async {
     _weightConsumed.remove(weight);
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    final List<Map<String, dynamic>> encodedData = _weightConsumed.map((code) => code.toJson()).toList();
+    await prefs.setString(_weightConsumedKey, json.encode(encodedData));
+  }
+
+  Future<void> editWeightToConsumption({required String weightID, required int weight, required DateTime updatedDate}) async {
+
+    WeightModel updatedWeight = WeightModel(weight: weight, weightID: weightID, dateTime: updatedDate);
+    int index = _weightConsumed.indexWhere((weight)=> weight.weightID == weightID);
+    _weightConsumed[index] = updatedWeight;
     notifyListeners();
 
     final prefs = await SharedPreferences.getInstance();

@@ -1,27 +1,15 @@
 import 'package:quest_health_ledger/src/models/foods_model.dart';
+import 'package:quest_health_ledger/src/models/weight_model.dart';
 
 import '../models/fast_model.dart';
 
 class FilterGraphDataHelper{
-  List<FastModel> filterByYear(List<FastModel> fastingList, int year) {
-    return fastingList.where((fast) => fast.startDateTime.year == year).toList();
-  }
-
   static List<FastModel> filterByMonth(List<FastModel> fastingList, int year, int month) {
     return fastingList.where((fast) =>
     fast.startDateTime.year == year &&
         fast.startDateTime.month == month
     ).toList();
   }
-
-  List<FastModel> filterByWeek(List<FastModel> fastingList, DateTime startOfWeek) {
-    DateTime endOfWeek = startOfWeek.add(const Duration(days: 6));
-    return fastingList.where((fast) =>
-    fast.startDateTime.isAfter(startOfWeek.subtract(const Duration(days: 1))) &&
-        fast.startDateTime.isBefore(endOfWeek.add(const Duration(days: 1)))
-    ).toList();
-  }
-
 
   static String calculateTotalFasting(List<FastModel> fastingList) {
     Duration totalDuration = Duration.zero;
@@ -52,6 +40,25 @@ class FilterGraphDataHelper{
     return fastingList.where((fast) =>
     fast.createdAt.isAfter(startOfWeek.subtract(const Duration(days: 1))) &&
         fast.createdAt.isBefore(endOfWeek.add(const Duration(days: 1)))
+    ).toList();
+  }
+
+  static List<WeightModel> filterWeightByYear(List<WeightModel> weightLedgers,) {
+    return weightLedgers.where((food) => food.dateTime.year == DateTime.now().year).toList();
+  }
+
+  static List<WeightModel> filterWeightByMonth(List<WeightModel> weightLedgers,) {
+    return weightLedgers.where((food) =>
+    food.dateTime.year == DateTime.now().year && food.dateTime.month == DateTime.now().month
+    ).toList();
+  }
+
+  static List<WeightModel> filterWeightByWeek(List<WeightModel> fastingList, ) {
+    DateTime startOfWeek = DateTime.now();
+    DateTime endOfWeek = startOfWeek.add(const Duration(days: 6));
+    return fastingList.where((fast) =>
+    fast.dateTime.isAfter(startOfWeek.subtract(const Duration(days: 1))) &&
+        fast.dateTime.isBefore(endOfWeek.add(const Duration(days: 1)))
     ).toList();
   }
 

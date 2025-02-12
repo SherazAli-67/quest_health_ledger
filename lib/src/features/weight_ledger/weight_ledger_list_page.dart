@@ -19,15 +19,23 @@ class _WeightLedgerListPageState extends State<WeightLedgerListPage> {
   @override
   Widget build(BuildContext context) {
     return Consumer<WeightProvider>(builder: (ctx, weightProvider, _){
-      Map<DateTime, List<WeightModel>> groupedFoods = groupFoodsByDate(weightProvider.weightConsumed);
+      // Map<DateTime, List<WeightModel>> groupedFoods = groupFoodsByDate(weightProvider.weightConsumed);
 
-      return ListView(
+      return ListView.builder(
+          itemCount: weightProvider.weightConsumed.length,
+          itemBuilder: (ctx, index){
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10.0),
+          child: WeightLedgerItemWidget(weightLedger: weightProvider.weightConsumed[index]),
+        );
+      });
+     /* return ListView(
         children: groupedFoods.entries.map((entry) {
           DateTime date = entry.key;
           List<WeightModel> weightsOnDate = entry.value;
           return WeightLedgerItemWidget(dateTime: date, foodsLedger: weightsOnDate);
         }).toList(),
-      );
+      );*/
     });
   }
 

@@ -40,7 +40,7 @@ class _WeightLedgerMainMenuState extends State<WeightLedgerMainMenu> with Ticker
               const SizedBox(height: 10,),
               Center(
                 child:  SizedBox(
-                  height: 165,
+                  height: 175,
                   child: AnimatedBuilder(
                       animation: _animation,
                       builder: (context, child) {

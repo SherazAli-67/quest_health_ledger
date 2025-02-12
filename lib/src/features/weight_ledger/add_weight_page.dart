@@ -47,85 +47,80 @@ class _AddWeightPageState extends State<AddWeightPage> {
                   borderRadius: BorderRadius.circular(10),
                   color: AppColors.primaryBgColor,
                 ),
-                child: Consumer<WeightProvider>(
-                    builder: (ctx, weightProviderService, _) {
-                      int? limit = weightProviderService.weightGoal;
-                      _weightController.text = limit.toString();
-                      return Column(
+                child: Column(
+                  children: [
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15,),
+                      child: Row(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        // crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
+                          const Expanded(child: Text("Weight",
+                            style: TextStyle(fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white),)),
+                          Expanded(
+                            child: TextField(
+                              controller: _weightController,
+                              cursorColor: Colors.grey,
+                              autofocus: true,
+                              textAlign: TextAlign.end,
+                              style: const TextStyle(fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                // Removes default border
+                                // labelStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white),
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                              ),
+                              keyboardType: TextInputType.number,
+                              onTapOutside: (_) {
+                                FocusManager.instance.primaryFocus!.unfocus();
+                              },
+                              onSubmitted: (val) {
+                                debugPrint("Submitted value: $val");
+                              },
+                              onEditingComplete: () {
+                                String val = _weightController.text.trim();
+                                debugPrint("Editing completed $val");
+                              },
 
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 15,),
-                            child: Row(
-                              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              // crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                const Expanded(child: Text("Weight",
-                                  style: TextStyle(fontSize: 18,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white),)),
-                                Expanded(
-                                  child: TextField(
-                                    controller: _weightController,
-                                    cursorColor: Colors.grey,
-                                    autofocus: true,
-                                    textAlign: TextAlign.end,
-                                    style: const TextStyle(fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white),
-                                    decoration: const InputDecoration(
-                                      contentPadding: EdgeInsets.zero,
-                                      border: InputBorder.none,
-                                      // Removes default border
-                                      // labelStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white),
-                                      enabledBorder: InputBorder.none,
-                                      focusedBorder: InputBorder.none,
-                                    ),
-                                    keyboardType: TextInputType.number,
-                                    onTapOutside: (_) {
-                                      FocusManager.instance.primaryFocus!.unfocus();
-                                    },
-                                    onSubmitted: (val) {
-                                      debugPrint("Submitted value: $val");
-                                    },
-                                    onEditingComplete: () {
-                                      String val = _weightController.text.trim();
-                                      debugPrint("Editing completed $val");
-                                    },
-
-                                  ),
-                                ),
-                              ],
                             ),
                           ),
-                          const Divider(color: AppColors.dividerColor,),
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                left: 15, right: 15, bottom: 10),
-                            child: Row(
-                              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              // crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                const Expanded(child: Text("Date", style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.white),)),
-                                TextButton(
-                                    style: TextButton.styleFrom(
-                                        padding: EdgeInsets.zero
-                                    ),
-                                    onPressed: _onDatePickerTap, child: Text(
-                                  getFormattedTime, style: const TextStyle(
-                                    fontSize: 18,
-                                    fontFamily: fontFamilyHelvetica,
-                                    color: Colors.white),))
-                              ],
-                            ),
-                          ),
-
                         ],
-                      );
-                    }),
+                      ),
+                    ),
+                    const Divider(color: AppColors.dividerColor,),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 15, right: 15, bottom: 10),
+                      child: Row(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        // crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          const Expanded(child: Text("Date", style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.white),)),
+                          TextButton(
+                              style: TextButton.styleFrom(
+                                  padding: EdgeInsets.zero
+                              ),
+                              onPressed: _onDatePickerTap, child: Text(
+                            getFormattedTime, style: const TextStyle(
+                              fontSize: 18,
+                              fontFamily: fontFamilyHelvetica,
+                              color: Colors.white),))
+                        ],
+                      ),
+                    ),
+
+                  ],
+                ),
               ),
               Row(
                 children: [
@@ -153,7 +148,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
                       onPressed: (){
                         if(_weightController.text.trim().isNotEmpty){
                           int weight = int.parse(_weightController.text.trim());
-                          context.read<WeightProvider>().addWeightToConsumption(weight);
+                          context.read<WeightProvider>().addWeightToConsumption(weight, _selectedDateTime);
                         }
                         Navigator.pop(context, true);
                       }, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),

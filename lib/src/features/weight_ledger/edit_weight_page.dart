@@ -1,8 +1,8 @@
-/*
 import 'package:flutter/material.dart';
-import 'package:quest_health_ledger/src/data/app_data.dart';
-import 'package:quest_health_ledger/src/models/foods_model.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:quest_health_ledger/src/models/weight_model.dart';
+import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 import '../../res/app_colors.dart';
 import '../../res/app_strings.dart';
@@ -15,17 +15,18 @@ class EditWeightPage extends StatefulWidget{
 }
 
 class _EditWeightPageState extends State<EditWeightPage> {
-  late TextEditingController servingCountController;
-
+  late TextEditingController _weightController;
+  late DateTime _selectedDateTime;
   @override
   void initState() {
-    servingCountController = TextEditingController(text: '${AppData.getServingCount(food: widget.weight).toString()}x');
+    _weightController = TextEditingController(text: widget.weight.weight.toString());
+    _selectedDateTime = widget.weight.dateTime;
     super.initState();
   }
 
   @override
   void dispose() {
-    servingCountController.dispose();
+    _weightController.dispose();
     super.dispose();
   }
   @override
@@ -39,66 +40,87 @@ class _EditWeightPageState extends State<EditWeightPage> {
               const TitleRowWidget(pageTitle: "EDIT FOOD", title: "QUEST*",),
               const SizedBox(height: 10,),
               Container(
+                margin: const EdgeInsets.only(bottom: 20,),
                 width: double.infinity,
                 decoration: BoxDecoration(
-                    color: AppColors.primaryBgColor,
-                    borderRadius: BorderRadius.circular(10)
+                  borderRadius: BorderRadius.circular(10),
+                  color: AppColors.primaryBgColor,
                 ),
                 child: Column(
                   children: [
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10), child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text("Food", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                         Text(widget.weight.foodName,  style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                      ],
-                    ),),
-                    Container(
-                      height: 1,
-                      width: double.infinity,
-                      color: AppColors.dividerColor,
-                    ),
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10), child: Row(
-                      children: [
-                        const Expanded(child:  Text("Servings", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),),
-                        Expanded(child: TextField(
-                          controller: servingCountController,
-                          keyboardType: TextInputType.number,
-                          textAlign: TextAlign.end,
-                          onTapOutside: (_)=> FocusManager.instance.primaryFocus!.unfocus(),
-                          style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),
-                          decoration: const InputDecoration(
-                            enabledBorder: InputBorder.none,
-                            focusedBorder: InputBorder.none,
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15,),
+                      child: Row(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        // crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          const Expanded(child: Text("Weight",
+                            style: TextStyle(fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white),)),
+                          Expanded(
+                            child: TextField(
+                              controller: _weightController,
+                              cursorColor: Colors.grey,
+                              autofocus: true,
+                              textAlign: TextAlign.end,
+                              style: const TextStyle(fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                // Removes default border
+                                // labelStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white),
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                              ),
+                              keyboardType: TextInputType.number,
+                              onTapOutside: (_) {
+                                FocusManager.instance.primaryFocus!.unfocus();
+                              },
+                              onSubmitted: (val) {
+                                debugPrint("Submitted value: $val");
+                              },
+                              onEditingComplete: () {
+                                String val = _weightController.text.trim();
+                                debugPrint("Editing completed $val");
+                              },
+
+                            ),
                           ),
-                          onChanged: (val){
-                            if (!val.endsWith('x')) {
-                              servingCountController.value = TextEditingValue(
-                                text: '${val}x',
-                                selection: TextSelection.collapsed(offset: val.length), // Keep cursor before 'x'
-                              );
-                            }
-                          },
-                        ))
-                      ],
-                    ),),
-                    Container(
-                      height: 1,
-                      width: double.infinity,
-                      color: AppColors.dividerColor,
+                        ],
+                      ),
                     ),
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20), child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text("Calories", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                        Text(widget.weight.caloriesCount.toString(),  style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                      ],
-                    ),),
+                    const Divider(color: AppColors.dividerColor,),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 15, right: 15, bottom: 10),
+                      child: Row(
+                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        // crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          const Expanded(child: Text("Date", style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.white),)),
+                          TextButton(
+                              style: TextButton.styleFrom(
+                                  padding: EdgeInsets.zero
+                              ),
+                              onPressed: _onDatePickerTap, child: Text(
+                            getFormattedTime, style: const TextStyle(
+                              fontSize: 18,
+                              fontFamily: fontFamilyHelvetica,
+                              color: Colors.white),))
+                        ],
+                      ),
+                    ),
 
                   ],
                 ),
               ),
-              const SizedBox(height: 10,),
               Row(
                 children: [
                   Expanded(child: ElevatedButton(
@@ -123,17 +145,11 @@ class _EditWeightPageState extends State<EditWeightPage> {
                           )
                       ),
                       onPressed: (){
-                        String number = servingCountController.text.replaceAll('x', '');
-                        if(int.parse(number) == AppData.getServingCount(food: widget.weight)){
-                          return;
-                        }
+                        if(_weightController.text.trim().isNotEmpty){
+                          int weight = int.parse(_weightController.text.trim());
 
-                        if(number.isNotEmpty){
-                          // int count = int.parse(number);
-                          // FoodsModel food = FoodsModel(foodID: widget.food.foodID, foodName: widget.food.foodName, caloriesCount: (count * widget.food.caloriesCount), createdAt: DateTime.now());
-                          // context.read<FoodsProvider>().editTheFoodConsumption(food);
+                          context.read<WeightProvider>().editWeightToConsumption(weightID: widget.weight.weightID, weight: weight, updatedDate: _selectedDateTime);
                         }
-
                         Navigator.pop(context, true);
                       }, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),
 
@@ -145,5 +161,33 @@ class _EditWeightPageState extends State<EditWeightPage> {
       ),
     );
   }
+
+  String get getFormattedTime {
+    return DateFormat("MMMM d, yyyy").format(_selectedDateTime);
+  }
+
+  void _onDatePickerTap() async {
+    DateTime? dateTime  = await showDatePicker(context: context,  firstDate: DateTime(1975),
+        lastDate: DateTime.now(),
+        currentDate: _selectedDateTime,builder: (context, child) {
+          return Theme(
+            data: ThemeData.dark().copyWith(
+              colorScheme: const ColorScheme.dark(
+                primary: Colors.white, // buttons color
+                onPrimary: Colors.black, //selected date color
+                surface: AppColors.primaryBgColor,
+                onSurface: Colors.white,
+              ),
+              // dialogBackgroundColor:Colors.blue[900],
+            ),
+            child: child!,
+          );
+        });
+    if (dateTime != null) {
+      debugPrint("Date Time: ${dateTime.day}");
+      setState(() {
+        _selectedDateTime = dateTime;
+      });
+    }
+  }
 }
-*/

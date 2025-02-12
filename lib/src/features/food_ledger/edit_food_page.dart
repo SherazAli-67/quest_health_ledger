@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quest_health_ledger/src/data/app_data.dart';
 import 'package:quest_health_ledger/src/models/foods_model.dart';
+import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 import '../../res/app_colors.dart';
 import '../../res/app_strings.dart';
@@ -127,9 +129,9 @@ class _EditFoodPageState extends State<EditFoodPage> {
                         }
 
                         if(number.isNotEmpty){
-                          // int count = int.parse(number);
-                          // FoodsModel food = FoodsModel(foodID: widget.food.foodID, foodName: widget.food.foodName, caloriesCount: (count * widget.food.caloriesCount), createdAt: DateTime.now());
-                          // context.read<FoodsProvider>().editTheFoodConsumption(food);
+                          int count = int.parse(number);
+                          FoodsModel food = FoodsModel(foodID: widget.food.foodID, foodName: widget.food.foodName, caloriesCount: (count * widget.food.caloriesCount), createdAt: DateTime.now());
+                          context.read<FoodsProvider>().editTheFoodConsumption(food);
                         }
 
                         Navigator.pop(context, true);

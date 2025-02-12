@@ -11,7 +11,7 @@ class RemainingWeightWidget extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     return Consumer<WeightProvider>(builder: (ctx, weightProviderService, _){
-      int remainingWeight = weightProviderService.weightGoal == 0 ? 100 : weightProviderService.totalWeightConsumed;
+      int currentLBS = weightProviderService.totalWeightConsumed;
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
@@ -41,9 +41,19 @@ class RemainingWeightWidget extends StatelessWidget{
                             padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 20),
                             child: Column(
                               children: [
-                                const Text("Current", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica,),),
-                                Text("$remainingWeight lbs", style: const TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: AppColors.lightBlueColor),),
-
+                                const Text("Current", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica, color: Colors.white),),
+                                currentLBS == 0
+                                    ? const Icon(
+                                        Icons.more_horiz_rounded,
+                                        size: 35,
+                                      )
+                                    : Text(
+                                        "$currentLBS lbs",
+                                        style: const TextStyle(
+                                            fontSize: 28,
+                                            fontFamily: fontFamilyHelvetica,
+                                            color: AppColors.lightBlueColor),
+                                      ),
                                 _buildWeightConsumedWidget(weightProvider: weightProviderService)
                               ],
                             ),
@@ -70,9 +80,9 @@ class RemainingWeightWidget extends StatelessWidget{
                             padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 20),
                             child: Column(
                               children: [
-                                const Text("Goal", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica,),),
+                                const Text("Goal", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica, color: Colors.white),),
                                 Text("${weightProviderService.weightGoal} lbs", style: const TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: AppColors.lightBlueColor),),
-                                const Text("Weight", style: TextStyle(fontSize: 16),)
+                                const Text("Weight", style: TextStyle(fontSize: 16, color: Colors.white),)
                               ],
                             ),
                           )
@@ -98,6 +108,9 @@ class RemainingWeightWidget extends StatelessWidget{
     }
 
     int weight =  weightProvider.weightGoal == 0 ? 100 :weightProvider.weightGoal - totalWeightConsumed;
+    return totalWeightConsumed == 0 ? const Text("No Weight Recorded", textAlign: TextAlign.center, style:  TextStyle(fontSize: 16),) : weight < 0 ?  Text("${weight.abs()} lbs Over Goal", style: const TextStyle(fontSize: 16),) :  Text("$weight lbs Remaining Goal", maxLines: 1,overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16),);
+   /* int weight =  weightProvider.weightGoal == 0 ? 100 :weightProvider.weightGoal - totalWeightConsumed;
     return weight < 0 ?  Text("${weight.abs()} lbs Over Goal", style: const TextStyle(fontSize: 16),) :  Text("$weight lbs Remaining Goal", maxLines: 1,overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16),);
+  */
   }
 }

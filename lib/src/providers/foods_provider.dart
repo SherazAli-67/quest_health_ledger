@@ -28,6 +28,7 @@ class FoodsProvider extends ChangeNotifier{
   FoodsProvider(){
     setFoodInitialized();
   }
+
   void setFoodInitialized()async{
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
 
@@ -89,7 +90,6 @@ class FoodsProvider extends ChangeNotifier{
     await prefs.setInt(_caloriesLimitKey, limit);
   }
 
-
   Future<void> addFoodToConsumption(FoodsModel food) async {
     _foodsConsumed.add(food);
     notifyListeners();
@@ -101,6 +101,16 @@ class FoodsProvider extends ChangeNotifier{
 
   Future<void> removeFoodToConsumption(FoodsModel food) async {
     _foodsConsumed.remove(food);
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    final List<Map<String, dynamic>> encodedData = _foodsConsumed.map((code) => code.toJson()).toList();
+    await prefs.setString(_foodsConsumedKey, json.encode(encodedData));
+  }
+
+  Future<void> editTheFoodConsumption(FoodsModel foodModel) async{
+    int index = _foodsConsumed.indexWhere((food)=> food.foodID == foodModel.foodID);
+    _foodsConsumed[index] = foodModel;
     notifyListeners();
 
     final prefs = await SharedPreferences.getInstance();
