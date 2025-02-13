@@ -27,18 +27,18 @@ class RemainingWeightWidget extends StatelessWidget{
                     Expanded(
                       child: Column(
                         children: [
-                          GestureDetector(
-                            onTap: null,
-                            child: const Align(
+                           Align(
                               alignment: Alignment.topRight,
-                              child: Padding(
-                                padding: EdgeInsets.only(top: 5.0, right: 8),
-                                child: Icon(Icons.more_horiz_rounded,color: AppColors.primaryBgColor,),
-                              ),
-                            ),
+                              child: IconButton(
+                                style: IconButton.styleFrom(
+
+                                  padding:  EdgeInsets.zero,
+                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                onPressed: null, icon: const Icon(Icons.more_horiz_rounded,color: AppColors.primaryBgColor,),)
                           ),
                            Padding(
-                            padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 20),
+                            padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 10),
                             child: Column(
                               children: [
                                 const Text("Current", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica, color: Colors.white),),
@@ -66,24 +66,17 @@ class RemainingWeightWidget extends StatelessWidget{
                     Expanded(
                       child: Column(
                         children: [
-                          GestureDetector(
-                            onTap: toggleCardTap,
-                            child: const Align(
+                          Align(
                               alignment: Alignment.topRight,
-                              child: Padding(
-                                padding: EdgeInsets.only(top: 5.0, right: 8),
-                                child: Icon(Icons.more_horiz_rounded,color: Colors.white,),
-                              ),
-                            ),
+                              child: IconButton(onPressed: toggleCardTap, icon: const Icon(Icons.more_horiz_rounded,color: Colors.white,),)
                           ),
                            Padding(
-                            padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 20),
+                             padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 10),
                             child: Column(
                               children: [
                                 const Text("Goal", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica, color: Colors.white),),
                                 Text("${weightProviderService.weightGoal} lbs", style: const TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: AppColors.lightBlueColor),),
-                                const Text("Weight", style: TextStyle(fontSize: 16, color: Colors.white),)
-                              ],
+                                _buildRemainingWeightWidget(weightProvider: weightProviderService)                              ],
                             ),
                           )
 
@@ -108,9 +101,50 @@ class RemainingWeightWidget extends StatelessWidget{
     }
 
     int weight =  weightProvider.weightGoal == 0 ? 100 :weightProvider.weightGoal - totalWeightConsumed;
-    return totalWeightConsumed == 0 ? const Text("No Weight Recorded", textAlign: TextAlign.center, style:  TextStyle(fontSize: 16),) : weight < 0 ?  Text("${weight.abs()} lbs Over Goal", style: const TextStyle(fontSize: 16),) :  Text("$weight lbs Remaining Goal", maxLines: 1,overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16),);
-   /* int weight =  weightProvider.weightGoal == 0 ? 100 :weightProvider.weightGoal - totalWeightConsumed;
-    return weight < 0 ?  Text("${weight.abs()} lbs Over Goal", style: const TextStyle(fontSize: 16),) :  Text("$weight lbs Remaining Goal", maxLines: 1,overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16),);
-  */
+    return totalWeightConsumed == 0
+        ? const Text(
+            "No Weight Recorded",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16),
+          )
+        : weight < 0
+            ? Text(
+                "${weight.abs()} lbs Over Goal",
+      textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 16),
+              )
+            : const Text(
+      "Weight",
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 16),
+    );
+  }
+
+  Widget _buildRemainingWeightWidget({required WeightProvider weightProvider}){
+    int totalWeightConsumed = 0;
+
+    for (var weight in weightProvider.weightConsumed) {
+      totalWeightConsumed += weight.weight;
+    }
+
+    int weight =  weightProvider.weightGoal == 0 ? 100 :weightProvider.weightGoal - totalWeightConsumed;
+
+    return totalWeightConsumed == 0
+        ? const Text(
+      "Weight",
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 16),
+    )
+        : weight > 0
+        ? Text(
+      "${weight.abs()} lbs Remaining",
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 16),
+    )
+        : const Text(
+      "Weight",
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 16),
+    );
   }
 }

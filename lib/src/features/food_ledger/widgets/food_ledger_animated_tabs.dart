@@ -42,11 +42,11 @@ class FoodLedgerAnimatedTabsState extends State<FoodLedgerAnimatedTabs> with Tic
             controller: _pageController,
             physics: const NeverScrollableScrollPhysics(), // Disable swipe, only allow tap-based scroll
             children: [
-              FoodLedgerTab(toggleTabs: (){
+              LedgerTab(toggleTabs: (){
                 _scrollToPage(1);
                 _toggleCard();
               }),
-              FoodGraphTab(toggleView: (){
+              GraphTab(toggleView: (){
                 _scrollToPage(0);
                 _toggleCard();
               })

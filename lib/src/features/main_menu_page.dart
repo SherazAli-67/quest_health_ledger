@@ -75,7 +75,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
                       ),
                       centerTitle: true,
                       actions: [
-                        _currentIndex != 1
+                        Padding(padding: const EdgeInsets.symmetric(horizontal: 10),child:  _currentIndex != 1
                             ? GestureDetector(
                             onTap: () {
                               if(_currentIndex == 0){
@@ -104,7 +104,9 @@ class _MainMenuPageState extends State<MainMenuPage> {
                               backgroundColor: AppColors.primaryBgColor,
                             ),
                           ),
-                        ),
+                        ),)
+
+
                       ],
                     ),
                   )

@@ -31,7 +31,7 @@ class _WeightLedgerMainMenuState extends State<WeightLedgerMainMenu> with Ticker
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
       child: Column(
         children: [
           Column(
@@ -39,34 +39,32 @@ class _WeightLedgerMainMenuState extends State<WeightLedgerMainMenu> with Ticker
               const TitleRowWidget(pageTitle: "WEIGHT LEDGER", title: "QUEST*",),
               const SizedBox(height: 10,),
               Center(
-                child:  SizedBox(
-                  height: 175,
-                  child: AnimatedBuilder(
-                      animation: _animation,
-                      builder: (context, child) {
-                        // Calculate rotation angle
-                        final angle = _animation.value * pi;
-                        final isFront = angle <= pi / 2; // Check which side is visible
+                child:  AnimatedBuilder(
+                  animation: _animation,
+                  builder: (context, child) {
+                    // Calculate rotation angle
+                    final angle = _animation.value * pi;
+                    final isFront = angle <= pi / 2; // Check which side is visible
 
-                        return Transform(
+                    return Transform(
+                      alignment: Alignment.center,
+                      transform: Matrix4.identity()
+                        ..setEntry(3, 2, 0.001) // Perspective effect
+                        ..rotateY(angle), // Apply Y-axis rotation
+                      child: isFront
+                          ? RemainingWeightWidget(toggleCardTap: _toggleCard,)
+                          : Transform(
                           alignment: Alignment.center,
-                          transform: Matrix4.identity()
-                            ..setEntry(3, 2, 0.001) // Perspective effect
-                            ..rotateY(angle), // Apply Y-axis rotation
-                          child: isFront
-                              ? RemainingWeightWidget(toggleCardTap: _toggleCard,)
-                              : Transform(
-                              alignment: Alignment.center,
-                              transform: Matrix4.identity()..rotateY(pi),
-                              child: WeightGoaEditWidget(toggleCardTap: _toggleCard,)
-                          ),
-                        );
-                      },
-                    ),
+                          transform: Matrix4.identity()..rotateY(pi),
+                          child: WeightGoaEditWidget(toggleCardTap: _toggleCard,)
+                      ),
+                    );
+                  },
                 ),
                 ),
             ],
           ),
+          const SizedBox(height: 10,),
           const Expanded(child:WeightLedgerAnimatedTabs())
         ],
       ),

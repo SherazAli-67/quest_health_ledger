@@ -38,22 +38,23 @@ class WeightLedgerAnimatedTabsState extends State<WeightLedgerAnimatedTabs> with
       children: [
         SizedBox(
           width: double.infinity,
-          height: 65,
+          height: 55,
           child: PageView(
             controller: _pageController,
             physics: const NeverScrollableScrollPhysics(), // Disable swipe, only allow tap-based scroll
             children: [
-              FoodLedgerTab(toggleTabs: (){
+              LedgerTab(toggleTabs: (){
                 _scrollToPage(1);
                 _toggleCard();
               }),
-              FoodGraphTab(toggleView: (){
+              GraphTab(toggleView: (){
                 _scrollToPage(0);
                 _toggleCard();
               })
             ],
           ),
         ),
+        const SizedBox(height: 10,),
         Expanded(
           child: Center(
             child: AnimatedBuilder(

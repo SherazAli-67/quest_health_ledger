@@ -8,11 +8,10 @@ import 'package:quest_health_ledger/src/models/weight_model.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
-
 import '../../res/app_text_styles.dart';
+
 class WeightGraphPage extends StatefulWidget{
   const WeightGraphPage({super.key});
-
 
   @override
   State<WeightGraphPage> createState() => _WeightGraphPageState();
@@ -24,7 +23,6 @@ class _WeightGraphPageState extends State<WeightGraphPage> {
   Widget build(BuildContext context) {
     final weightProvider = Provider.of<WeightProvider>(context);
     return BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(builder: (ctx, state){
-
       return Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
@@ -63,12 +61,11 @@ class LineChartSample extends StatefulWidget {
   @override
   State<LineChartSample> createState() => _LineChartSampleState();
 }
-
 class _LineChartSampleState extends State<LineChartSample> {
   late TrackballBehavior _trackballBehavior;
 
   String? selectedDate;
-  int? selectedCalories;
+  int? selectedWeight;
   @override
   void initState() {
     super.initState();
@@ -86,15 +83,16 @@ class _LineChartSampleState extends State<LineChartSample> {
         textStyle: TextStyle(color: Colors.white, fontSize: 12),
       ),
     );
-
+    selectedDate = DateFormat('MMMM d, yyyy').format(widget.weightLedgers[widget.weightLedgers.length-1].dateTime);
+    selectedWeight = widget.weightLedgers[widget.weightLedgers.length-1].weight;
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (selectedDate != null && selectedCalories != null)
-          Padding(padding: const EdgeInsets.all(10), child:  Row(
+        if (selectedDate != null && selectedWeight != null)
+          Padding(padding: const EdgeInsets.only(bottom: 10), child:  Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
 
@@ -109,7 +107,7 @@ class _LineChartSampleState extends State<LineChartSample> {
               const SizedBox(
                 width: 10,
               ),
-              Text('$selectedCalories Cal', textAlign: TextAlign.center,  style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
+              Text('$selectedWeight Cal', textAlign: TextAlign.center,  style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
             ],
           ),),
         Expanded(
@@ -132,11 +130,37 @@ class _LineChartSampleState extends State<LineChartSample> {
               ),
               primaryYAxis: NumericAxis(
                 minimum: 0,
+                maximum: widget.weightLedgers.isNotEmpty
+                    ? widget.weightLedgers.map((e) => e.weight).reduce((a, b) => a > b ? a : b) + 100
+                    : 1000,
+                interval: 100,
+                isVisible: true,
+                majorGridLines: const MajorGridLines(width: 0, dashArray: <double>[5, 5]),
+                labelStyle: const TextStyle(color: Colors.transparent, fontSize: 1),
+                axisLine: const AxisLine(width: 0),
+                tickPosition: TickPosition.inside,
+                plotBands:  <PlotBand>[
+                  PlotBand(
+                    isVisible: true,
+                    start: widget.weightGoal,
+                    end: widget.weightGoal,
+                    borderWidth: 1.5,
+                    dashArray: const <double>[4, 4],
+                    borderColor: AppColors.dividerColor,
+                    text: widget.weightGoal.toString(),
+                    textStyle: const TextStyle(color: Colors.white, fontSize: 12),
+                    verticalTextAlignment: TextAnchor.start,
+                    horizontalTextAlignment: TextAnchor.start,
+                  ),
+                ],
+              ),
+             /* primaryYAxis: NumericAxis(
+                minimum: 0,
                 maximum:widget.weightLedgers.isNotEmpty
                     ? widget.weightLedgers.map((e) => e.weight).reduce((a, b) => a > b ? a : b) + 10
                     : 1000,
                 interval: 50,
-                isVisible: true,
+                isVisible: false,
                 majorGridLines: const MajorGridLines(width: 0, dashArray: <double>[5, 5]),
                 axisLine: const AxisLine(width: 0),
                 tickPosition: TickPosition.inside,
@@ -154,7 +178,7 @@ class _LineChartSampleState extends State<LineChartSample> {
                     horizontalTextAlignment: TextAnchor.start,
                   ),
                 ],
-              ),
+              ),*/
               series: <CartesianSeries<WeightModel, DateTime>>[
                 LineSeries<WeightModel, DateTime>(
                   dataSource: widget.weightLedgers,
@@ -173,10 +197,10 @@ class _LineChartSampleState extends State<LineChartSample> {
                   int caloriesCount = args.chartPointInfo.chartPoint!.y!.ceil();
                   String date = DateFormat('MMM d, yyyy').format(args.chartPointInfo.chartPoint!.x);
 
-                  if (selectedDate != date || selectedCalories != caloriesCount) {
+                  if (selectedDate != date || selectedWeight != caloriesCount) {
                     setState(() {
                       selectedDate = date;
-                      selectedCalories = caloriesCount;
+                      selectedWeight = caloriesCount;
                     });
                   }
                 }

@@ -8,18 +8,18 @@ import '../../../res/app_colors.dart';
 import '../../../res/app_icons.dart';
 
 
-class FoodGraphTab extends StatelessWidget{
-  const FoodGraphTab({super.key, required this.toggleView});
+class GraphTab extends StatelessWidget{
+  const GraphTab({super.key, required this.toggleView});
   final VoidCallback toggleView;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5),
+    return Container(
+      padding: const EdgeInsets.only(left: 5.0, top: 0, bottom: 0),
       child: Column(
         children: [
           SizedBox(
-            height: 50,
+            height: 55,
             child: BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(
                 builder: (_, state) {
                   return IntrinsicHeight(
@@ -63,70 +63,66 @@ class FoodGraphTab extends StatelessWidget{
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
                                 color: AppColors.primaryBgColor),
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 45,
-                                        child: QuestCustomTabWidget(
-                                            selectedTabIndex: state.tabIndex,
-                                            tabIndex: 2,
-                                            title: "All",
-                                            onTap: () {
-                                              context
-                                                  .read<FoodLedgerTabChangeBloc>()
-                                                  .add(TabChangeEvent(tabIndex: 2));
-                                            }),
-                                      ),
-                                      if(state.tabIndex == 4 || state.tabIndex == 5)
-                                        SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
-                                    ],
-                                  ),
+                            child: Row(
+                              children: [
+                                Row(
+                                  children: [
+                                    QuestCustomTabWidget(
+                                        selectedTabIndex: state.tabIndex,
+                                        tabIndex: 2,
+                                        title: "All",
+                                        onTap: () {
+                                          context
+                                              .read<FoodLedgerTabChangeBloc>()
+                                              .add(TabChangeEvent(tabIndex: 2));
+                                        }),
+                                    if(state.tabIndex == 4 || state.tabIndex == 5)
+                                      SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
+                                  ],
+                                ),
 
-                                  Row(
-                                    children: [
-                                      QuestCustomTabWidget(
-                                          selectedTabIndex: state.tabIndex,
-                                          tabIndex: 3,
-                                          title: "Year",
-                                          onTap: () {
-                                            context
-                                                .read<FoodLedgerTabChangeBloc>()
-                                                .add(TabChangeEvent(tabIndex: 3));
-                                          }),
-                                      if(state.tabIndex == 2 || state.tabIndex == 5)
-                                        SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
-                                    ],
-                                  ),
-                                  Row(
-                                    children: [
-                                      QuestCustomTabWidget(
-                                          selectedTabIndex: state.tabIndex,
-                                          tabIndex: 4,
-                                          title: "Month",
-                                          onTap: () {
-                                            context
-                                                .read<FoodLedgerTabChangeBloc>()
-                                                .add(TabChangeEvent(tabIndex: 4));
-                                          }),
-                                      if(state.tabIndex == 2 || state.tabIndex == 3)
-                                        SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
-                                    ],
-                                  ),
-                                  QuestCustomTabWidget(
-                                      selectedTabIndex: state.tabIndex,
-                                      tabIndex: 5,
-                                      title: "Week",
-                                      onTap: () {
-                                        context
-                                            .read<FoodLedgerTabChangeBloc>()
-                                            .add(TabChangeEvent(tabIndex: 5));
-                                      })
-                                ],
-                              ),
+                                Row(
+                                  children: [
+                                    QuestCustomTabWidget(
+                                        selectedTabIndex: state.tabIndex,
+                                        tabIndex: 3,
+                                        title: "Year",
+                                        onTap: () {
+                                          context
+                                              .read<FoodLedgerTabChangeBloc>()
+                                              .add(TabChangeEvent(tabIndex: 3));
+                                        }),
+                                    if(state.tabIndex == 2 || state.tabIndex == 5)
+                                      SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
+                                  ],
+                                ),
+
+                                Row(
+                                  children: [
+                                    QuestCustomTabWidget(
+                                        selectedTabIndex: state.tabIndex,
+                                        tabIndex: 4,
+                                        title: "Month",
+                                        onTap: () {
+                                          context
+                                              .read<FoodLedgerTabChangeBloc>()
+                                              .add(TabChangeEvent(tabIndex: 4));
+                                        }),
+                                    if(state.tabIndex == 2 || state.tabIndex == 3)
+                                      SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
+                                  ],
+                                ),
+
+                                QuestCustomTabWidget(
+                                    selectedTabIndex: state.tabIndex,
+                                    tabIndex: 5,
+                                    title: "Week",
+                                    onTap: () {
+                                      context
+                                          .read<FoodLedgerTabChangeBloc>()
+                                          .add(TabChangeEvent(tabIndex: 5));
+                                    })
+                              ],
                             ),
                           ),
                         ),

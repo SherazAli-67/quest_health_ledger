@@ -20,7 +20,7 @@ class QuestCustomTabWidget extends StatelessWidget{
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
         margin: const EdgeInsets.all(5),
         decoration: isSelected ? BoxDecoration(
             borderRadius: BorderRadius.circular(8), color: Colors.white) : null,
@@ -28,7 +28,7 @@ class QuestCustomTabWidget extends StatelessWidget{
           title,
           textAlign: TextAlign.center,
           style: TextStyle(
-              fontSize: 16, color: isSelected ? Colors.black : Colors.white),
+              fontSize: 15, color: isSelected ? Colors.black : Colors.white),
         ),
       ),
     );

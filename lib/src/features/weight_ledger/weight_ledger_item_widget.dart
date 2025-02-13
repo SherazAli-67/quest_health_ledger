@@ -31,7 +31,6 @@ class WeightLedgerItemWidget extends StatelessWidget{
             backgroundColor: Colors.white, // Red background
             // foregroundColor: Colors.white,
             icon: Icons.more_horiz_rounded, // Close (X) icon
-
             padding: EdgeInsets.zero, // Remove default padding
 
           ),
@@ -56,22 +55,25 @@ class WeightLedgerItemWidget extends StatelessWidget{
         ],
       ),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+
         decoration: BoxDecoration(
           color: AppColors.primaryBgColor, // Dark background color
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(DateFormat('MMMM d, yyyy').format(weightLedger.dateTime),
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white,fontFamily: fontFamilyHelvetica)),
-            Text(weightLedger.weight.toString(),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.white,)),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(DateFormat('MMMM d, yyyy').format(weightLedger.dateTime),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white,fontFamily: fontFamilyHelvetica)),
+              Text(weightLedger.weight.toString(),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white,)),
+            ],
+          ),
         ),
       ),
     );

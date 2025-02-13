@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:quest_health_ledger/src/models/weight_model.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
@@ -17,7 +16,7 @@ class AddWeightPage extends StatefulWidget{
 
 class _AddWeightPageState extends State<AddWeightPage> {
   late TextEditingController _weightController;
-  DateTime _selectedDateTime = DateTime.now();
+  DateTime? _selectedDateTime;
   @override
   void initState() {
     _weightController = TextEditingController();
@@ -64,7 +63,6 @@ class _AddWeightPageState extends State<AddWeightPage> {
                             child: TextField(
                               controller: _weightController,
                               cursorColor: Colors.grey,
-                              autofocus: true,
                               textAlign: TextAlign.end,
                               style: const TextStyle(fontSize: 18,
                                   fontWeight: FontWeight.w600,
@@ -72,6 +70,8 @@ class _AddWeightPageState extends State<AddWeightPage> {
                               decoration: const InputDecoration(
                                 contentPadding: EdgeInsets.zero,
                                 border: InputBorder.none,
+                                hintText: '•••',
+                                hintStyle: TextStyle(fontSize: 20, color: Colors.white),
                                 // Removes default border
                                 // labelStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white),
                                 enabledBorder: InputBorder.none,
@@ -97,7 +97,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
                     const Divider(color: AppColors.dividerColor,),
                     Padding(
                       padding: const EdgeInsets.only(
-                          left: 15, right: 15, bottom: 10),
+                          left: 15,  bottom: 10),
                       child: Row(
                         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         // crossAxisAlignment: CrossAxisAlignment.end,
@@ -108,13 +108,23 @@ class _AddWeightPageState extends State<AddWeightPage> {
                               color: Colors.white),)),
                           TextButton(
                               style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero
-                              ),
-                              onPressed: _onDatePickerTap, child: Text(
-                            getFormattedTime, style: const TextStyle(
-                              fontSize: 18,
-                              fontFamily: fontFamilyHelvetica,
-                              color: Colors.white),))
+                                  padding: EdgeInsets.zero),
+                              onPressed: _onDatePickerTap,
+                              child: _selectedDateTime == null
+                                  ? const Text('•••',
+                                      style:  TextStyle(
+                                          fontSize: 20, color: Colors.white),
+                                    )
+                                  : Padding(
+                                    padding: const EdgeInsets.only(right: 15.0),
+                                    child: Text(
+                                        getFormattedTime,
+                                        style: const TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w600,
+                                            color: Colors.white),
+                                      ),
+                                  ))
                         ],
                       ),
                     ),
@@ -146,9 +156,11 @@ class _AddWeightPageState extends State<AddWeightPage> {
                           )
                       ),
                       onPressed: (){
-                        if(_weightController.text.trim().isNotEmpty){
+                        if(_weightController.text.trim().isNotEmpty && _selectedDateTime != null){
                           int weight = int.parse(_weightController.text.trim());
-                          context.read<WeightProvider>().addWeightToConsumption(weight, _selectedDateTime);
+
+                          DateTime dateTime = DateTime(2025, 1, 29);
+                          context.read<WeightProvider>().addWeightToConsumption(weight, dateTime!);
                         }
                         Navigator.pop(context, true);
                       }, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),
@@ -163,7 +175,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
   }
 
   String get getFormattedTime {
-    return DateFormat("MMMM d, yyyy").format(_selectedDateTime);
+    return DateFormat("MMMM d, yyyy").format(_selectedDateTime!);
   }
 
   void _onDatePickerTap() async {
