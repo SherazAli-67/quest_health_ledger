@@ -11,5 +11,5 @@ class AppIcons {
   static const icAdd  = 'assets/images/svgs/u5239.svg';
   static const icAddDisabled = 'assets/images/pngs/u110.png';
   static const icAddEnabled = 'assets/images/pngs/u109.png';
-
+  static const icSettings = 'assets/images/pngs/u104.png';
 }

@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/graph/graph_chart_widget.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 import '../../../res/app_icons.dart';
+import 'fasting_graph_chart_widget.dart';
 
-class GraphPage extends StatefulWidget{
-  const GraphPage({super.key});
+class FastingGraphPage extends StatefulWidget{
+  const FastingGraphPage({super.key});
 
   @override
-  State<GraphPage> createState() => _GraphPageState();
+  State<FastingGraphPage> createState() => _FastingGraphPageState();
 }
 
-class _GraphPageState extends State<GraphPage> {
+class _FastingGraphPageState extends State<FastingGraphPage> {
   int selectedTabIndex = 0;
   String? selectedDate;
   String? selectedHours;
@@ -124,7 +124,7 @@ class _GraphPageState extends State<GraphPage> {
                   Text(selectedHours!, textAlign: TextAlign.center,  style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
                 ],
               ),
-              Expanded(child: GraphChartWidget(fastingData: provider.completedFastList, trackedHours: trackedHours,))
+              Expanded(child: FastingGraphChartWidget(fastingData: provider.completedFastList, trackedHours: trackedHours,))
             ],
           ),
         ),

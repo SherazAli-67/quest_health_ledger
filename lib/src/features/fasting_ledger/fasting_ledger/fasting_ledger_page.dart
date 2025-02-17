@@ -5,10 +5,10 @@ import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 
-import 'ledger_item_widget.dart';
+import 'fasting_ledger_item_widget.dart';
 
-class LedgerPage extends StatelessWidget{
-  const LedgerPage({super.key});
+class FastingLedgerPage extends StatelessWidget{
+  const FastingLedgerPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class LedgerPage extends StatelessWidget{
           List<FastModel> monthFasts = groupedFasts[monthYear]!;
       return Padding(
         padding: const EdgeInsets.only(bottom: 25.0),
-        child: LedgerItemWidget(monthKey: monthYear, monthFasts: monthFasts,),
+        child: FastingLedgerItem(monthKey: monthYear, monthFasts: monthFasts,),
       );
     });
   }

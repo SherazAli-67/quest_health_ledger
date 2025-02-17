@@ -160,7 +160,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
                           int weight = int.parse(_weightController.text.trim());
 
                           DateTime dateTime = DateTime(2025, 1, 29);
-                          context.read<WeightProvider>().addWeightToConsumption(weight, dateTime!);
+                          context.read<WeightProvider>().addWeightToConsumption(weight, dateTime);
                         }
                         Navigator.pop(context, true);
                       }, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),

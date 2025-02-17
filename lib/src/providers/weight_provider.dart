@@ -7,10 +7,15 @@ class WeightProvider extends ChangeNotifier{
 
   final String _weightGoalKey = 'weightGoal';
   final String _weightConsumedKey = 'weightConsumed';
+  final String _weightMeasurementUnitKey = 'weightMeasurementUnit';
 
+
+  String _selectedUnit = "lbs"; // Default to pounds
+  String get selectedUnit => _selectedUnit;
   int _weightGoal = 0;
 
   List<WeightModel> _weightConsumed = [];
+
   List<WeightModel> get weightConsumed {
      _weightConsumed.sort((a, b)=> b.dateTime.compareTo(a.dateTime));
      return _weightConsumed;
@@ -27,6 +32,7 @@ class WeightProvider extends ChangeNotifier{
   int get weightGoal => _weightGoal;
 
   WeightProvider(){
+    _initWeightMeasurement();
     _initWeightLedger();
   }
 
@@ -101,4 +107,17 @@ class WeightProvider extends ChangeNotifier{
     await prefs.setInt(_weightGoalKey, weight);
   }
 
+  void _initWeightMeasurement() async{
+    final prefs = await SharedPreferences.getInstance();
+    _selectedUnit = prefs.getString(_weightMeasurementUnitKey)?? 'lbs';
+    notifyListeners();
+  }
+
+  void setSelectedUnit(String unit) async{
+    final prefs = await SharedPreferences.getInstance();
+    _selectedUnit = unit;
+    notifyListeners();
+
+    await prefs.setString(_weightMeasurementUnitKey, _selectedUnit);
+  }
 }

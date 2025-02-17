@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/graph/graph_page.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/ledger_page/ledger_page.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/timer_main_page.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 
-import '../bloc_cubit/fasting_ledger_tab_change/fasting_ledger_tab_change_bloc.dart';
+import '../../bloc_cubit/fasting_ledger_tab_change/fasting_ledger_tab_change_bloc.dart';
+import 'fasting_graph/fasting_graph_page.dart';
+import 'fasting_ledger/fasting_ledger_page.dart';
+import 'fasting_timer_page/timer_main_page.dart';
 
-class FastingLedgerPage extends StatelessWidget{
-  const FastingLedgerPage({super.key});
+class FastingHomePage extends StatelessWidget{
+  const FastingHomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -124,9 +124,9 @@ class FastingLedgerPage extends StatelessWidget{
       case 0:
         return const TimerMainPage(key: ValueKey(0));
       case 1:
-        return const LedgerPage(key: ValueKey(1));
+        return const FastingLedgerPage(key: ValueKey(1));
       case 2:
-        return const GraphPage(key: ValueKey(2));
+        return const FastingGraphPage(key: ValueKey(2));
       default:
         return const TimerMainPage(key: ValueKey(0));
     }

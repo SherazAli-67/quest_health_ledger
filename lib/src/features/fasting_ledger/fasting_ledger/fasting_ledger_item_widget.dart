@@ -12,16 +12,16 @@ import '../../../res/app_colors.dart';
 import '../../../res/app_icons.dart';
 import '../../../res/app_text_styles.dart';
 
-class LedgerItemWidget extends StatefulWidget{
+class FastingLedgerItem extends StatefulWidget{
   final String monthKey;
   final List<FastModel> monthFasts;
-  const LedgerItemWidget({super.key, required this.monthKey,required this.monthFasts});
+  const FastingLedgerItem({super.key, required this.monthKey,required this.monthFasts});
 
   @override
-  State<LedgerItemWidget> createState() => _LedgerItemWidgetState();
+  State<FastingLedgerItem> createState() => _FastingLedgerItemState();
 }
 
-class _LedgerItemWidgetState extends State<LedgerItemWidget> {
+class _FastingLedgerItemState extends State<FastingLedgerItem> {
   bool viewMore = false;
   @override
   Widget build(BuildContext context) {

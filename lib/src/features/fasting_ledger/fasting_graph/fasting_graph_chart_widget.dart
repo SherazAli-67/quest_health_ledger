@@ -4,16 +4,16 @@ import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
-class GraphChartWidget extends StatefulWidget {
-  const GraphChartWidget({super.key, required this.fastingData, required this.trackedHours});
+class FastingGraphChartWidget extends StatefulWidget {
+  const FastingGraphChartWidget({super.key, required this.fastingData, required this.trackedHours});
   final List<FastModel> fastingData;
   final Function(String date, String hours) trackedHours;
 
   @override
-  State<GraphChartWidget> createState() => _GraphChartWidgetState();
+  State<FastingGraphChartWidget> createState() => _FastingGraphChartWidgetState();
 }
 
-class _GraphChartWidgetState extends State<GraphChartWidget> {
+class _FastingGraphChartWidgetState extends State<FastingGraphChartWidget> {
   late TrackballBehavior _trackballBehavior;
 
   @override

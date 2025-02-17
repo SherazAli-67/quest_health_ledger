@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/end_fast.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/elapsed_time_widget.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/fasting_time_widget.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger/timer_page/start_end_time_page.dart';
 import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 import 'package:quest_health_ledger/src/widgets/custom_circular_progress_indicator.dart';
 import 'dart:math';
+
+import 'elapsed_time_widget.dart';
+import 'fasting_time_widget.dart';
+import 'start_end_time_page.dart';
 
 class TimerMainPage extends StatefulWidget {
   const TimerMainPage({super.key});

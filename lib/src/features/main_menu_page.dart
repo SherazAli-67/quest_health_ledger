@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_main_menu.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/widgets/add_food_page.dart';
+import 'package:quest_health_ledger/src/features/settings/quest_settings_page.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/add_weight_page.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger_main_menu.dart';
-import 'package:quest_health_ledger/src/features/fasting_ledger_page.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger/fasting_home_page.dart';
 import 'package:quest_health_ledger/src/helpers/page_open_helper.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
@@ -19,7 +20,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
   late PageController _pageController;
   final List<Widget> _pages = [
     const FoodLedgerMainMenu(),
-    const FastingLedgerPage(),
+    const FastingHomePage(),
     const WeightLedgerMainMenu()
   ];
   int _currentIndex = 1;
@@ -48,11 +49,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
             itemCount:  _pages.length,
             controller: _pageController,
             // physics: const NeverScrollableScrollPhysics(),
-            onPageChanged: (index){
-              setState(() {
-                _currentIndex = index;
-              });
-            },
+            onPageChanged: (index)=> setState(()=> _currentIndex = index),
             itemBuilder: (ctx, index){
               return Column(
                 children: [
@@ -61,7 +58,11 @@ class _MainMenuPageState extends State<MainMenuPage> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: AppBar(
-                      leading: Image.asset('assets/images/pngs/u104.png'),
+                      leading: GestureDetector(
+                          onTap: (){
+                            PageOpenHelper.openPageFromBottom(context: context, child: const QuestSettingsPage());
+                          },
+                          child: Image.asset(AppIcons.icSettings,)),
                       leadingWidth: 25,
                       title: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -105,8 +106,6 @@ class _MainMenuPageState extends State<MainMenuPage> {
                             ),
                           ),
                         ),)
-
-
                       ],
                     ),
                   )
