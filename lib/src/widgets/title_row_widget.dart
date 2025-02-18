@@ -12,7 +12,7 @@ class TitleRowWidget extends StatelessWidget{
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(title, style: AppTextStyles.headingTextStyle),
-        Text(pageTitle, style: const TextStyle(fontSize: 24, color: Colors.white),)
+        Text(pageTitle, style: const TextStyle(fontSize: 24,),)
       ],
     );
   }

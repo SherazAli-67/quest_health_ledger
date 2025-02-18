@@ -5,6 +5,7 @@ import 'package:quest_health_ledger/src/bloc_cubit/food_ledger_tab_change/food_l
 import 'package:quest_health_ledger/src/features/main_menu_page.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/theme/app_theme.dart';
@@ -23,6 +24,9 @@ void main() {
         ChangeNotifierProvider<WeightProvider>(
           create: (_) => WeightProvider(),
         ),
+        ChangeNotifierProvider<ThemeServiceProvider>(
+          create: (_) => ThemeServiceProvider(),
+        ),
       ],
       child: const MyApp()));
 }
@@ -33,16 +37,16 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_)=> FastingLedgerTabChangeBloc()),
         BlocProvider(create: (_)=> FoodLedgerTabChangeBloc()),
-
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: appTitle,
-        theme: AppTheme.darkTheme,
+        theme: isDarkTheme ? AppTheme.darkTheme : AppTheme.lightTheme,
         home: const MainMenuPage()
       ),
     );

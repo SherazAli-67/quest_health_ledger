@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_main_menu.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/widgets/add_food_page.dart';
 import 'package:quest_health_ledger/src/features/settings/quest_settings_page.dart';
@@ -6,6 +7,7 @@ import 'package:quest_health_ledger/src/features/weight_ledger/add_weight_page.d
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger_main_menu.dart';
 import 'package:quest_health_ledger/src/features/fasting_ledger/fasting_home_page.dart';
 import 'package:quest_health_ledger/src/helpers/page_open_helper.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
 
@@ -24,6 +26,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
     const WeightLedgerMainMenu()
   ];
   int _currentIndex = 1;
+  late bool isDarkTheme;
   @override
   void initState() {
     _pageController = PageController(initialPage: 1);
@@ -43,7 +46,10 @@ class _MainMenuPageState extends State<MainMenuPage> {
 
   @override
   Widget build(BuildContext context) {
+    isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color primaryBgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Scaffold(
+      backgroundColor: isDarkTheme ? Colors.black : Colors.white,
       body: SafeArea(
         child: PageView.builder(
             itemCount:  _pages.length,
@@ -58,11 +64,12 @@ class _MainMenuPageState extends State<MainMenuPage> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: AppBar(
+                      backgroundColor: isDarkTheme ? Colors.black : Colors.white,
                       leading: GestureDetector(
                           onTap: (){
                             PageOpenHelper.openPageFromBottom(context: context, child: const QuestSettingsPage());
                           },
-                          child: Image.asset(AppIcons.icSettings,)),
+                          child: Image.asset(AppIcons.icNonActiveSettings)),
                       leadingWidth: 25,
                       title: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -76,33 +83,31 @@ class _MainMenuPageState extends State<MainMenuPage> {
                       ),
                       centerTitle: true,
                       actions: [
-                        Padding(padding: const EdgeInsets.symmetric(horizontal: 10),child:  _currentIndex != 1
-                            ? GestureDetector(
-                            onTap: () {
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: _currentIndex != 1
+                              ? GestureDetector(
+                              onTap: () {
                               if(_currentIndex == 0){
-                                PageOpenHelper.openPageFromBottom(
-                                    context: context,
-                                    child: const AddFoodPage());
+                                PageOpenHelper.openPageFromBottom(context: context, child: const AddFoodPage());
                               }else{
-                                PageOpenHelper.openPageFromBottom(
-                                    context: context,
-                                    child: const AddWeightPage());
+                                PageOpenHelper.openPageFromBottom(context: context, child: const AddWeightPage());
                               }
-
                             },
                             child: Image.asset(
                               AppIcons.icAddDisabled,
                               height: 25,
+                              // color: nonActiveColor,
                             ))
-                            : const CircleAvatar(
+                            :  CircleAvatar(
                           radius: 14,
-                          backgroundColor: AppColors.primaryBgColor,
+                          backgroundColor: primaryBgColor,
                           child: CircleAvatar(
                             radius: 12,
-                            backgroundColor: Colors.black,
+                            backgroundColor: isDarkTheme ? Colors.black : Colors.white,
                             child: CircleAvatar(
                               radius: 9,
-                              backgroundColor: AppColors.primaryBgColor,
+                              backgroundColor: primaryBgColor,
                             ),
                           ),
                         ),)
@@ -118,6 +123,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
 
   Widget _buildDotWidget({required int pageIndex,}) {
     bool isSelected = _currentIndex == pageIndex;
+    Color bgColor = isSelected && isDarkTheme ? Colors.white : isSelected && !isDarkTheme ? Colors.black : isDarkTheme? AppColors.nonActiveBtnColor : AppColors.nonActiveBtnColorWhite;
     return GestureDetector(
       onTap: () {
         _pageController.animateToPage(
@@ -128,9 +134,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
       },
       child: CircleAvatar(
         radius: isSelected ? 10 : 11,
-        backgroundColor: isSelected
-            ? Colors.white
-            : AppColors.primaryBgColor,
+        backgroundColor: bgColor,
       ),
     );
   }

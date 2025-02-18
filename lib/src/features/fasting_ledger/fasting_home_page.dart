@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 
 import '../../bloc_cubit/fasting_ledger_tab_change/fasting_ledger_tab_change_bloc.dart';
+import '../../providers/theme_service_provider.dart';
 import 'fasting_graph/fasting_graph_page.dart';
 import 'fasting_ledger/fasting_ledger_page.dart';
 import 'fasting_timer_page/timer_main_page.dart';
@@ -15,6 +17,8 @@ class FastingHomePage extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color primaryBgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
       child: Column(
@@ -26,7 +30,7 @@ class FastingHomePage extends StatelessWidget{
                 return Container(
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
-                      color: AppColors.primaryBgColor
+                      color: primaryBgColor
                   ),
                   child: IntrinsicHeight(
                     child: Row(
@@ -41,6 +45,7 @@ class FastingHomePage extends StatelessWidget{
                                     selectedTabIndex: state.tabIndex,
                                     tabIndex: 0,
                                     title: "Timer",
+                                    isDarkTheme: isDarkTheme,
                                     onTap: ()=> context.read<FastingLedgerTabChangeBloc>().add(TabChangeEvent(tabIndex: 0))
                                 ),
                               ),
@@ -55,6 +60,7 @@ class FastingHomePage extends StatelessWidget{
                                 selectedTabIndex: state.tabIndex,
                                 tabIndex: 1,
                                 title: "Ledger",
+                                isDarkTheme: isDarkTheme,
                                 onTap: ()=> context.read<FastingLedgerTabChangeBloc>().add(TabChangeEvent(tabIndex: 1))
                             )),
 
@@ -69,8 +75,8 @@ class FastingHomePage extends StatelessWidget{
                                       selectedTabIndex: state.tabIndex,
                                       tabIndex: 2,
                                       title: "Graph",
+                                      isDarkTheme: isDarkTheme,
                                       onTap: ()=> context.read<FastingLedgerTabChangeBloc>().add(TabChangeEvent(tabIndex: 2))
-
                                   ),
                                 ),
                               ],
@@ -137,27 +143,26 @@ class FastingHomePage extends StatelessWidget{
         required int tabIndex,
         required String title,
         required VoidCallback onTap,
+        required bool isDarkTheme
       }) {
     bool isSelected = tabIndex == selectedTabIndex;
+    Color textColor = isDarkTheme && isSelected ? Colors.black : isDarkTheme ? Colors.white : Colors.black;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(4),
         margin: const EdgeInsets.all(5),
-        decoration: isSelected ? _buildSelectedBoxDecoration() : null,
+        decoration: isSelected ? BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: isSelected ? Colors.white : Colors.black
+        ) : null,
         child:  Text(
           title,
           textAlign: TextAlign.center,
-          style:  TextStyle(fontSize: 16, color: isSelected ? Colors.black : Colors.white),
+          style:  TextStyle(fontSize: 16, color: textColor),
         ),
       ),
     );
   }
 
-  BoxDecoration _buildSelectedBoxDecoration() {
-    return BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.white
-    );
-  }
 }

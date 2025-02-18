@@ -6,10 +6,12 @@ import 'package:quest_health_ledger/src/features/fasting_ledger/end_fast.dart';
 import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
+import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 import 'package:quest_health_ledger/src/widgets/custom_circular_progress_indicator.dart';
 import 'dart:math';
 
+import '../../../providers/theme_service_provider.dart';
 import 'elapsed_time_widget.dart';
 import 'fasting_time_widget.dart';
 import 'start_end_time_page.dart';
@@ -44,7 +46,6 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
         loadFast();
       });
       debugPrint("Loading fast from timer page");
-
     });
   }
 
@@ -56,17 +57,25 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
   
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color primaryBgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Column(
       children: [
         Expanded(
-          child: Container(
-              width: double.infinity,
+          child: Card(
+            elevation: 0,
+              color: primaryBgColor,
+              /*width: double.infinity,
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: AppColors.primaryBgColor,
+                color: primaryBgColor
+                // color:  AppColors.primaryBgColor,
+              ),*/
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
               ),
-              padding: const EdgeInsets.all(20),
+              // padding: const EdgeInsets.all(20),
               child: Stack(
                 alignment: Alignment.center,
                 children: [
@@ -90,7 +99,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
                             ..setEntry(3, 2, 0.001) // Perspective effect
                             ..rotateY(angle), // Apply Y-axis rotation
                           child: isFront
-                              ? FastingTimeWidget(toggleCard: _toggleCard, currentFast: currentFast,)
+                              ? FastingTimeWidget(toggleCard: _toggleCard, currentFast: currentFast, isDarkTheme: isDarkTheme)
                               : Transform(
                               alignment: Alignment.center,
                               transform: Matrix4.identity()..rotateY(pi),
@@ -104,13 +113,18 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
 
           ),
         ),
-        Container(
-          width: double.infinity,
-          margin: const EdgeInsets.only(bottom: 10),
-          decoration: BoxDecoration(
+        Card(
+          elevation: 0,
+          color: primaryBgColor,
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
-            color: AppColors.primaryBgColor,
           ),
+          // width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 10),
+          /*decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: primaryBgColor,
+          ),*/
           child:  IntrinsicHeight(
             child: Consumer<FastingProvider>(
               builder: (context, fastingProvider, _) {
@@ -122,14 +136,23 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            GestureDetector(onTap: ()=> onStartAndEndTimeTap(comingForStart: true), child: const Text("Start Time", style: TextStyle(fontSize: 20, color: Colors.white),)),
+                            GestureDetector(
+                                onTap: () =>
+                                    onStartAndEndTimeTap(comingForStart: true),
+                                child: const Text(
+                                  "Start Time",
+                                  style: TextStyle(
+                                      fontSize: 20,),
+                                )),
                             // const Text("Start Time", style: TextStyle(fontSize: 20, color: Colors.white)),
                             const SizedBox(height: 2),
                             fastingProvider.startingTime.isNotEmpty
                                 ? Text(
                               fastingProvider.startingTime,
-                              style: const TextStyle(fontSize: 30, color: Colors.white, fontWeight: FontWeight.w600),
-                            )
+                                    style: const TextStyle(
+                                        fontSize: 30,
+                                        fontWeight: FontWeight.w600),
+                                  )
                                 : const Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -139,7 +162,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
                               ],
                             ),
                             const SizedBox(height: 2),
-                            const Text("Today", style: TextStyle(fontSize: 20, color: Colors.white)),
+                            const Text("Today", style: TextStyle(fontSize: 20,)),
                           ],
                         ),
                       ),
@@ -151,7 +174,14 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            GestureDetector(onTap: ()=> onStartAndEndTimeTap(comingForStart: false), child: const Text("End Time", style: TextStyle(fontSize: 20, color: Colors.white),)),
+                            GestureDetector(
+                                onTap: () =>
+                                    onStartAndEndTimeTap(comingForStart: false),
+                                child: const Text(
+                                  "End Time",
+                                  style: TextStyle(
+                                      fontSize: 20,),
+                                )),
                             fastingProvider.endingTime.isNotEmpty
                                 ? Text(
                               fastingProvider.endingTime,
@@ -166,7 +196,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
                               ],
                             ),
                             const SizedBox(height: 2),
-                            const Text("Tomorrow", style: TextStyle(fontSize: 20, color: Colors.white)),
+                            const Text("Tomorrow", style: TextStyle(fontSize: 20,)),
                           ],
                         ),
                       ),
@@ -181,7 +211,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
           width: double.infinity,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryBgColor,
+              backgroundColor: primaryBgColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -189,8 +219,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
             ),
             onPressed: currentFast != null ? ()=> endFast(isCancelled: true) : startNewFast,
             child: Text(currentFast != null ? 'END FAST' : 'START FAST',
-                style: AppTextStyles.headingTextStyle
-                    .copyWith(fontWeight: FontWeight.w600)),
+                style:  TextStyle(fontSize: 21, fontFamily: fontFamilyHelvetica, color: isDarkTheme ? Colors.white : Colors.black)),
           ),
         ),
       ],
@@ -204,9 +233,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
     } else {
       _controller.reverse(); // Animate backward to flip back
     }
-    setState(() {
-      showElapsedTime = !showElapsedTime;
-    });
+    setState((()=> showElapsedTime = !showElapsedTime));
   }
 
   /// Load FastModel from SharedPreferences

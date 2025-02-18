@@ -11,5 +11,13 @@ class AppIcons {
   static const icAdd  = 'assets/images/svgs/u5239.svg';
   static const icAddDisabled = 'assets/images/pngs/u110.png';
   static const icAddEnabled = 'assets/images/pngs/u109.png';
-  static const icSettings = 'assets/images/pngs/u104.png';
+
+  static const icNonActiveSettings = 'assets/images/pngs/u103.png';
+  static const icActiveSettings = 'assets/images/pngs/u103.png';
+
+  //App icons
+  static const icBlackWhiteThemeIcon = 'assets/images/app_icons/black-quest-on-white.png';
+  static const icRedWhiteThemeIcon = 'assets/images/app_icons/red-quest-on-white.png';
+  static const icWhiteBlackThemeIcon = 'assets/images/app_icons/white-quest-on-black.png';
+  static const icWhiteRedThemeIcon = 'assets/images/app_icons/white-quest-on-red.png';
 }
