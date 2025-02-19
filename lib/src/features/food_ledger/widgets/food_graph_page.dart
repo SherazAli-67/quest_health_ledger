@@ -10,6 +10,7 @@ import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 import '../../../models/foods_model.dart';
+import '../../../providers/theme_service_provider.dart';
 import '../../../res/app_text_styles.dart';
 
 class FoodGraphPage extends StatefulWidget{
@@ -25,17 +26,21 @@ class _FoodGraphPageState extends State<FoodGraphPage> {
   @override
   Widget build(BuildContext context) {
     final foodsProvider = Provider.of<FoodsProvider>(context);
+
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(builder: (ctx, state){
 
       return Container(
         padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: AppColors.primaryBgColor
+              color:bgColor
           ),
           child: LineChartSample(
             foods: getFilteredData(foodsProvider.foodsConsumed, state.tabIndex),
             caloriesLimit: foodsProvider.caloriesLimit,
+            isDarkTheme: isDarkTheme,
           ));
     });
   }
@@ -56,11 +61,13 @@ class _FoodGraphPageState extends State<FoodGraphPage> {
 class LineChartSample extends StatefulWidget {
   final List<FoodsModel> foods;
   final int caloriesLimit;
-
+  final bool isDarkTheme;
   const LineChartSample(
       {super.key,
       required this.foods,
-      required this.caloriesLimit,});
+      required this.caloriesLimit,
+      required this.isDarkTheme
+      });
 
   @override
   State<LineChartSample> createState() => _LineChartSampleState();
@@ -81,13 +88,12 @@ class _LineChartSampleState extends State<LineChartSample> {
       activationMode: ActivationMode.longPress,
       tooltipAlignment: ChartAlignment.center,
       lineWidth: 1.5,
-      lineColor: Colors.white,
+      lineColor: widget.isDarkTheme ? Colors.white : Colors.black,
       lineDashArray: const [8, 8], // Dotted trackball line
       tooltipDisplayMode: TrackballDisplayMode.floatAllPoints,
-      tooltipSettings: const InteractiveTooltip(
+      tooltipSettings:  const InteractiveTooltip(
         enable: false,
-        color: Colors.black,
-        textStyle: TextStyle(color: Colors.white, fontSize: 12),
+        textStyle: TextStyle(fontSize: 12),
       ),
     );
   
@@ -95,6 +101,8 @@ class _LineChartSampleState extends State<LineChartSample> {
 
   @override
   Widget build(BuildContext context) {
+    Color bgColor = widget.isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+
     _processFoodData();
     return Column(
       children: [
@@ -109,7 +117,7 @@ class _LineChartSampleState extends State<LineChartSample> {
               ),
               const CircleAvatar(
                 radius: 3,
-                backgroundColor: Colors.white,
+                // backgroundColor: Colors.white,
               ),
               const SizedBox(
                 width: 10,
@@ -121,7 +129,7 @@ class _LineChartSampleState extends State<LineChartSample> {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: AppColors.primaryBgColor,
+              color: bgColor,
             ),
             child: SfCartesianChart(
               margin: const EdgeInsets.only(right: 10),
@@ -132,7 +140,7 @@ class _LineChartSampleState extends State<LineChartSample> {
                 edgeLabelPlacement: EdgeLabelPlacement.shift,
                 majorGridLines: const MajorGridLines(width: 0),
                 axisLine: const AxisLine(width: 0),
-                labelStyle: const TextStyle(color: Colors.white),
+                labelStyle: const TextStyle(),
                 labelAlignment: LabelAlignment.start,
               ),
               primaryYAxis: NumericAxis(
@@ -155,7 +163,7 @@ class _LineChartSampleState extends State<LineChartSample> {
                     dashArray: const <double>[5, 5],
                     borderColor: AppColors.dividerColor,
                     text: widget.caloriesLimit.toString(),
-                    textStyle: const TextStyle(color: Colors.white, fontSize: 12),
+                    textStyle: const TextStyle(fontSize: 12),
                     verticalTextAlignment: TextAnchor.start,
                     horizontalTextAlignment: TextAnchor.start,
                   ),

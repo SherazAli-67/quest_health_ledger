@@ -8,6 +8,7 @@ import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 
 import '../../../helpers/page_open_helper.dart';
+import '../../../providers/theme_service_provider.dart';
 import '../../../widgets/delete_entry_page.dart';
 
 class AddFoodPage extends StatefulWidget{
@@ -35,7 +36,13 @@ class _AddFoodPageState extends State<AddFoodPage> {
 
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Color dividerColor = isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite;
+    Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
+
     return Scaffold(
+      backgroundColor: isDarkTheme ? Colors.black : Colors.white,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
@@ -46,7 +53,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryBgColor, 
+                  color: bgColor,
                   borderRadius: BorderRadius.circular(10)
                 ),
                 child: Column(
@@ -54,36 +61,59 @@ class _AddFoodPageState extends State<AddFoodPage> {
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10), child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text("Food", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                        selectedFood == null
+                           Text(
+                            "Food",
+                            style: TextStyle(
+                                fontSize: 18,
+                                fontFamily: fontFamilyHelvetica,
+                                color:textIconColor),
+                          ),
+                          selectedFood == null
                             ? Row(
                           children: List.generate(3, (index){
-                            return const Padding(
-                              padding: EdgeInsets.only(right: 5.0),
+                            return  Padding(
+                              padding: const EdgeInsets.only(right: 5.0),
                               child: CircleAvatar(
                                 radius: 2,
-                                backgroundColor: Colors.white,
+                                backgroundColor: textIconColor,
                               ),
                             );
                           }),
                         )
-                            : Text(selectedFood!.foodName,  style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                      ],
+                              : Text(
+                                  selectedFood!.foodName,
+                                  style:  TextStyle(
+                                      fontSize: 18,
+                                      fontFamily: fontFamilyHelvetica,
+                                      color: textIconColor),
+                                ),
+                        ],
                     ),),
                     Container(
                       height: 1,
                       width: double.infinity,
-                      color: AppColors.dividerColor,
+                      color: dividerColor,
                     ),
-                    Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10), child: Row(
-                      children: [
-                        const Expanded(child:  Text("Servings", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),),
-                        Expanded(child: TextField(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 15, vertical: 10),
+                      child: Row(
+                        children: [
+                           Expanded(
+                            child: Text(
+                              "Servings",
+                              style: TextStyle(
+                                  fontSize: 18,
+                                  fontFamily: fontFamilyHelvetica,
+                                  color: textIconColor),
+                            ),
+                          ),
+                          Expanded(child: TextField(
                           controller: _servicesCountController,
                           keyboardType: TextInputType.number,
                           textAlign: TextAlign.end,
                           onTapOutside: (_)=> FocusManager.instance.primaryFocus!.unfocus(),
-                          style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),
+                          style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),
                           decoration: const InputDecoration(
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
@@ -102,14 +132,28 @@ class _AddFoodPageState extends State<AddFoodPage> {
                     Container(
                       height: 1,
                       width: double.infinity,
-                      color: AppColors.dividerColor,
+                      color: dividerColor,
                     ),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20), child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text("Calories", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                        Text(selectedFood != null ? selectedFood!.caloriesCount.toString() : '0 Cal',  style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                      ],
+                           Text(
+                            "Calories",
+                            style: TextStyle(
+                                fontSize: 18,
+                                fontFamily: fontFamilyHelvetica,
+                                color: textIconColor),
+                          ),
+                          Text(
+                            selectedFood != null
+                                ? selectedFood!.caloriesCount.toString()
+                                : '0 Cal',
+                            style:  TextStyle(
+                                fontSize: 18,
+                                fontFamily: fontFamilyHelvetica,
+                                color: textIconColor),
+                          ),
+                        ],
                     ),),
                   ],
                 ),
@@ -167,16 +211,25 @@ class _AddFoodPageState extends State<AddFoodPage> {
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                      color: AppColors.primaryBgColor,
+                      color: bgColor,
                       borderRadius: BorderRadius.circular(10)
                   ),
                 
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Padding(padding: EdgeInsets.all(10), child: Text("Select Food From Your Database", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white),),),
+                       Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Text(
+                          "Select Food From Your Database",
+                          style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: textIconColor),
+                        ),
+                      ),
                       Container(
-                       color: Colors.black,
+                       color: dividerColor,
                         height: 1,
                         width: double.infinity,
                       ),
@@ -218,13 +271,13 @@ class _AddFoodPageState extends State<AddFoodPage> {
                                             Padding(padding: const EdgeInsets.all(15), child: Row(
                                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                               children: [
-                                                Text(food.foodName, style:const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                                                Text(food.caloriesCount.toString(),  style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
+                                                Text(food.foodName, style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
+                                                Text(food.caloriesCount.toString(),  style:  TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
                                               ],
                                             ),),
                                             if(index != foodsService.myFoods.length-1)
                                               Container(
-                                                color: AppColors.dividerColor,
+                                                color: dividerColor,
                                                 height: 1,
                                                 width: double.infinity,
                                               ),

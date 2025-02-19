@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/widgets/quest_custom_tab_widget.dart';
 
 import '../../../bloc_cubit/food_ledger_tab_change/food_ledger_tab_change_bloc.dart';
+import '../../../providers/theme_service_provider.dart';
 import '../../../res/app_colors.dart';
 import '../../../res/app_icons.dart';
 
@@ -14,6 +16,8 @@ class GraphTab extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Container(
       padding: const EdgeInsets.only(left: 5.0, top: 0, bottom: 0),
       child: Column(
@@ -29,7 +33,7 @@ class GraphTab extends StatelessWidget{
                         Container(
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
-                              color: AppColors.primaryBgColor),
+                              color: bgColor),
                           padding: const EdgeInsets.only(right: 5),
                           child: Row(
                             children: [
@@ -62,7 +66,7 @@ class GraphTab extends StatelessWidget{
                           child: Container(
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
-                                color: AppColors.primaryBgColor),
+                                color: bgColor),
                             child: Row(
                               children: [
                                 Row(

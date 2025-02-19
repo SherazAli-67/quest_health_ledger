@@ -12,10 +12,12 @@ import '../../res/app_colors.dart';
 
 class WeightLedgerItemWidget extends StatelessWidget{
   final WeightModel weightLedger;
-  const WeightLedgerItemWidget({super.key, required this.weightLedger});
+  final bool isDarkTheme;
+  const WeightLedgerItemWidget({super.key, required this.weightLedger, required this.isDarkTheme});
 
   @override
   Widget build(BuildContext context) {
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     final weightProvider = Provider.of<WeightProvider>(context);
     return Slidable(
       endActionPane: ActionPane(
@@ -26,9 +28,9 @@ class WeightLedgerItemWidget extends StatelessWidget{
             onPressed: (context) {
               PageOpenHelper.openPageFromBottom(
                   context: context,
-                  child: EditWeightPage(weight: weightLedger));
+                  child: EditWeightPage(weight: weightLedger, isDarkTheme: isDarkTheme,));
             },
-            backgroundColor: Colors.white, // Red background
+            backgroundColor: isDarkTheme ? Colors.white : Colors.black, // Red background
             // foregroundColor: Colors.white,
             icon: Icons.more_horiz_rounded, // Close (X) icon
             padding: EdgeInsets.zero, // Remove default padding
@@ -57,7 +59,7 @@ class WeightLedgerItemWidget extends StatelessWidget{
       child: Container(
 
         decoration: BoxDecoration(
-          color: AppColors.primaryBgColor, // Dark background color
+          color: bgColor, // Dark background color
           borderRadius: BorderRadius.circular(10),
         ),
         child: Padding(
@@ -66,12 +68,12 @@ class WeightLedgerItemWidget extends StatelessWidget{
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(DateFormat('MMMM d, yyyy').format(weightLedger.dateTime),
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white,fontFamily: fontFamilyHelvetica)),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,fontFamily: fontFamilyHelvetica)),
               Text(weightLedger.weight.toString(),
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
-                    color: Colors.white,)),
+                   )),
             ],
           ),
         ),

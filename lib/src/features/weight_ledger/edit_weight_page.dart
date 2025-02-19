@@ -8,8 +8,9 @@ import '../../res/app_colors.dart';
 import '../../res/app_strings.dart';
 
 class EditWeightPage extends StatefulWidget{
-  const EditWeightPage({super.key, required this.weight});
+  const EditWeightPage({super.key, required this.weight, required this.isDarkTheme});
   final WeightModel weight;
+  final bool isDarkTheme;
   @override
   State<EditWeightPage> createState() => _EditWeightPageState();
 }
@@ -31,7 +32,10 @@ class _EditWeightPageState extends State<EditWeightPage> {
   }
   @override
   Widget build(BuildContext context) {
+    Color bgColor = widget.isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Color textIconColor = widget.isDarkTheme ? Colors.white : Colors.black;
     return Scaffold(
+      backgroundColor: widget.isDarkTheme ? Colors.black : Colors.white,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
@@ -44,7 +48,7 @@ class _EditWeightPageState extends State<EditWeightPage> {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: AppColors.primaryBgColor,
+                  color: bgColor,
                 ),
                 child: Column(
                   children: [
@@ -55,19 +59,19 @@ class _EditWeightPageState extends State<EditWeightPage> {
                         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         // crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Expanded(child: Text("Weight",
+                           Expanded(child: Text("Weight",
                             style: TextStyle(fontSize: 18,
                                 fontWeight: FontWeight.w500,
-                                color: Colors.white),)),
+                                color: textIconColor),)),
                           Expanded(
                             child: TextField(
                               controller: _weightController,
                               cursorColor: Colors.grey,
                               autofocus: true,
                               textAlign: TextAlign.end,
-                              style: const TextStyle(fontSize: 18,
+                              style:  TextStyle(fontSize: 18,
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white),
+                                  color: textIconColor),
                               decoration: const InputDecoration(
                                 contentPadding: EdgeInsets.zero,
                                 border: InputBorder.none,
@@ -101,19 +105,19 @@ class _EditWeightPageState extends State<EditWeightPage> {
                         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         // crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Expanded(child: Text("Date", style: TextStyle(
+                           Expanded(child: Text("Date", style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
-                              color: Colors.white),)),
+                              color: textIconColor),)),
                           TextButton(
                               style: TextButton.styleFrom(
                                   padding: EdgeInsets.zero
                               ),
                               onPressed: _onDatePickerTap, child: Text(
-                            getFormattedTime, style: const TextStyle(
+                            getFormattedTime, style: TextStyle(
                               fontSize: 18,
                               fontFamily: fontFamilyHelvetica,
-                              color: Colors.white),))
+                              color: textIconColor),))
                         ],
                       ),
                     ),
@@ -125,14 +129,14 @@ class _EditWeightPageState extends State<EditWeightPage> {
                 children: [
                   Expanded(child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
+                          backgroundColor: textIconColor,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5)
                           )
                       ),
                       onPressed: (){
                         Navigator.of(context).pop();
-                      }, child: const Text('CANCEL',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),
+                      }, child:  Text('CANCEL',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: widget.isDarkTheme ? Colors.black : Colors.white),))),
 
                   const SizedBox(
                     width: 20,

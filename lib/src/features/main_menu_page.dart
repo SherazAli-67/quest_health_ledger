@@ -69,7 +69,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
                           onTap: (){
                             PageOpenHelper.openPageFromBottom(context: context, child: const QuestSettingsPage());
                           },
-                          child: Image.asset(AppIcons.icNonActiveSettings)),
+                          child: Image.asset(AppIcons.icNonActiveSettings, color: isDarkTheme ? AppColors.nonActiveBtnColor : AppColors.nonActiveBtnColorWhite,)),
                       leadingWidth: 25,
                       title: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -97,7 +97,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
                             child: Image.asset(
                               AppIcons.icAddDisabled,
                               height: 25,
-                              // color: nonActiveColor,
+                              color: isDarkTheme ? AppColors.nonActiveBtnColor : AppColors.nonActiveBtnColorWhite,
                             ))
                             :  CircleAvatar(
                           radius: 14,

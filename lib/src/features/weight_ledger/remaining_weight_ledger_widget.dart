@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
@@ -10,6 +11,8 @@ class RemainingWeightWidget extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Consumer<WeightProvider>(builder: (ctx, weightProviderService, _){
       int currentLBS = weightProviderService.totalWeightConsumed;
       return Padding(
@@ -19,7 +22,7 @@ class RemainingWeightWidget extends StatelessWidget{
             Container(
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
-                  color: AppColors.primaryBgColor
+                  color: bgColor
               ),
               child:  IntrinsicHeight(
                 child: Row(
@@ -35,13 +38,13 @@ class RemainingWeightWidget extends StatelessWidget{
                                   padding:  EdgeInsets.zero,
                                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 ),
-                                onPressed: null, icon: const Icon(Icons.more_horiz_rounded,color: AppColors.primaryBgColor,),)
+                                onPressed: null, icon: Icon(Icons.more_horiz_rounded,color: bgColor),)
                           ),
                            Padding(
                             padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 10),
                             child: Column(
                               children: [
-                                const Text("Current", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica, color: Colors.white),),
+                                const Text("Current", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica),),
                                 currentLBS == 0
                                     ? const Icon(
                                         Icons.more_horiz_rounded,
@@ -62,19 +65,19 @@ class RemainingWeightWidget extends StatelessWidget{
                         ],
                       ),
                     ),
-                    const VerticalDivider(color: AppColors.dividerColor,),
+                    VerticalDivider(color: isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite,),
                     Expanded(
                       child: Column(
                         children: [
                           Align(
                               alignment: Alignment.topRight,
-                              child: IconButton(onPressed: toggleCardTap, icon: const Icon(Icons.more_horiz_rounded,color: Colors.white,),)
+                              child: IconButton(onPressed: toggleCardTap, icon:  Icon(Icons.more_horiz_rounded,color: isDarkTheme ? Colors.white : Colors.black,),)
                           ),
                            Padding(
                              padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 10),
                             child: Column(
                               children: [
-                                const Text("Goal", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica, color: Colors.white),),
+                                const Text("Goal", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica,),),
                                 Text("${weightProviderService.weightGoal} lbs", style: const TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: AppColors.lightBlueColor),),
                                 _buildRemainingWeightWidget(weightProvider: weightProviderService)                              ],
                             ),

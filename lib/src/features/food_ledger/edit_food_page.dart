@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/data/app_data.dart';
 import 'package:quest_health_ledger/src/models/foods_model.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
+import '../../providers/theme_service_provider.dart';
 import '../../res/app_colors.dart';
 import '../../res/app_strings.dart';
 
@@ -30,7 +31,12 @@ class _EditFoodPageState extends State<EditFoodPage> {
   }
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color primaryBgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
+
     return Scaffold(
+      backgroundColor: isDarkTheme ? Colors.black : Colors.white,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
@@ -41,7 +47,7 @@ class _EditFoodPageState extends State<EditFoodPage> {
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                    color: AppColors.primaryBgColor,
+                    color: primaryBgColor,
                     borderRadius: BorderRadius.circular(10)
                 ),
                 child: Column(
@@ -49,24 +55,36 @@ class _EditFoodPageState extends State<EditFoodPage> {
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10), child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text("Food", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                         Text(widget.food.foodName,  style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                      ],
+                           Text(
+                            "Food",
+                            style: TextStyle(
+                                fontSize: 18,
+                                fontFamily: fontFamilyHelvetica,
+                                color: textIconColor),
+                          ),
+                          Text(
+                            widget.food.foodName,
+                            style:  TextStyle(
+                                fontSize: 18,
+                                fontFamily: fontFamilyHelvetica,
+                                color: textIconColor),
+                          ),
+                        ],
                     ),),
                     Container(
                       height: 1,
                       width: double.infinity,
-                      color: AppColors.dividerColor,
+                      color: isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite,
                     ),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10), child: Row(
                       children: [
-                        const Expanded(child:  Text("Servings", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),),
+                         Expanded(child:  Text("Servings", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color:textIconColor),),),
                         Expanded(child: TextField(
                           controller: servingCountController,
                           keyboardType: TextInputType.number,
                           textAlign: TextAlign.end,
                           onTapOutside: (_)=> FocusManager.instance.primaryFocus!.unfocus(),
-                          style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),
+                          style:  TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),
                           decoration: const InputDecoration(
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
@@ -85,13 +103,13 @@ class _EditFoodPageState extends State<EditFoodPage> {
                     Container(
                       height: 1,
                       width: double.infinity,
-                      color: AppColors.dividerColor,
+                      color: isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite,
                     ),
                     Padding(padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20), child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text("Calories", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-                        Text(widget.food.caloriesCount.toString(),  style: const TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
+                         Text("Calories", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
+                        Text(widget.food.caloriesCount.toString(),  style:  TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica,  color: textIconColor),),
                       ],
                     ),),
 

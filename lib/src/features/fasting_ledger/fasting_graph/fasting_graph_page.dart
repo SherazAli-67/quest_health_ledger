@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 import '../../../res/app_icons.dart';
@@ -18,14 +19,17 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
   int selectedTabIndex = 0;
   String? selectedDate;
   String? selectedHours;
-
+  late  bool isDarkTheme;
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<FastingProvider>(context);
+    isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+
     return SizedBox(
       width: double.infinity,
       child: Card(
-        color: AppColors.primaryBgColor,
+        color: bgColor,
         child: Padding(
           padding: const EdgeInsets.only(top: 10.0),
           child: Column(
@@ -34,7 +38,7 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
                 margin: const EdgeInsets.only(left: 10),
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    color: AppColors.primaryBgColor
+                    color: bgColor
                 ),
                 child: IntrinsicHeight(
                   child: Row(
@@ -137,27 +141,26 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
         required String title,
       }) {
     bool isSelected = tabIndex == selectedTabIndex;
+    Color textColor = isDarkTheme && isSelected ? Colors.black : !isDarkTheme && isSelected ? Colors.white : isDarkTheme ? Colors.white : Colors.black;
     return GestureDetector(
       onTap: ()=> setState(()=>  selectedTabIndex = tabIndex),
       child: Container(
         padding: const EdgeInsets.all(4),
         margin: const EdgeInsets.all(5),
-        decoration: isSelected ? _buildSelectedBoxDecoration() : null,
+        decoration: isSelected ? BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: isDarkTheme ? Colors.white : Colors.black
+        ): null,
         child:  Text(
           title,
           textAlign: TextAlign.center,
-          style:  TextStyle(fontSize: 18, color: isSelected ? Colors.black : Colors.white),
+          style:  TextStyle(fontSize: 18, color: textColor),
         ),
       ),
     );
   }
 
-  BoxDecoration _buildSelectedBoxDecoration() {
-    return BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: Colors.white
-    );
-  }
+
 
   void trackedHours(String date, String hours){
     selectedDate = date;

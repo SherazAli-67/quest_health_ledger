@@ -8,6 +8,7 @@ import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/widgets/delete_entry_page.dart';
 import '../../../helpers/page_open_helper.dart';
 import '../../../models/foods_model.dart';
+import '../../../providers/theme_service_provider.dart';
 import '../../../res/app_colors.dart';
 
 class FoodLedgerItemWidget extends StatefulWidget{
@@ -21,23 +22,25 @@ class FoodLedgerItemWidget extends StatefulWidget{
 
 class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
   bool viewMore = false;
-
   late FoodsProvider foodsProvider;
+  late bool isDarkTheme;
   @override
   void initState() {
-
     super.initState();
   }
   @override
   Widget build(BuildContext context) {
+
+    isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     foodsProvider = Provider.of<FoodsProvider>(context);
-    return AnimatedCrossFade(firstChild: _buildCollapsedWidget(),
-      secondChild: _buildExpandedWidget(),
+    return AnimatedCrossFade(firstChild: _buildCollapsedWidget(bgColor: bgColor),
+      secondChild: _buildExpandedWidget(bgColor: bgColor),
       crossFadeState: viewMore ? CrossFadeState.showSecond : CrossFadeState.showFirst,
       duration: const Duration(milliseconds: 600),);
   }
 
-  _buildCollapsedWidget() {
+  _buildCollapsedWidget({required Color bgColor}) {
     String formattedDate = DateFormat('MMM d, yyyy').format(widget.dateTime);
     bool isTodayDate = isToday(widget.dateTime);
     return GestureDetector(
@@ -46,35 +49,49 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
         margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
-          color: isTodayDate ? AppColors.progressBlueColor : AppColors.primaryBgColor, // Dark background color
+          color: isTodayDate ? AppColors.progressBlueColor : bgColor, // Dark background color
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(isTodayDate ? 'Today, $formattedDate' : formattedDate, style: TextStyle(fontSize: 18, color:  isTodayDate ? Colors.black : Colors.white)),
-            Text(caloriesCount.toString(), style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color:  isTodayDate ? Colors.black : Colors.white),)
+            Text(isTodayDate ? 'Today, $formattedDate' : formattedDate,
+                style: TextStyle(
+                    fontSize: 18,
+                    color: isTodayDate
+                        ? Colors.black
+                        : isDarkTheme
+                            ? Colors.white
+                            : Colors.black)),
+            Text(
+              caloriesCount.toString(),
+              style: TextStyle(
+                  fontSize: 18,
+                  fontFamily: fontFamilyHelvetica,
+                  color: isTodayDate ? Colors.black : isDarkTheme
+                      ? Colors.white
+                      : Colors.black),
+            )
           ],
         ),
       ),
     );
   }
 
-  _buildExpandedWidget() {
+  _buildExpandedWidget({required Color bgColor}) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.primaryBgColor, // Dark background color
+        color: bgColor, // Dark background color
         borderRadius: BorderRadius.circular(10),
       ),
       margin: const EdgeInsets.only(bottom: 10),
       child: Column(
         children: [
-          _buildCollapsedWidget(),
+          _buildCollapsedWidget(bgColor: bgColor),
           if(!isToday(widget.dateTime))
             Container(
               height: 1,
-              color: AppColors.dividerColor,
+              color: isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite,
               width: double.infinity,
             ),
           SingleChildScrollView(
@@ -128,12 +145,15 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(food.foodName,
-                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white,fontFamily: fontFamilyHelvetica)),
+                                style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w500,
+                                    fontFamily: fontFamilyHelvetica)),
                             Text(food.caloriesCount.toString(),
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w500,
-                                  color: Colors.white,)),
+                                 )),
                           ],
                         ),
                       ),

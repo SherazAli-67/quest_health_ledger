@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/widgets/quest_custom_tab_widget.dart';
 
 import '../../bloc_cubit/food_ledger_tab_change/food_ledger_tab_change_bloc.dart';
@@ -15,15 +17,16 @@ class LedgerTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Column(
       children: [
         BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(
             builder: (_, state) {
-
               return Container(
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    color: AppColors.primaryBgColor),
+                    color: bgColor),
                 child: IntrinsicHeight(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,

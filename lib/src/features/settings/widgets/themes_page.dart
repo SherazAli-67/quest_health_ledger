@@ -69,51 +69,30 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
             onTap: (){
               themeServiceProvider.setAppTheme(theme: AppTheme.darkTheme);
             },
-            child: Row(
+            child:  _buildColorItem(color: _baseColors[0], index: 0, isSelected: themeServiceProvider.isDarkTheme),
+
+           /* Row(
               children: [
                 _buildColorItem(color: _baseColors[0], index: 0, isSelected: themeServiceProvider.isDarkTheme),
-                _buildColorItem(color: _baseColors[1], index: 1, isSelected: themeServiceProvider.isDarkTheme),
+                _buildColorItem(color: _baseColors[3], index: 3, isSelected: themeServiceProvider.isDarkTheme),
               ],
-            ),
+            ),*/
           ),
           const SizedBox(height: 20,),
           GestureDetector(
             onTap: (){
               themeServiceProvider.setAppTheme(theme: AppTheme.lightTheme);
             },
-            child: Row(
+            child: _buildColorItem(color: _baseColors[2], index: 3, isSelected: !themeServiceProvider.isDarkTheme),
+
+            /*Row(
               children: [
                 _buildColorItem(color: _baseColors[2], index: 3, isSelected: !themeServiceProvider.isDarkTheme),
                 _buildColorItem(color: _baseColors[3], index: 1, isSelected: !themeServiceProvider.isDarkTheme),
               ],
-            ),
+            ),*/
           ),
           const SizedBox(height: 10,),
-          /*Row(
-            children: [
-              Expanded(
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(child: _buildColorItem(color: _baseColors[0])),
-                          Expanded(child:  _buildColorItem(color: _baseColors[1])),
-                        ],
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: _buildColorItem(color: _baseColors[2])),
-                          Expanded(child:  _buildColorItem(color: _baseColors[3])),
-                        ],
-                      ),
-                    ],
-                  )
-              ),
-              const Expanded(child: SizedBox()),
-            ],
-          )*/
         ],
       );
     });

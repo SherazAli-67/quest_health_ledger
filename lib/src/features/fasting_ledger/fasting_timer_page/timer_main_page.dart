@@ -65,6 +65,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
           child: Card(
             elevation: 0,
               color: primaryBgColor,
+              margin: EdgeInsets.only(bottom: 10),
               /*width: double.infinity,
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
@@ -84,7 +85,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
                     lineWidth: 40,
                     percent: currentFast != null ? elapsedTimePercentage(): 0.0,
                     backgroundColor: Colors.white,
-                    progressColor: AppColors.progressBlueColor,),
+                    progressColor: isDarkTheme ? AppColors.progressBlueColor : AppColors.progressRedColor,),
                   Center(
                     child: AnimatedBuilder(
                       animation: _animation,
@@ -211,6 +212,7 @@ class _TimerMainPageState extends State<TimerMainPage> with SingleTickerProvider
           width: double.infinity,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
+              elevation: 0,
               backgroundColor: primaryBgColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),

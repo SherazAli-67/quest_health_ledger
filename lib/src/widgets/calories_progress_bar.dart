@@ -6,11 +6,13 @@ class CalorieProgressBar extends StatelessWidget {
   final int currentCalories;
   final int goalCalories;
   final bool isEmpty;
+  final Color progressColor;
   const CalorieProgressBar({
     super.key,
     required this.currentCalories,
     required this.goalCalories,
-    this.isEmpty = false
+    this.isEmpty = false,
+    this.progressColor = AppColors.progressBlueColor
   });
 
   @override
@@ -18,7 +20,6 @@ class CalorieProgressBar extends StatelessWidget {
     Size size = MediaQuery.of(context).size;
     double progress = (currentCalories / goalCalories).clamp(0.0, 1.0);
     double maxWidth = size.width*0.8; // Adjust as needed
-
     bool isCompleted = currentCalories >= goalCalories;
     return Stack(
       children: [
@@ -26,7 +27,6 @@ class CalorieProgressBar extends StatelessWidget {
         Container(
           width: maxWidth,
           height: 40,
-
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: Colors.white,
@@ -39,13 +39,22 @@ class CalorieProgressBar extends StatelessWidget {
           width: maxWidth * progress,
           height: 40,
           decoration: BoxDecoration(
-            color: currentCalories >= goalCalories ? AppColors.colorRed : AppColors.progressBlueColor,
+            color: currentCalories >= goalCalories ? AppColors.colorRed : progressColor,
             borderRadius: BorderRadius.circular(99),
           ),
           alignment: Alignment.center,
           child: Text(
             "$currentCalories Cal",
-            style:  isCompleted ? TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white) : const TextStyle(fontSize: 18, color: AppColors.primaryBgColor,),
+            textAlign: TextAlign.center,
+            style: isCompleted
+                ?  const TextStyle(
+                fontSize:  18,
+                fontFamily: fontFamilyHelvetica,
+                color: Colors.white)
+                :  TextStyle(
+              fontSize:progress > .3 ? 18 : 14,
+              color: AppColors.primaryBgColor,
+            ),
           ),
         ),
         // Total Calories Goal

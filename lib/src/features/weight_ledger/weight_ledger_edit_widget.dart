@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
+import '../../providers/theme_service_provider.dart';
 import '../../res/app_colors.dart';
 
 class WeightGoaEditWidget extends StatefulWidget{
@@ -29,13 +30,14 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Container(
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 20,),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: AppColors.primaryBgColor,
+          color: bgColor,
         ),
         padding: const EdgeInsets.only(bottom: 10),
         child: Consumer<WeightProvider>(builder: (ctx, foodProviderService, _){
@@ -48,12 +50,17 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text("Weight Goal", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white),),
+                    const Text(
+                      "Weight Goal",
+                      style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,),
+                    ),
                     Row(
                       children: [
                         TextButton(onPressed: (){
                           widget.toggleCardTap();
-                        }, child: const Text("CANCEL", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white,),)),
+                        }, child:  Text("CANCEL", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color:  isDarkTheme ? Colors.white : Colors.black),)),
                         TextButton(onPressed: (){
                           String limit = _weightController.text.trim();
                           if(limit.trim().isNotEmpty){
@@ -63,7 +70,7 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
                               widget.toggleCardTap();
                             }
                           }
-                        }, child: const Text("SAVE", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Colors.white,),))
+                        }, child:  Text("SAVE", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: isDarkTheme ? Colors.white : Colors.black,),))
                       ],
                     )
                   ],
@@ -80,13 +87,20 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Expanded(child:  Text("Enter Weight", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white),)),
+                    const Expanded(
+                        child: Text(
+                      "Enter Weight",
+                      style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                          ),
+                    )),
                     Expanded(
                       child: TextField(
                         controller: _weightController,
                         cursorColor: Colors.grey,
                         textAlign: TextAlign.end,
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600,color: Colors.white),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600,),
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.zero,
                           border: InputBorder.none, // Removes default border

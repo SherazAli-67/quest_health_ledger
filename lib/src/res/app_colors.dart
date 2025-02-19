@@ -26,5 +26,6 @@ class AppColors {
   // static const dividerColor =  Color(0xff404040);
   static const dividerColorWhite =  Color(0xffC0C0C0);
   static const nonActiveBtnColorWhite = Color(0xffE9E9E9);
+  static const progressRedColor = Color(0xffF40022);
 
 }

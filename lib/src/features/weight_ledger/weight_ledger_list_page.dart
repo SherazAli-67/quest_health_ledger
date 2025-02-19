@@ -7,6 +7,9 @@ import 'package:quest_health_ledger/src/models/weight_model.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 
+import '../../providers/theme_service_provider.dart';
+import '../../res/app_colors.dart';
+
 class WeightLedgerListPage extends StatefulWidget{
   const WeightLedgerListPage({super.key});
 
@@ -18,6 +21,7 @@ class _WeightLedgerListPageState extends State<WeightLedgerListPage> {
   bool isExpanded = false;
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
     return Consumer<WeightProvider>(builder: (ctx, weightProvider, _){
 
       return ListView.builder(
@@ -25,7 +29,7 @@ class _WeightLedgerListPageState extends State<WeightLedgerListPage> {
           itemBuilder: (ctx, index){
         return Padding(
           padding: const EdgeInsets.only(bottom: 10.0),
-          child: WeightLedgerItemWidget(weightLedger: weightProvider.weightConsumed[index]),
+          child: WeightLedgerItemWidget(weightLedger: weightProvider.weightConsumed[index], isDarkTheme: isDarkTheme,),
         );
       });
     });

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/widgets/delete_entry_page.dart';
 import '../../../helpers/date_time_helper.dart';
@@ -23,8 +24,10 @@ class FastingLedgerItem extends StatefulWidget{
 
 class _FastingLedgerItemState extends State<FastingLedgerItem> {
   bool viewMore = false;
+  late bool isDarkTheme;
   @override
   Widget build(BuildContext context) {
+    isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
     return AnimatedCrossFade(firstChild: _buildCollapsedWidget(widget.monthKey),
       secondChild: _buildExpandedWidget(widget.monthKey),
       crossFadeState: viewMore ? CrossFadeState.showSecond : CrossFadeState.showFirst,
@@ -44,7 +47,7 @@ class _FastingLedgerItemState extends State<FastingLedgerItem> {
             SvgPicture.asset(
               AppIcons.icTimeRemaining,
               height: 25,
-              colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+              colorFilter: ColorFilter.mode( isDarkTheme ? Colors.white : Colors.black, BlendMode.srcIn),
             )
           ],
         ),
@@ -53,6 +56,7 @@ class _FastingLedgerItemState extends State<FastingLedgerItem> {
   }
 
   _buildExpandedWidget(String month) {
+    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Column(
       children: [
         _buildCollapsedWidget(month),
@@ -96,20 +100,20 @@ class _FastingLedgerItemState extends State<FastingLedgerItem> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryBgColor, // Dark background color
+                      color:  bgColor, // Dark background color
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(DateTimeHelper.getLedgerFastDate(fast.endDateTime),
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white,fontFamily: fontFamilyHelvetica)),
+                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,fontFamily: fontFamilyHelvetica)),
                         Text(
                             '${elapsedTime(fast).inHours}:${elapsedTime(fast).inMinutes % 60}',
                             style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w500,
-                                color: Colors.white,)),
+                                )),
                       ],
                     ),
                   ),

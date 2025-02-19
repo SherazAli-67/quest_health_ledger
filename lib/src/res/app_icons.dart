@@ -9,7 +9,7 @@ class AppIcons {
   static const icVerticalDivider = 'assets/images/svgs/rectangle_20_u3450.svg';
   static const icToggle = 'assets/images/svgs/ic_toggle.svg';
   static const icAdd  = 'assets/images/svgs/u5239.svg';
-  static const icAddDisabled = 'assets/images/pngs/u110.png';
+  static const icAddDisabled = 'assets/images/pngs/u109.png';
   static const icAddEnabled = 'assets/images/pngs/u109.png';
 
   static const icNonActiveSettings = 'assets/images/pngs/u103.png';
