@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import '../res/app_icons.dart';
 import '../res/app_text_styles.dart';
 
@@ -10,6 +12,8 @@ class DeleteEntryPage extends StatelessWidget{
   final VoidCallback onConfirmTap;
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
     return Scaffold(
       body: Stack(
         alignment: Alignment.center,
@@ -18,7 +22,7 @@ class DeleteEntryPage extends StatelessWidget{
           Image.asset(AppIcons.icSnake),
           Container(
             height: double.infinity,
-            color: Colors.black.withOpacity(0.83),
+            color: isDarkTheme ? Colors.black.withOpacity(0.83) : Colors.white.withOpacity(0.83) ,
           ),
            Positioned(
             top: 60,
@@ -71,9 +75,9 @@ class DeleteEntryPage extends StatelessWidget{
               ],
             ),
           ),
-          const Positioned(
+           Positioned(
               bottom:40,
-              child: Text("ACME X LLCS", style:TextStyle( fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white),))
+              child: Text("ACME X LLCS", style:TextStyle( fontSize: 14, fontWeight: FontWeight.w600, color: textIconColor),))
         ],
       ),
     );

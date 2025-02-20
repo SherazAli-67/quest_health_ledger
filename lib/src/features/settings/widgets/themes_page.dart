@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dynamic_icon_plus/flutter_dynamic_icon_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
@@ -14,11 +15,23 @@ class SettingsThemesDropdownPage extends StatefulWidget{
 
 class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage> {
 
-  final List<String> _appIcons = [
-    AppIcons.icWhiteRedThemeIcon,
-    AppIcons.icRedWhiteThemeIcon,
-    AppIcons.icWhiteBlackThemeIcon,
-    AppIcons.icBlackWhiteThemeIcon,
+  final List<Map<String, dynamic>> _appIcons = [
+    {
+      'icon' : AppIcons.icWhiteRedThemeIcon,
+      'title' : 'white_on_red'
+    },
+    {
+      'icon' : AppIcons.icRedWhiteThemeIcon,
+      'title' : 'red_on_white'
+    },
+    {
+      'icon' :  AppIcons.icWhiteBlackThemeIcon,
+      'title' : 'white_on_black'
+    },
+    {
+      'icon' : AppIcons.icBlackWhiteThemeIcon,
+      'title' : 'black_on_white'
+    },
   ];
   
   final List<Color> _baseColors = [
@@ -40,10 +53,36 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
           ),
           Wrap(
             children: List.generate(_appIcons.length, (index){
-              String icon = _appIcons[index];
+              String icon = _appIcons[index]['icon'];
               bool isSelected = themeServiceProvider.selectedIcon == icon;
               return GestureDetector(
-                onTap: ()=> themeServiceProvider.setAppIcon(icon),
+                onTap: () async {
+                  themeServiceProvider.setAppIcon(icon);
+                 /* try {
+                    if (await FlutterDynamicIcon.supportsAlternateIcons) {
+                      await FlutterDynamicIcon.setAlternateIconName('white_on_black');
+                      debugPrint("App icon change successful");
+                      return;
+                    }
+                  } catch (e) {
+                    debugPrint("Failed to change app icon: ${e.toString()}");
+                  }*/
+
+                  try {
+                    if (await FlutterDynamicIconPlus.supportsAlternateIcons) {
+                      await FlutterDynamicIconPlus.setAlternateIconName(
+                        iconName: _appIcons[index]['title'],
+                        blacklistBrands: ['Redmi'],
+                        blacklistManufactures: ['Xiaomi'],
+                        blacklistModels: ['Redmi 200A'],
+                      );
+                      return;
+                    }
+                  } catch (e) {
+                    debugPrint("Failed to change app icon: ${e.toString()}");
+                  }
+
+                },
                 child: Container(
                   padding: const EdgeInsets.all(2),
                   margin: EdgeInsets.only(left: index == 0 ? 5 : 0, right: 15),

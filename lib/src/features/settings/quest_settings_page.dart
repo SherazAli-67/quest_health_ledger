@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/features/settings/animated_why_so_serious_page.dart';
 import 'package:quest_health_ledger/src/features/settings/settings_item_widget.dart';
 import 'package:quest_health_ledger/src/features/settings/widgets/about_quest_widget.dart';
 import 'package:quest_health_ledger/src/features/settings/widgets/export_data_widget.dart';
@@ -7,13 +8,21 @@ import 'package:quest_health_ledger/src/features/settings/widgets/privacy_policy
 import 'package:quest_health_ledger/src/features/settings/widgets/terms_of_service_page.dart';
 import 'package:quest_health_ledger/src/features/settings/widgets/themes_page.dart';
 import 'package:quest_health_ledger/src/features/settings/widgets/units_of_measurement_page.dart';
+import 'package:quest_health_ledger/src/helpers/page_open_helper.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
-import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 
-class QuestSettingsPage extends StatelessWidget{
+class QuestSettingsPage extends StatefulWidget{
   const QuestSettingsPage({super.key});
+
+  @override
+  State<QuestSettingsPage> createState() => _QuestSettingsPageState();
+}
+
+class _QuestSettingsPageState extends State<QuestSettingsPage> {
+
+  bool _isVisible = false;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +37,7 @@ class QuestSettingsPage extends StatelessWidget{
             children: [
               const TitleRowWidget(pageTitle: "SETTNGS", title: 'QUEST*',),
               const SizedBox(height: 20,),
-               Expanded(
+              Expanded(
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
@@ -51,20 +60,33 @@ class QuestSettingsPage extends StatelessWidget{
                     ),
                   )),
               AppBar(
-                backgroundColor: isDarkTheme ? Colors.black : Colors.white,
-                elevation: 0,
-                leading: GestureDetector(
-                    onTap: (){
-                      Navigator.of(context).pop();
-                    },
-                    child: Image.asset(AppIcons.icNonActiveSettings, color: isDarkTheme ? Colors.white : Colors.black,)),
-                leadingWidth: 25,
-                title:  Text("ACME X LLC", style: TextStyle(fontSize: 11, color: isDarkTheme ? Colors.white : Colors.black),),
+                  backgroundColor: isDarkTheme ? Colors.black : Colors.white,
+                  elevation: 0,
+                  leading: GestureDetector(
+                      onTap: (){
+                        Navigator.of(context).pop();
+                      },
+                      child: Image.asset(AppIcons.icNonActiveSettings, color: isDarkTheme ? Colors.white : Colors.black,)),
+                  leadingWidth: 25,
+                  title: TextButton(onPressed: (){
+                    // _toggleAnimation();
+                      PageOpenHelper.openPageFromBottom(
+                          context: context,
+                          child: AnimatedTextScreen(onTap: onTap),);
+                  }, child: Text("ACME X LLC", style: TextStyle(fontSize: 11, color: isDarkTheme ? Colors.white : Colors.black),),)
               )
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _toggleAnimation() {
+    setState(()=> _isVisible = !_isVisible);
+  }
+
+  void onTap(){
+    setState(()=> _isVisible = false);
   }
 }

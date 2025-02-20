@@ -1,12 +1,15 @@
 import 'package:flutter/cupertino.dart';
 
 class PageOpenHelper {
-  static void openPageFromBottom({required BuildContext context, required Widget child}){
+  static void openPageFromBottom(
+      {required BuildContext context,
+      required Widget child,
+      Duration duration = const Duration(milliseconds: 700)}) {
     Navigator.push(
       context,
       PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 700), // Adjust animation speed
-        reverseTransitionDuration: const Duration(milliseconds: 700),
+        transitionDuration: duration, // Adjust animation speed
+        reverseTransitionDuration: duration,
         pageBuilder: (context, animation, secondaryAnimation) =>  child,
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           const begin = Offset(0.0, 1.0); // Start from bottom

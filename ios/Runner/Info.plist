@@ -10,6 +10,58 @@
 		<string>Quest Health Ledger</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
+		<key>CFBundleIcons</key>
+        	<dict>
+        		<key>CFBundleAlternateIcons</key>
+        		<dict>
+        			<key>black_on_white</key>
+        			<dict>
+        				<key>CFBundleIconFiles</key>
+        				<array>
+        					<string>black_on_white</string>
+        				</array>
+        				<key>UIPrerenderedIcon</key>
+        				<false/>
+        			</dict>
+        			<key>red_on_white</key>
+        			<dict>
+        				<key>CFBundleIconFiles</key>
+        				<array>
+        					<string>red_on_white</string>
+        				</array>
+        				<key>UIPrerenderedIcon</key>
+        				<false/>
+        			</dict>
+        			<key>white_on_black</key>
+        			<dict>
+        				<key>CFBundleIconFiles</key>
+        				<array>
+        					<string>white_on_black</string>
+        				</array>
+        				<key>UIPrerenderedIcon</key>
+        				<false/>
+        			</dict>
+        			<key>white_on_red</key>
+        			<dict>
+        				<key>CFBundleIconFiles</key>
+        				<array>
+        					<string>white_on_red</string>
+        				</array>
+        				<key>UIPrerenderedIcon</key>
+        				<false/>
+        			</dict>
+
+        		</dict>
+        		<key>CFBundlePrimaryIcon</key>
+        		<dict>
+        			<key>CFBundleIconFiles</key>
+        			<array>
+        				<string>black_on_white</string>
+        			</array>
+        			<key>UIPrerenderedIcon</key>
+        			<false/>
+        		</dict>
+            </dict>
 		<key>CFBundleIdentifier</key>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 		<key>CFBundleInfoDictionaryVersion</key>

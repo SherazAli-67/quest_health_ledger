@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../providers/theme_service_provider.dart';
 import '../../../res/app_strings.dart';
 
 class ExportDataWidget extends StatefulWidget{
@@ -19,6 +21,8 @@ class _ExportDataWidgetState extends State<ExportDataWidget> {
   ];
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
     return Column(
       children: [
         Column(
@@ -28,7 +32,7 @@ class _ExportDataWidgetState extends State<ExportDataWidget> {
               child: RadioListTile(
                 splashRadius: 0,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-                fillColor: WidgetStateProperty.all(Colors.white),
+                fillColor: WidgetStateProperty.all(textIconColor),
                 value: exportType[index],  // Unique value for pounds
                 groupValue: selectedExportType,  // Use provider's state
                 onChanged: (val) {
@@ -36,18 +40,18 @@ class _ExportDataWidgetState extends State<ExportDataWidget> {
                 },
                 title: Text(
                   exportType[index],
-                  style: const TextStyle(fontSize: 14, fontFamily: fontFamilyHelvetica, color: Colors.white),
+                  style: TextStyle(fontSize: 14, fontFamily: fontFamilyHelvetica, color: textIconColor),
                 ),
               ),
             );
           }),
         ),
         const SizedBox(height: 10,),
-        TextButton(onPressed: (){}, child: const Row(
+        TextButton(onPressed: (){}, child: Row(
           children: [
-            Text("Export All Data", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: Colors.white),),
-            SizedBox(width: 10,),
-            Icon(Icons.arrow_forward, color: Colors.white,)
+            Text("Export All Data", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
+            const SizedBox(width: 10,),
+            Icon(Icons.arrow_forward, color: textIconColor,)
           ],
         ))
       ],

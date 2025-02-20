@@ -1,19 +1,30 @@
 const appTitle = 'QUEST Health Ledger App';
 
 const fontFamilyHelvetica = 'Helvetica';
+const fontFamilyNanumBrushScript = 'NanumBrushScript';
 
 const aboutUs1 = 'QUEST* Health Ledger is a user-friendly application designed to help you monitor and manage your health by tracking fasting periods, logging food & calorie intake, and recording weight entries. All data is stored locally on your device, ensuring your personal information remains private and secure.';
 const aboutUsHeading1 = 'How to Use the App';
-const aboutUsHeading1Description = '''\n1. Fasting Ledger: Initiate and monitor your fasting periods with ease.
+const aboutUsHeading1Description = '\n1. Fasting Ledger: Initiate and monitor your fasting periods with ease.';
+List<String> aboutUsHeading1DescriptionBulletPoints = [
+  'Start a new fasting session by tapping the "Start Fasting" button.',
+  'The app will display an active timer, allowing you to track the duration of your fast.',
+  'To end the fasting period, simply tap the "End Fasting" button.',
+  'Click the button in the lower right of the bottom navigation bar to change the Fasting Plan.',
+  'You can also edit the Start Time and End Time of a fast by clicking in those windows.',
+  'The Fasting Ledger contains a list of all fasts. You can delete those if needed. ',
+  'You can also see all your fasts measured on a Graph over a period of time.'
+];
+/*const aboutUsHeading1Description = '''\n1. Fasting Ledger: Initiate and monitor your fasting periods with ease.
 
-	•	Start a new fasting session by tapping the "Start Fasting" button.
-	•	The app will display an active timer, allowing you to track the duration of your fast.
-	•	To end the fasting period, simply tap the "End Fasting" button.
-	•	Click the button in the lower right of the bottom navigation bar to change the Fasting Plan.
-	•	You can also edit the Start Time and End Time of a fast by clicking in those windows.
-	•	You can view the time of fast either by its Elapsed time or time Remaining by click the icon above those titles.
-	•	The Fasting Ledger contains a list of all fasts. You can delete those if needed. 
-	•	You can also see all your fasts measured on a Graph over a period of time. 
+	\t\t•	Start a new fasting session by tapping the "Start Fasting" button.
+	\t\t•	The app will display an active timer, allowing you to track the duration of your fast.
+	\t\t•	To end the fasting period, simply tap the "End Fasting" button.
+	\t\t•	Click the button in the lower right of the bottom navigation bar to change the Fasting Plan.
+	\t\t•	You can also edit the Start Time and End Time of a fast by clicking in those windows.
+	\t\t•	You can view the time of fast either by its Elapsed time or time Remaining by click the icon above those titles.
+	\t\t•	The Fasting Ledger contains a list of all fasts. You can delete those if needed. 
+	\t\t•	You can also see all your fasts measured on a Graph over a period of time.
 
 2. Food Ledger: Keep a detailed log of your daily food consumption.
 
@@ -40,7 +51,7 @@ const aboutUsHeading1Description = '''\n1. Fasting Ledger: Initiate and monitor 
 
 4. Settings: Here you will be able to control Units of Measurements, Theme, Export of your personal data, TOS, Privacy, and link to the QUEST* website.
 
-5. Easter Egg?! ''';
+5. Easter Egg?! ''';*/
 const aboutUsHeading2 = 'Data Privacy';
 const aboutUsHeading2Description = '\nYour privacy is our priority. All information you input into QUEST* Health Ledger is stored exclusively on your device. We do not collect, transmit, or store any personal data on external servers. This ensures that your health information remains confidential and under your control.';
 const aboutUsHeading3 = 'Support';
