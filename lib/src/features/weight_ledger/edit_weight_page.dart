@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:quest_health_ledger/src/models/weight_model.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
+import 'package:quest_health_ledger/src/widgets/cancel_save_btn.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 import '../../res/app_colors.dart';
 import '../../res/app_strings.dart';
@@ -41,7 +42,7 @@ class _EditWeightPageState extends State<EditWeightPage> {
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
           child: Column(
             children: [
-              const TitleRowWidget(pageTitle: "EDIT FOOD", title: "QUEST*",),
+              const TitleRowWidget(pageTitle: "EDIT WEIGHT", title: "QUEST*",),
               const SizedBox(height: 10,),
               Container(
                 margin: const EdgeInsets.only(bottom: 20,),
@@ -125,45 +126,21 @@ class _EditWeightPageState extends State<EditWeightPage> {
                   ],
                 ),
               ),
-              Row(
-                children: [
-                  Expanded(child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: textIconColor,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5)
-                          )
-                      ),
-                      onPressed: (){
-                        Navigator.of(context).pop();
-                      }, child:  Text('CANCEL',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: widget.isDarkTheme ? Colors.black : Colors.white),))),
-
-                  const SizedBox(
-                    width: 20,
-                  ),
-                  Expanded(child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5)
-                          )
-                      ),
-                      onPressed: (){
-                        if(_weightController.text.trim().isNotEmpty){
-                          int weight = int.parse(_weightController.text.trim());
-
-                          context.read<WeightProvider>().editWeightToConsumption(weightID: widget.weight.weightID, weight: weight, updatedDate: _selectedDateTime);
-                        }
-                        Navigator.pop(context, true);
-                      }, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),
-
-                ],
-              ),
+              CancelSaveButton(isDarkTheme: widget.isDarkTheme, onSaveTap: _onSaveTap)
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _onSaveTap(){
+    if(_weightController.text.trim().isNotEmpty){
+      int weight = int.parse(_weightController.text.trim());
+
+      context.read<WeightProvider>().editWeightToConsumption(weightID: widget.weight.weightID, weight: weight, updatedDate: _selectedDateTime);
+    }
+    Navigator.pop(context, true);
   }
 
   String get getFormattedTime {

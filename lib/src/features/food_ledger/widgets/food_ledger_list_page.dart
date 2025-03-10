@@ -16,29 +16,79 @@ class _FoodLedgerListPageState extends State<FoodLedgerListPage> {
   @override
   Widget build(BuildContext context) {
     return Consumer<FoodsProvider>(builder: (ctx, foodsProvider, _){
-      Map<DateTime, List<FoodsModel>> groupedFoods = groupFoodsByDate(foodsProvider.foodsConsumed);
+      Map<DateTime, List<FoodsModel>> groupedFoods = groupFoodsByMonthOrDate(foodsProvider.foodsConsumed);
+      DateTime now = DateTime.now();
+      List<FoodsModel> todaysFoods = foodsProvider.foodsConsumed.where((food) =>
+          food.createdAt.year == now.year &&
+          food.createdAt.month == now.month).toList();
 
-      return ListView(
-        children: groupedFoods.entries.map((entry) {
-          DateTime date = entry.key;
-          List<FoodsModel> foodsOnDate = entry.value;
-          return FoodLedgerItemWidget(dateTime: date, foodsLedger: foodsOnDate);
-        }).toList(),
+      return Column(
+        children: [
+          FoodLedgerItemWidget(dateTime: now, foodsLedger: todaysFoods ),
+          const SizedBox(height: 10,),
+          Expanded(
+            child: ListView(
+              children: groupedFoods.entries.map((entry) {
+                DateTime date = entry.key;
+                List<FoodsModel> foodsOnDate = entry.value;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10.0),
+                  child: FoodLedgerItemWidget(dateTime: date, foodsLedger: foodsOnDate),
+                );
+              }).toList(),
+            ),
+          ),
+        ],
       );
     });
   }
 
-  Map<DateTime, List<FoodsModel>> groupFoodsByDate(List<FoodsModel> foods) {
+  Map<DateTime, List<FoodsModel>> groupFoodsByMonthOrDate(List<FoodsModel> foods) {
+    if (foods.isEmpty) return {}; // Return empty if no data
+
+    DateTime now = DateTime.now();
+    // Extract unique months from the list
+    Set<String> uniqueMonths = foods.map((food) => "${food.createdAt.year}-${food.createdAt.month}").toSet();
+
     Map<DateTime, List<FoodsModel>> groupedFoods = {};
 
-    for (var food in foods) {
-      // debugPrint("Created at: ${food.createdAt}, Day: ${food.createdAt.day}");
-      DateTime dateOnly = DateTime(food.createdAt.year, food.createdAt.month, food.createdAt.day);
+    if (uniqueMonths.length == 1) {
+      // Case 1: All entries are in the same month -> Group by Date
 
-      if (groupedFoods.containsKey(dateOnly)) {
-        groupedFoods[dateOnly]!.add(food);
-      } else {
-        groupedFoods[dateOnly] = [food];
+      for (var food in foods) {
+        DateTime dateOnly = DateTime(food.createdAt.year, food.createdAt.month, food.createdAt.day);
+
+        if (groupedFoods.containsKey(dateOnly)) {
+          groupedFoods[dateOnly]!.add(food);
+        } else {
+          groupedFoods[dateOnly] = [food];
+        }
+      }
+
+      //removing today records as it maintained in the calling widget
+      List<FoodsModel> ? todayFoods = groupedFoods[DateTime(now.year, now.month, now.day)];
+      if(todayFoods != null){
+        groupedFoods.remove(DateTime(now.year, now.month, now.day));
+      }
+    } else {
+      // Case 2: Entries span multiple months -> Group by Month
+      for (var food in foods) {
+        DateTime monthKey = DateTime(food.createdAt.year, food.createdAt.month, foods[foods.length-1].createdAt.day);
+        if (groupedFoods.containsKey(monthKey)) {
+          groupedFoods[monthKey]!.add(food);
+        } else {
+          groupedFoods[monthKey] = [food];
+        }
+      }
+
+      DateTime now = DateTime.now();
+      DateTime currentMonthKey = groupedFoods.keys.firstWhere(
+            (key) => key.year == now.year && key.month == now.month,
+        orElse: () => DateTime(0), // Dummy value if not found
+      );
+
+      if (currentMonthKey.year != 0) {
+        groupedFoods.remove(currentMonthKey);
       }
     }
 

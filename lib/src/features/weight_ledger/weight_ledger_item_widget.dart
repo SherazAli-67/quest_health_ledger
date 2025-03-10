@@ -19,62 +19,59 @@ class WeightLedgerItemWidget extends StatelessWidget{
   Widget build(BuildContext context) {
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     final weightProvider = Provider.of<WeightProvider>(context);
-    return Slidable(
-      endActionPane: ActionPane(
-        extentRatio: 0.35, // Adjust width
-        motion: const BehindMotion(),
-        children: [
-          SlidableAction(
-            onPressed: (context) {
-              PageOpenHelper.openPageFromBottom(
-                  context: context,
-                  child: EditWeightPage(weight: weightLedger, isDarkTheme: isDarkTheme,));
-            },
-            backgroundColor: isDarkTheme ? Colors.white : Colors.black, // Red background
-            // foregroundColor: Colors.white,
-            icon: Icons.more_horiz_rounded, // Close (X) icon
-            padding: EdgeInsets.zero, // Remove default padding
-
-          ),
-          SlidableAction(
-            onPressed: (context) {
-              PageOpenHelper.openPageFromBottom(
-                  context: context,
-                  child: DeleteEntryPage(title: "QUEST*", subTitle: "WEIGHT LEDGER", onConfirmTap: (){
-                    weightProvider.removeWeightFromConsumption(weightLedger);
-                  }));
-            },
-            backgroundColor: AppColors.darkRedColor, // Red background
-            foregroundColor: Colors.white,
-            icon: Icons.cancel_outlined, // Close (X) icon
-            borderRadius: const BorderRadius.only(
-              topRight: Radius.circular(10),
-              bottomRight: Radius.circular(10),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Slidable(
+        endActionPane: ActionPane(
+          extentRatio: 0.3, // Adjust width
+          motion: const BehindMotion(),
+          children: [
+            SlidableAction(
+              onPressed: (context) {
+                PageOpenHelper.openPageFromBottom(
+                    context: context,
+                    child: EditWeightPage(weight: weightLedger, isDarkTheme: isDarkTheme,));
+              },
+              backgroundColor: isDarkTheme ? Colors.white : Colors.black,
+              foregroundColor: isDarkTheme ? Colors.black : Colors.white,
+              icon: Icons.more_horiz_rounded, // Close (X) icon
+              padding: EdgeInsets.zero,
+      
             ),
-            padding: EdgeInsets.zero, // Remove default padding
-
-          ),
-        ],
-      ),
-      child: Container(
-
-        decoration: BoxDecoration(
-          color: bgColor, // Dark background color
-          borderRadius: BorderRadius.circular(10),
+            SlidableAction(
+              onPressed: (context) {
+                PageOpenHelper.openPageFromBottom(
+                    context: context,
+                    child: DeleteEntryPage(title: "QUEST*", subTitle: "WEIGHT LEDGER", onConfirmTap: (){
+                      weightProvider.removeWeightFromConsumption(weightLedger);
+                    }));
+              },
+              backgroundColor: AppColors.darkRedColor,
+              foregroundColor: Colors.white,
+              icon: Icons.cancel_outlined,
+              padding: EdgeInsets.zero, // Remove default padding
+      
+            ),
+          ],
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(DateFormat('MMMM d, yyyy').format(weightLedger.dateTime),
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,fontFamily: fontFamilyHelvetica)),
-              Text(weightLedger.weight.toString(),
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                   )),
-            ],
+        child: Container(
+          decoration: BoxDecoration(
+            color: bgColor,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(DateFormat('MMMM d, yyyy').format(weightLedger.dateTime),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,fontFamily: fontFamilyHelvetica)),
+                Text(weightLedger.weight.toString(),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                     )),
+              ],
+            ),
           ),
         ),
       ),

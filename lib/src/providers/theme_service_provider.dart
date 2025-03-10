@@ -6,11 +6,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ThemeServiceProvider extends ChangeNotifier {
   final String _selectedIconKey = 'selectedAppIcon';
   final String _isDarkThemeKey = 'isDarkTheme';
+  final String _personalityColorKey = 'personalityColor';
 
+  Color _personalityColorHex = const Color(0xff64d3ff);
   bool _isDarkTheme = true;
   String _selectedIcon = '';
+
   String get selectedIcon => _selectedIcon;
   bool get isDarkTheme => _isDarkTheme;
+  Color get personalityColorHex => _personalityColorHex;
 
   ThemeServiceProvider(){
     _initAppSettings();
@@ -20,6 +24,7 @@ class ThemeServiceProvider extends ChangeNotifier {
     final prefs = await  SharedPreferences.getInstance();
     _selectedIcon = prefs.getString(_selectedIconKey) ?? AppIcons.icWhiteRedThemeIcon;
     _isDarkTheme = prefs.getBool(_isDarkThemeKey) ?? true;
+    _personalityColorHex = Color(prefs.getInt(_personalityColorKey) ?? 0xff64d3ff);
     notifyListeners();
   }
 
@@ -40,5 +45,13 @@ class ThemeServiceProvider extends ChangeNotifier {
     notifyListeners();
 
     await prefs.setBool(_isDarkThemeKey, _isDarkTheme);
+  }
+
+  void setPersonalityHexColor({required Color color})async{
+    _personalityColorHex = color;
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    prefs.setInt(_personalityColorKey, color.value);
   }
 }

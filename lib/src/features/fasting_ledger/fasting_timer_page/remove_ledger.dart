@@ -56,7 +56,7 @@ class RemoveLedger extends StatelessWidget{
                       ),
                       ElevatedButton(
                         onPressed: (){
-                          context.read<FastingProvider>().removeFast(fast);
+                          context.read<FastingProvider>().removeFastFromLedgers(fast);
                           Navigator.pop(context, true);
                         },
                         style: ElevatedButton.styleFrom(

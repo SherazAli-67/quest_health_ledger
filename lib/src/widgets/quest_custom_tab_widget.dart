@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../providers/theme_service_provider.dart';
-import '../res/app_colors.dart';
 
 class QuestCustomTabWidget extends StatelessWidget{
   const QuestCustomTabWidget({super.key,

@@ -118,7 +118,6 @@ class FastingHomePage extends StatelessWidget{
               },
             ),
           ),
-
         ],
       ),
     );

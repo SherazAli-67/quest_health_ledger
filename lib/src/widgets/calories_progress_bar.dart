@@ -12,7 +12,7 @@ class CalorieProgressBar extends StatelessWidget {
     required this.currentCalories,
     required this.goalCalories,
     this.isEmpty = false,
-    this.progressColor = AppColors.progressBlueColor
+    required this.progressColor
   });
 
   @override
@@ -39,7 +39,7 @@ class CalorieProgressBar extends StatelessWidget {
           width: maxWidth * progress,
           height: 40,
           decoration: BoxDecoration(
-            color: currentCalories >= goalCalories ? AppColors.colorRed : progressColor,
+            color: currentCalories > goalCalories ? AppColors.colorRed : progressColor,
             borderRadius: BorderRadius.circular(99),
           ),
           alignment: Alignment.center,

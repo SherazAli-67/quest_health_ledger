@@ -15,9 +15,10 @@ class AppIcons {
   // static const icActiveSettings = 'assets/images/pngs/non_active_settings.png';
 
   //App icons
-  static const icBlackWhiteThemeIcon = 'assets/images/app_icons/black-quest-on-white.png';
-  static const icRedWhiteThemeIcon = 'assets/images/app_icons/red-quest-on-white.png';
-  static const icWhiteBlackThemeIcon = 'assets/images/app_icons/white-quest-on-black.png';
-  static const icWhiteRedThemeIcon = 'assets/images/app_icons/white-quest-on-red.png';
+  static const icBlackWhiteThemeIcon = 'assets/images/app_icons/black_on_white.png';
+  static const icRedWhiteThemeIcon = 'assets/images/app_icons/red_on_white.png';
+  static const icWhiteBlackThemeIcon = 'assets/images/app_icons/white_on_black.png';
+  static const icWhiteRedThemeIcon = 'assets/images/app_icons/white_on_red.png';
   static const icSnake = 'assets/images/pngs/u2743.png';
+  static const icSnackWhiteTheme = 'assets/images/pngs/ic_snake_white_theme.png';
 }

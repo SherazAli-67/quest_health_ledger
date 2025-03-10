@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/features/weight_ledger/congrats_page.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
-import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
+import '../../widgets/cancel_save_btn.dart';
 
 
 class AddWeightPage extends StatefulWidget{
@@ -72,7 +73,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
                               controller: _weightController,
                               cursorColor: Colors.grey,
                               textAlign: TextAlign.end,
-                              style:  TextStyle(fontSize: 18,
+                              style: TextStyle(fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                   color: textIconColor),
                               decoration:  InputDecoration(
@@ -102,10 +103,10 @@ class _AddWeightPageState extends State<AddWeightPage> {
                         ],
                       ),
                     ),
-                    const Divider(color: AppColors.dividerColor,),
+                    Divider(color: isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite,),
                     Padding(
                       padding: const EdgeInsets.only(
-                          left: 15,  bottom: 10),
+                          left: 15,  bottom: 5),
                       child: Row(
                         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         // crossAxisAlignment: CrossAxisAlignment.end,
@@ -119,10 +120,7 @@ class _AddWeightPageState extends State<AddWeightPage> {
                                   padding: EdgeInsets.zero),
                               onPressed: _onDatePickerTap,
                               child: _selectedDateTime == null
-                                  ?  Text('•••',
-                                      style:  TextStyle(
-                                          fontSize: 20, color: textIconColor),
-                                    )
+                                  ?  Text('•••', style:  TextStyle(fontSize: 20, color: textIconColor),)
                                   : Padding(
                                     padding: const EdgeInsets.only(right: 15.0),
                                     child: Text(
@@ -140,40 +138,9 @@ class _AddWeightPageState extends State<AddWeightPage> {
                   ],
                 ),
               ),
-              Row(
-                children: [
-                  Expanded(child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: textIconColor,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5)
-                          )
-                      ),
-                      onPressed: (){
-                        Navigator.of(context).pop();
-                      }, child:  Text('CANCEL',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: isDarkTheme ? Colors.black : Colors.white),))),
-
-                  const SizedBox(
-                    width: 20,
-                  ),
-                  Expanded(child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(5)
-                          )
-                      ),
-                      onPressed: (){
-                        if(_weightController.text.trim().isNotEmpty && _selectedDateTime != null){
-                          int weight = int.parse(_weightController.text.trim());
-
-                          DateTime dateTime = DateTime(2025, 1, 29);
-                          context.read<WeightProvider>().addWeightToConsumption(weight, dateTime);
-                        }
-                        Navigator.pop(context, true);
-                      }, child:  Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: textIconColor),))),
-
-                ],
+              CancelSaveButton(
+                isDarkTheme: isDarkTheme,
+                onSaveTap: _onSaveTap,
               ),
             ],
           ),
@@ -208,6 +175,30 @@ class _AddWeightPageState extends State<AddWeightPage> {
       setState(() {
         _selectedDateTime = dateTime;
       });
+    }
+  }
+
+  void _onSaveTap(){
+    final weightProvider = Provider.of<WeightProvider>(context,listen: false);
+    if(_weightController.text.trim().isNotEmpty && _selectedDateTime != null){
+      int weight = int.parse(_weightController.text.trim());
+      DateTime dateTime = DateTime.now();
+      context.read<WeightProvider>().addWeightToConsumption(weight, dateTime);
+    }
+    if(weightProvider.totalWeightConsumed < weightProvider.weightGoal){
+      Navigator.pushReplacement(
+        context,
+        PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 500),
+          reverseTransitionDuration: const Duration(milliseconds: 500),
+          pageBuilder: (context, animation, secondaryAnimation) => FadeTransition(
+            opacity: animation,
+            child: const CongratsPage(),
+          ),
+        ),
+      );
+    }else{
+      Navigator.of(context).pop();
     }
   }
 }

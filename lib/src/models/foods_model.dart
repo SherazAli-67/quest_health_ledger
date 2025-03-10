@@ -3,12 +3,14 @@ class FoodsModel {
   final String foodName;
   final int caloriesCount;
   final DateTime createdAt;
+  final int countUnit;
 
   FoodsModel({
     required this.foodID,
     required this.foodName,
     required this.caloriesCount,
     required this.createdAt,
+    this.countUnit = 1,
   });
 
   // Convert a FoodsModel object to a JSON map
@@ -18,6 +20,7 @@ class FoodsModel {
       'foodName': foodName,
       'caloriesCount': caloriesCount,
       'createdAt': createdAt.toIso8601String(),
+      'countUnit' : countUnit
     };
   }
 
@@ -28,6 +31,7 @@ class FoodsModel {
       foodName: json['foodName'],
       caloriesCount: json['caloriesCount'],
       createdAt: json['createdAt'] == null ? DateTime.now() : DateTime.parse(json['createdAt']),
+      countUnit: json['countUnit'] ?? 1
     );
   }
 }

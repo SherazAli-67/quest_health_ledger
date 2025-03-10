@@ -64,7 +64,6 @@ class _WeightLedgerMainMenuState extends State<WeightLedgerMainMenu> with Ticker
                 ),
             ],
           ),
-          const SizedBox(height: 10,),
           const Expanded(child:WeightLedgerAnimatedTabs())
         ],
       ),

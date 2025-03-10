@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:quest_health_ledger/src/features/food_ledger/widgets/food_ledger_item_widget.dart';
 import 'package:quest_health_ledger/src/features/weight_ledger/weight_ledger_item_widget.dart';
-import 'package:quest_health_ledger/src/models/foods_model.dart';
 import 'package:quest_health_ledger/src/models/weight_model.dart';
-import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 
 import '../../providers/theme_service_provider.dart';
-import '../../res/app_colors.dart';
 
 class WeightLedgerListPage extends StatefulWidget{
   const WeightLedgerListPage({super.key});

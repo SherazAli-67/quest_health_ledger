@@ -32,8 +32,10 @@ class _DailyCaloriesLimitEditState extends State<DailyCaloriesLimitEdit> {
   Widget build(BuildContext context) {
     bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Size size = MediaQuery.of(context).size;
     return Container(
       width: double.infinity,
+        height: size.height*0.15,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: bgColor

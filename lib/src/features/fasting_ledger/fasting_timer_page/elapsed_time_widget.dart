@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/models/fast_model.dart';
+import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
+import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 
 import '../../../res/app_icons.dart';
 import '../../../res/app_text_styles.dart';
@@ -9,8 +12,13 @@ class ElapsedTimeWidget extends StatelessWidget{
   const ElapsedTimeWidget({super.key, required this.toggleCard, this.currentFast});
   final VoidCallback toggleCard;
   final FastModel? currentFast;
+
   @override
   Widget build(BuildContext context) {
+    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    FastingProvider fastingProvider =  Provider.of<FastingProvider>(context);
+    Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       key: const ValueKey('ElapsedTime'), // Unique Key
@@ -21,22 +29,31 @@ class ElapsedTimeWidget extends StatelessWidget{
           child: SvgPicture.asset(
             AppIcons.icToggle,
             height: 45,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+            colorFilter:  ColorFilter.mode(textIconColor, BlendMode.srcIn),
           ),
         ),
-         Text("Elapsed",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500, color: Colors.white)),
-        currentFast != null && currentFast!.remainingTime > Duration.zero
-            ? Text(
-            '${elapsedTime.inHours}:${(elapsedTime.inMinutes % 60).toString().padLeft(2, '0')}:${(elapsedTime.inSeconds % 60).toString().padLeft(2, '0')}',
-                style: AppTextStyles.titleLargeTextStyle)
+        Text("Elapsed",
+            style: AppTextStyles.subHeadingTextStyle
+                .copyWith(color: textIconColor)),
+
+        
+        currentFast != null
+            ? _buildElapsedTimeWidget(fastingProvider, textIconColor)
             : const Text("00:00:00", style: AppTextStyles.titleLargeTextStyle),
-         Text("16:8 Fast",  style: AppTextStyles.headingTextStyle.copyWith(fontWeight: FontWeight.w500, color: Colors.white)),
+         Text("${fastingProvider.selectedPlan} Fast",  style: AppTextStyles.subHeadingTextStyle.copyWith(color: textIconColor)),
       ],
     );
   }
 
-  Duration get elapsedTime {
-    final DateTime now = DateTime.now();
-    return now.difference(currentFast!.startDateTime);
+
+  Widget _buildElapsedTimeWidget(FastingProvider fastingProvider, Color textIconColor) {
+
+    final now = DateTime.now();
+    DateTime startDateTime = fastingProvider.startingTime ?? currentFast!.startDateTime;
+
+    final elapsedTime = now.difference(startDateTime);
+
+    return Text(
+      '${elapsedTime.inHours}:${(elapsedTime.inMinutes % 60).toString().padLeft(2, '0')}:${(elapsedTime.inSeconds % 60).toString().padLeft(2, '0')}', style: AppTextStyles.titleLargeTextStyle.copyWith(color: textIconColor),);
   }
 }

@@ -4,10 +4,25 @@ import 'package:quest_health_ledger/src/models/weight_model.dart';
 import '../models/fast_model.dart';
 
 class FilterGraphDataHelper{
-  static List<FastModel> filterByMonth(List<FastModel> fastingList, int year, int month) {
+  static List<FastModel> filterFastByYear(List<FastModel> fastingList,) {
     return fastingList.where((fast) =>
-    fast.startDateTime.year == year &&
-        fast.startDateTime.month == month
+    fast.startDateTime.year == DateTime.now().year &&
+        fast.startDateTime.month == DateTime.now().month
+    ).toList();
+  }
+
+  static List<FastModel> filterFastByMonth(List<FastModel> foods,) {
+    return foods.where((food) =>
+    food.startDateTime.year == DateTime.now().year && food.startDateTime.month == DateTime.now().month
+    ).toList();
+  }
+
+  static List<FastModel> filterFastByWeek(List<FastModel> fastingList, ) {
+    DateTime startOfWeek = DateTime.now();
+    DateTime endOfWeek = startOfWeek.add(const Duration(days: 6));
+    return fastingList.where((fast) =>
+    fast.startDateTime.isAfter(startOfWeek.subtract(const Duration(days: 1))) &&
+        fast.startDateTime.isBefore(endOfWeek.add(const Duration(days: 1)))
     ).toList();
   }
 

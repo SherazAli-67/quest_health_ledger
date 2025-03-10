@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:quest_health_ledger/src/data/app_data.dart';
 import 'package:quest_health_ledger/src/models/foods_model.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
@@ -20,7 +19,7 @@ class _EditFoodPageState extends State<EditFoodPage> {
 
   @override
   void initState() {
-    servingCountController = TextEditingController(text: '${AppData.getServingCount(food: widget.food).toString()}x');
+    servingCountController = TextEditingController(text: '${widget.food.countUnit}x');
     super.initState();
   }
 
@@ -109,7 +108,7 @@ class _EditFoodPageState extends State<EditFoodPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                          Text("Calories", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
-                        Text(widget.food.caloriesCount.toString(),  style:  TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica,  color: textIconColor),),
+                        Text('${widget.food.caloriesCount}',  style:  TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica,  color: textIconColor),),
                       ],
                     ),),
 
@@ -142,16 +141,23 @@ class _EditFoodPageState extends State<EditFoodPage> {
                       ),
                       onPressed: (){
                         String number = servingCountController.text.replaceAll('x', '');
-                        if(int.parse(number) == AppData.getServingCount(food: widget.food)){
+                        debugPrint("Number: $number");
+                        if(int.parse(number) == widget.food.countUnit){
                           return;
                         }
 
                         if(number.isNotEmpty){
                           int count = int.parse(number);
-                          FoodsModel food = FoodsModel(foodID: widget.food.foodID, foodName: widget.food.foodName, caloriesCount: (count * widget.food.caloriesCount), createdAt: DateTime.now());
-                          context.read<FoodsProvider>().editTheFoodConsumption(food);
+                          // debugPrint("Count: $count and Calories count: ${widget.food.caloriesCount}");
+                              FoodsModel food = FoodsModel(
+                                  foodID: widget.food.foodID,
+                                  foodName: widget.food.foodName,
+                                  caloriesCount: widget.food.caloriesCount,
+                                  createdAt: widget.food.createdAt,
+                                countUnit: count
+                              );
+                              context.read<FoodsProvider>().editTheFoodConsumption(food);
                         }
-
                         Navigator.pop(context, true);
                       }, child: const Text('SAVE',  style: TextStyle(fontSize: 12, fontFamily: fontFamilyHelvetica, color: Colors.black),))),
 

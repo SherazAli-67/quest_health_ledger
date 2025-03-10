@@ -43,7 +43,7 @@ class WeightLedgerAnimatedTabsState extends State<WeightLedgerAnimatedTabs> with
             controller: _pageController,
             physics: const NeverScrollableScrollPhysics(), // Disable swipe, only allow tap-based scroll
             children: [
-              LedgerTab(toggleTabs: (){
+              FoodLedgerTab(toggleTabs: (){
                 _scrollToPage(1);
                 _toggleCard();
               }),

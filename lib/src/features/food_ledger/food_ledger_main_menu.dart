@@ -36,7 +36,7 @@ class _FoodLedgerMainMenuState extends State<FoodLedgerMainMenu> with TickerProv
         children: [
           Column(
             children: [
-              const TitleRowWidget(pageTitle: "FOOD LEDGER"),
+              const TitleRowWidget(pageTitle: "FOOD LEDGER", title: 'QUEST*',),
               const SizedBox(height: 10,),
               Center(
                 child: AnimatedBuilder(

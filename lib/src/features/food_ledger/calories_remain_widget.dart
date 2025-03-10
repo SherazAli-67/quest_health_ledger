@@ -13,24 +13,28 @@ class CaloriesRemainWidget extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    final themeProvider = Provider.of<ThemeServiceProvider>(context);
+    bool isDarkTheme = themeProvider.isDarkTheme;
+    Color personalityColor = themeProvider.personalityColorHex;
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Size size = MediaQuery.of(context).size;
     return Consumer<FoodsProvider>(builder: (ctx, foodLedger, _){
       int? limit = foodLedger.caloriesLimit;
       List<FoodsModel> foodsConsumed = foodLedger.foodsConsumed;
       int caloriesCount = 0;
 
       for (var food in foodsConsumed) {
-        caloriesCount+= food.caloriesCount;
+        caloriesCount+= food.countUnit * food.caloriesCount;
       }
       int remainingCalories = limit - caloriesCount;
       return Container(
         width: double.infinity,
+        height: size.height*0.15,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: bgColor
         ),
-        padding: const EdgeInsets.only(bottom: 20),
+        padding: const EdgeInsets.only(bottom: 10),
         child: Column(
           children: [
             GestureDetector(
@@ -45,89 +49,15 @@ class CaloriesRemainWidget extends StatelessWidget{
             ),
             Text(remainingCalories < 0 ? "${remainingCalories.abs()} Calories Over" : "$remainingCalories Calories Remain", style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600, ),),
             const SizedBox(height: 10,),
-            CalorieProgressBar(currentCalories: caloriesCount, goalCalories: limit, progressColor: isDarkTheme ? AppColors.progressBlueColor : AppColors.progressRedColor,)
+            CalorieProgressBar(
+              currentCalories: caloriesCount,
+              goalCalories: limit,
+              progressColor: personalityColor,
+            )
           ],
         ),
       );
-      // return _buildRemainingCaloriesWidget(limit: limit, consumed: caloriesCount);
-      /*  limit != null
-            ? _buildRemainingCaloriesWidget(limit: limit, consumed: caloriesCount)
-            : _buildDefaultWidget();*/
     });
   }
 
-/* Widget _buildDefaultWidget() {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: AppColors.primaryBgColor,
-      ),
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: toggleCardTap,
-            child: const Align(
-              alignment: Alignment.topRight,
-              child: Padding(
-                padding: EdgeInsets.only(top: 5.0, right: 8),
-                child: Icon(Icons.more_horiz_rounded,color: Colors.white,),
-              ),
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                children: List.generate(3, (index){
-                  return const Padding(
-                    padding: EdgeInsets.only(right: 4.0),
-                    child: CircleAvatar(
-                      radius: 3,
-                      backgroundColor: Colors.white,
-                    ),
-                  );
-                }),
-              ),
-              const SizedBox(width: 10,),
-              const Text("Calories Remain", style: TextStyle(fontSize: 21, fontWeight: FontWeight.w600, color: Colors.white),),
-
-            ],
-          ),
-          const SizedBox(height: 10,),
-          const CalorieProgressBar(currentCalories: 0, goalCalories: 1000, isEmpty: true,)
-        ],
-      ),
-    );
-  }
-
- Widget _buildRemainingCaloriesWidget({required int limit, required int consumed}) {
-    int remainingCalories = limit - consumed;
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: AppColors.primaryBgColor,
-      ),
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: toggleCardTap,
-            child: const Align(
-              alignment: Alignment.topRight,
-              child: Padding(
-                padding: EdgeInsets.only(top: 5.0, right: 8),
-                child: Icon(Icons.more_horiz_rounded,color: Colors.white,),
-              ),
-            ),
-          ),
-          Text(remainingCalories < 0 ? "${remainingCalories.abs()} Calories Over" : "$remainingCalories Calories Remain", style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600, color: Colors.white),),
-          const SizedBox(height: 10,),
-          CalorieProgressBar(currentCalories: consumed, goalCalories: limit)
-        ],
-      ),
-    );
-  }*/
 }

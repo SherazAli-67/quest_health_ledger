@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger/fasting_plan_widget.dart';
+import 'package:quest_health_ledger/src/features/fasting_ledger/fasting_plans_page.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/food_ledger_main_menu.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/widgets/add_food_page.dart';
 import 'package:quest_health_ledger/src/features/settings/quest_settings_page.dart';
@@ -47,7 +49,6 @@ class _MainMenuPageState extends State<MainMenuPage> {
   @override
   Widget build(BuildContext context) {
     isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
-    Color primaryBgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Scaffold(
       backgroundColor: isDarkTheme ? Colors.black : Colors.white,
       body: SafeArea(
@@ -60,17 +61,16 @@ class _MainMenuPageState extends State<MainMenuPage> {
               return Column(
                 children: [
                   Expanded(child: _pages[index]),
-                  // const Spacer(),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: AppBar(
                       backgroundColor: isDarkTheme ? Colors.black : Colors.white,
-                      leading: GestureDetector(
-                          onTap: (){
+                      leading: IconButton(
+                          onPressed: (){
                             PageOpenHelper.openPageFromBottom(context: context, child: const QuestSettingsPage());
                           },
-                          child: Image.asset(AppIcons.icNonActiveSettings, color: isDarkTheme ? AppColors.nonActiveBtnColor : AppColors.nonActiveBtnColorWhite,)),
-                      leadingWidth: 25,
+                          icon: Image.asset(AppIcons.icNonActiveSettings, color: isDarkTheme ? AppColors.nonActiveBtnColor : AppColors.nonActiveBtnColorWhite,)),
+                      leadingWidth: 40,
                       title: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -83,11 +83,9 @@ class _MainMenuPageState extends State<MainMenuPage> {
                       ),
                       centerTitle: true,
                       actions: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: _currentIndex != 1
-                              ? GestureDetector(
-                              onTap: () {
+                        _currentIndex != 1
+                            ? GestureDetector(
+                            onTap: () {
                               if(_currentIndex == 0){
                                 PageOpenHelper.openPageFromBottom(context: context, child: const AddFoodPage());
                               }else{
@@ -99,18 +97,9 @@ class _MainMenuPageState extends State<MainMenuPage> {
                               height: 25,
                               color: isDarkTheme ? AppColors.nonActiveBtnColor : AppColors.nonActiveBtnColorWhite,
                             ))
-                            :  CircleAvatar(
-                          radius: 14,
-                          backgroundColor: primaryBgColor,
-                          child: CircleAvatar(
-                            radius: 12,
-                            backgroundColor: isDarkTheme ? Colors.black : Colors.white,
-                            child: CircleAvatar(
-                              radius: 9,
-                              backgroundColor: primaryBgColor,
-                            ),
-                          ),
-                        ),)
+                            : FastingPlanButton(isDarkTheme: isDarkTheme, isActive: false, onTap: (){
+                          PageOpenHelper.openPageFromBottom(context: context, child: const FastingPlansPage ());
+                        },)
                       ],
                     ),
                   )
@@ -139,3 +128,4 @@ class _MainMenuPageState extends State<MainMenuPage> {
     );
   }
 }
+

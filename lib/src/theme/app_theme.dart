@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
+import 'package:quest_health_ledger/src/res/app_strings.dart';
 
 class AppTheme{
   static ThemeData darkTheme = ThemeData(
     brightness: Brightness.dark,
-    fontFamily: 'SF Pro',
+    fontFamily: fontFamilySFProRounded,
     cardColor: AppColors.primaryBgColor,
     primaryColor: AppColors.primaryColorBlack,
     // dividerColor: dividerLightColor,
@@ -13,7 +14,7 @@ class AppTheme{
 
   static ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
-    fontFamily: 'SF Pro',
+    fontFamily: fontFamilySFProRounded,
     // primaryColor: AppColors.primaryColorWhite,
     // dividerColor: dividerLightColor,
     // colorScheme: const ColorScheme.dark(primary: AppColors.primaryColorWhite,),

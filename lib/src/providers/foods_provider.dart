@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/cupertino.dart';
-import 'package:quest_health_ledger/src/data/app_data.dart';
 import 'package:quest_health_ledger/src/models/foods_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,15 +22,21 @@ class FoodsProvider extends ChangeNotifier{
   }
 
   int get caloriesLimit => _caloriesLimit;
-
   bool get areFoodsInitialized => _areFoodsInitialized;
+
+  int get totalFoodConsumed {
+    int totalWeightConsumed = 0;
+    for (var food in _foodsConsumed) {
+      totalWeightConsumed += food.caloriesCount * food.countUnit;
+    }
+    return totalWeightConsumed;
+  }
   FoodsProvider(){
     setFoodInitialized();
   }
 
   void setFoodInitialized()async{
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-
     final String? storedData = sharedPreferences.getString(_questFoodsKey);
     _areFoodsInitialized = storedData != null;
     if(!_areFoodsInitialized){
@@ -44,13 +49,9 @@ class FoodsProvider extends ChangeNotifier{
   }
 
   Future<void> _initFoods()async{
-    _myFoods =  AppData.getFoodsList;
-    notifyListeners();
-
     final prefs = await SharedPreferences.getInstance();
     final List<Map<String, dynamic>> encodedData =
     _myFoods.map((fast) => fast.toJson()).toList();
-    // debugPrint("Updated the fasting: ${jsonEncode(encodedData)}");
     await prefs.setString(_questFoodsKey, json.encode(encodedData));
   }
 
@@ -97,6 +98,24 @@ class FoodsProvider extends ChangeNotifier{
     final prefs = await SharedPreferences.getInstance();
     final List<Map<String, dynamic>> encodedData = _foodsConsumed.map((code) => code.toJson()).toList();
     await prefs.setString(_foodsConsumedKey, json.encode(encodedData));
+
+    bool isExist = _myFoods.where((myFood)=> myFood.foodID == food.foodID).toList().isNotEmpty;
+    if(!isExist){
+      // add food to database
+      _myFoods.add(food);
+      notifyListeners();
+      final List<Map<String, dynamic>> encodedData = _myFoods.map((code) => code.toJson()).toList();
+      await prefs.setString(_questFoodsKey, json.encode(encodedData));
+    }
+  }
+
+  Future<void> removeFoodFromDatabase(FoodsModel food) async {
+    _myFoods.remove(food);
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    final List<Map<String, dynamic>> encodedData = _myFoods.map((code) => code.toJson()).toList();
+    await prefs.setString(_questFoodsKey, json.encode(encodedData));
   }
 
   Future<void> removeFoodToConsumption(FoodsModel food) async {

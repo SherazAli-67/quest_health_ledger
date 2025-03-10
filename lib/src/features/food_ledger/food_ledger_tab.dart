@@ -7,8 +7,8 @@ import 'package:quest_health_ledger/src/widgets/quest_custom_tab_widget.dart';
 import '../../bloc_cubit/food_ledger_tab_change/food_ledger_tab_change_bloc.dart';
 import '../../res/app_colors.dart';
 
-class LedgerTab extends StatelessWidget {
-  const LedgerTab({
+class FoodLedgerTab extends StatelessWidget {
+  const FoodLedgerTab({
     super.key,
     required this.toggleTabs
   });
@@ -37,7 +37,7 @@ class LedgerTab extends StatelessWidget {
                           children: [
                             Expanded(
                               child: QuestCustomTabWidget(
-                                  selectedTabIndex: state.tabIndex,
+                                  selectedTabIndex: 0,
                                   tabIndex: 0,
                                   title: "Ledger",
                                   onTap: () {

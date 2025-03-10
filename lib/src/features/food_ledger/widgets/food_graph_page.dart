@@ -27,8 +27,9 @@ class _FoodGraphPageState extends State<FoodGraphPage> {
   Widget build(BuildContext context) {
     final foodsProvider = Provider.of<FoodsProvider>(context);
 
-    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
-    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    final themeProvider = Provider.of<ThemeServiceProvider>(context);
+    bool isDarkTheme = themeProvider.isDarkTheme;
+    Color personalityColor = themeProvider.personalityColorHex;    Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(builder: (ctx, state){
 
       return Container(
@@ -41,6 +42,7 @@ class _FoodGraphPageState extends State<FoodGraphPage> {
             foods: getFilteredData(foodsProvider.foodsConsumed, state.tabIndex),
             caloriesLimit: foodsProvider.caloriesLimit,
             isDarkTheme: isDarkTheme,
+            personalityColor: personalityColor,
           ));
     });
   }
@@ -62,11 +64,13 @@ class LineChartSample extends StatefulWidget {
   final List<FoodsModel> foods;
   final int caloriesLimit;
   final bool isDarkTheme;
+  final Color personalityColor;
   const LineChartSample(
       {super.key,
       required this.foods,
       required this.caloriesLimit,
-      required this.isDarkTheme
+      required this.isDarkTheme,
+        required this.personalityColor
       });
 
   @override
@@ -134,14 +138,15 @@ class _LineChartSampleState extends State<LineChartSample> {
             child: SfCartesianChart(
               margin: const EdgeInsets.only(right: 10),
               primaryXAxis: DateTimeAxis(
-                interval: 1,
-                intervalType: DateTimeIntervalType.months,
-                dateFormat: DateFormat("MMM ''d"),
-                edgeLabelPlacement: EdgeLabelPlacement.shift,
+                dateFormat: DateFormat.MMMd(),
                 majorGridLines: const MajorGridLines(width: 0),
-                axisLine: const AxisLine(width: 0),
-                labelStyle: const TextStyle(),
-                labelAlignment: LabelAlignment.start,
+                intervalType: DateTimeIntervalType.months,
+                maximumLabels: 2, // Restricts to only two labels
+                desiredIntervals: 1, // Forces only one interval
+                minimum: widget.foods.isNotEmpty ? widget.foods.first.createdAt : null,
+                maximum: widget.foods.isNotEmpty ? widget.foods.last.createdAt : null,
+                labelIntersectAction: AxisLabelIntersectAction.hide,
+                edgeLabelPlacement: EdgeLabelPlacement.shift,
               ),
               primaryYAxis: NumericAxis(
                 minimum: 0,
@@ -174,7 +179,7 @@ class _LineChartSampleState extends State<LineChartSample> {
                   dataSource: processedData,
                   xValueMapper: (MapEntry<DateTime, int> data, _) => data.key,
                   yValueMapper: (MapEntry<DateTime, int> data, _) => data.value,
-                  color: AppColors.progressBlueColor,
+                  color: widget.personalityColor,
                   width: 2.5,
                   markerSettings: const MarkerSettings(isVisible: false),
                 ),

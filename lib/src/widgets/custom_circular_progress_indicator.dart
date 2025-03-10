@@ -43,6 +43,7 @@ class _CustomCircularProgressPainter extends CustomPainter {
     required this.progressColor,
   });
 
+
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);

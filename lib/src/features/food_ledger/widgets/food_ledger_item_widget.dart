@@ -22,52 +22,51 @@ class FoodLedgerItemWidget extends StatefulWidget{
 
 class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
   bool viewMore = false;
-  late FoodsProvider foodsProvider;
   late bool isDarkTheme;
-  @override
-  void initState() {
-    super.initState();
-  }
+
   @override
   Widget build(BuildContext context) {
-
-    isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    final themeProvider = Provider.of<ThemeServiceProvider>(context);
+    isDarkTheme = themeProvider.isDarkTheme;
+    Color personalityColor = themeProvider.personalityColorHex;
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
-    foodsProvider = Provider.of<FoodsProvider>(context);
-    return AnimatedCrossFade(firstChild: _buildCollapsedWidget(bgColor: bgColor),
-      secondChild: _buildExpandedWidget(bgColor: bgColor),
+
+    return AnimatedCrossFade(
+      firstChild: _buildCollapsedWidget(bgColor: bgColor, personalityColor: personalityColor),
+      secondChild: _buildExpandedWidget(bgColor: bgColor, personalityColor: personalityColor),
       crossFadeState: viewMore ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-      duration: const Duration(milliseconds: 600),);
+      duration: const Duration(milliseconds: 600),
+    );
   }
 
-  _buildCollapsedWidget({required Color bgColor}) {
+  Widget _buildCollapsedWidget({required Color bgColor, required Color personalityColor,}) {
     String formattedDate = DateFormat('MMM d, yyyy').format(widget.dateTime);
     bool isTodayDate = isToday(widget.dateTime);
     return GestureDetector(
-      onTap: () => setState(() => viewMore = !viewMore),
+      onTap: (){
+        if(widget.foodsLedger.isEmpty){
+          null;
+        }else{
+          setState(() => viewMore = !viewMore);
+        }
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-        margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
-          color: isTodayDate ? AppColors.progressBlueColor : bgColor, // Dark background color
-          borderRadius: BorderRadius.circular(10),
+          color: isTodayDate ? personalityColor : bgColor, // Dark background color
+          borderRadius: viewMore && widget.foodsLedger.isNotEmpty ? const BorderRadius.only(topLeft: Radius.circular(10), topRight: Radius.circular(10)): BorderRadius.circular(10),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(isTodayDate ? 'Today, $formattedDate' : formattedDate,
-                style: TextStyle(
-                    fontSize: 18,
-                    color: isTodayDate
-                        ? Colors.black
-                        : isDarkTheme
-                            ? Colors.white
-                            : Colors.black)),
-            Text(
+            isTodayDate
+                ? Text('Today, $formattedDate', style: const TextStyle(fontSize: 19, color: Colors.black),)
+                : Text(formattedDate, style: TextStyle(fontSize: 19, color: isDarkTheme ? Colors.white : Colors.black),),
+
+            widget.foodsLedger.isEmpty  ? const Icon(Icons.more_horiz_rounded, color: Colors.black, size: 30,) : Text(
               caloriesCount.toString(),
               style: TextStyle(
-                  fontSize: 18,
-                  fontFamily: fontFamilyHelvetica,
+                  fontSize: 19,
                   color: isTodayDate ? Colors.black : isDarkTheme
                       ? Colors.white
                       : Colors.black),
@@ -78,7 +77,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
     );
   }
 
-  _buildExpandedWidget({required Color bgColor}) {
+  Widget _buildExpandedWidget({required Color bgColor, required Color personalityColor}) {
     return Container(
       decoration: BoxDecoration(
         color: bgColor, // Dark background color
@@ -87,7 +86,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
       margin: const EdgeInsets.only(bottom: 10),
       child: Column(
         children: [
-          _buildCollapsedWidget(bgColor: bgColor),
+          _buildCollapsedWidget(bgColor: bgColor, personalityColor: personalityColor),
           if(!isToday(widget.dateTime))
             Container(
               height: 1,
@@ -104,7 +103,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                     Slidable(
                       endActionPane: ActionPane(
                         extentRatio: 0.35, // Adjust width
-                        motion: const BehindMotion(),
+                        motion: const ScrollMotion(),
                         children: [
                           SlidableAction(
                             onPressed: (context) {
@@ -114,9 +113,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                             },
                             backgroundColor: Colors.white, // Red background
                             foregroundColor: Colors.black,
-                            icon: Icons.more_horiz_rounded, // Close (X) icon
-                            padding: EdgeInsets.zero, // Remove default padding
-
+                            icon: Icons.more_horiz_rounded,
                           ),
                           SlidableAction(
                             onPressed: (context) {
@@ -125,18 +122,13 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                                   child: DeleteEntryPage(
                                       title: "QUEST*",
                                       subTitle: "FOOD LEDGER",
-                                      onConfirmTap: () {
-                                        debugPrint("Delete tap");
-                                        foodsProvider.removeFoodToConsumption(food);
-                                      }));
+                                      onConfirmTap: ()=> _onDeleteFoodTap(food)));
                             },
                             backgroundColor: AppColors.colorRed, // Red background
                             foregroundColor: Colors.white,
                             icon: Icons.cancel_outlined, // Close (X) icon
-                            padding: EdgeInsets.zero, // Remove default padding
-
+                            padding: EdgeInsets.zero,
                           ),
-
                         ],
                       ),
                       child: Container(
@@ -149,7 +141,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                                     fontSize: 18,
                                     fontWeight: FontWeight.w500,
                                     fontFamily: fontFamilyHelvetica)),
-                            Text(food.caloriesCount.toString(),
+                            Text('${food.countUnit * food.caloriesCount}',
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w500,
@@ -161,7 +153,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                     if(index != widget.foodsLedger.length-1)
                       Container(
                         height: 1,
-                        color: AppColors.dividerColor,
+                        color:  isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite,
                         width: double.infinity,
                       ),
                   ],
@@ -182,8 +174,16 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
   int get caloriesCount {
     int caloriesCount = 0;
     for (var food in widget.foodsLedger) {
-      caloriesCount+= food.caloriesCount;
+      caloriesCount+= food.countUnit * food.caloriesCount;
     }
     return caloriesCount;
   }
+
+  void _onDeleteFoodTap(FoodsModel food) {
+    final foodsProvider = Provider.of<FoodsProvider>(context, listen: false);
+    foodsProvider.removeFoodToConsumption(food);
+  }
+
+
+
 }

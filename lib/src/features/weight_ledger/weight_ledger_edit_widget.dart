@@ -32,14 +32,18 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
   Widget build(BuildContext context) {
     bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Color dividerColor = isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite;
+    Size size = MediaQuery.of(context).size;
+
     return Container(
+      height: size.height*0.16,
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 20,),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: bgColor,
         ),
-        padding: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         child: Consumer<WeightProvider>(builder: (ctx, foodProviderService, _){
           int limit = foodProviderService.weightGoal;
           _weightController.text = limit.toString();
@@ -60,7 +64,16 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
                       children: [
                         TextButton(onPressed: (){
                           widget.toggleCardTap();
-                        }, child:  Text("CANCEL", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color:  isDarkTheme ? Colors.white : Colors.black),)),
+                            },
+                            child: Text(
+                              "CANCEL",
+                              style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDarkTheme
+                                      ? Colors.white
+                                      : Colors.black),
+                            )),
                         TextButton(onPressed: (){
                           String limit = _weightController.text.trim();
                           if(limit.trim().isNotEmpty){
@@ -70,7 +83,15 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
                               widget.toggleCardTap();
                             }
                           }
-                        }, child:  Text("SAVE", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: isDarkTheme ? Colors.white : Colors.black,),))
+                            },
+                            child: Text(
+                              "SAVE",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                color: isDarkTheme ? Colors.white : Colors.black,
+                              ),
+                            ))
                       ],
                     )
                   ],
@@ -79,7 +100,7 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
               Container(
                   height: 1,
                   width: double.infinity,
-                  color: AppColors.dividerColor
+                  color: dividerColor
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 15, ),
@@ -101,15 +122,15 @@ class _WeightGoaEditWidgetState extends State<WeightGoaEditWidget> {
                         cursorColor: Colors.grey,
                         textAlign: TextAlign.end,
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600,),
-                        decoration: const InputDecoration(
+                        decoration:  InputDecoration(
                           contentPadding: EdgeInsets.zero,
                           border: InputBorder.none, // Removes default border
                           // labelStyle: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,color: Colors.white),
                           enabledBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(color: AppColors.dividerColor, width: 1.5), // Bottom border when not focused
+                            borderSide: BorderSide(color: dividerColor, width: 1), // Bottom border when not focused
                           ),
                           focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(color: AppColors.dividerColor, width: 2.0), // Bottom border when focused
+                            borderSide: BorderSide(color: dividerColor, width: 2.0), // Bottom border when focused
                           ),
                         ),
                         keyboardType: TextInputType.number,

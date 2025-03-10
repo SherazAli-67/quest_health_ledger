@@ -11,92 +11,80 @@ class RemainingWeightWidget extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    final themeProvider = Provider.of<ThemeServiceProvider>(context);
+    bool isDarkTheme = themeProvider.isDarkTheme;
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Color progressColor = themeProvider.personalityColorHex;
+    Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
+    Size size = MediaQuery.of(context).size;
     return Consumer<WeightProvider>(builder: (ctx, weightProviderService, _){
-      int currentLBS = weightProviderService.totalWeightConsumed;
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: bgColor
-              ),
-              child:  IntrinsicHeight(
-                child: Row(
+      String weightString = weightProviderService.selectedUnit;
+      int currentLBS = weightProviderService.weightConsumed.first.weight;
+      return Container(
+        height: size.height*0.16,
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 20,),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: bgColor
+        ),
+        child: IntrinsicHeight(
+          child: Row(
+            children: [
+              Expanded(child:  Padding(
+                padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 10),
+                child: Column(
                   children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                           Align(
-                              alignment: Alignment.topRight,
-                              child: IconButton(
-                                style: IconButton.styleFrom(
-
-                                  padding:  EdgeInsets.zero,
-                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                ),
-                                onPressed: null, icon: Icon(Icons.more_horiz_rounded,color: bgColor),)
+                    Align(
+                        alignment: Alignment.topRight,
+                        child: Padding(
+                          padding: const EdgeInsets.all(5.0),
+                          child: Icon(
+                              Icons.more_horiz_rounded,
+                              color: bgColor
                           ),
-                           Padding(
-                            padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 10),
-                            child: Column(
-                              children: [
-                                const Text("Current", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica),),
-                                currentLBS == 0
-                                    ? const Icon(
-                                        Icons.more_horiz_rounded,
-                                        size: 35,
-                                      )
-                                    : Text(
-                                        "$currentLBS lbs",
-                                        style: const TextStyle(
-                                            fontSize: 28,
-                                            fontFamily: fontFamilyHelvetica,
-                                            color: AppColors.lightBlueColor),
-                                      ),
-                                _buildWeightConsumedWidget(weightProvider: weightProviderService)
-                              ],
-                            ),
-                          )
-
-                        ],
-                      ),
-                    ),
-                    VerticalDivider(color: isDarkTheme ? AppColors.dividerColor : AppColors.dividerColorWhite,),
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Align(
-                              alignment: Alignment.topRight,
-                              child: IconButton(onPressed: toggleCardTap, icon:  Icon(Icons.more_horiz_rounded,color: isDarkTheme ? Colors.white : Colors.black,),)
-                          ),
-                           Padding(
-                             padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 10),
-                            child: Column(
-                              children: [
-                                const Text("Goal", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica,),),
-                                Text("${weightProviderService.weightGoal} lbs", style: const TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: AppColors.lightBlueColor),),
-                                _buildRemainingWeightWidget(weightProvider: weightProviderService)                              ],
-                            ),
-                          )
-
-                        ],
-                      ),
-                    ),
+                        )),
+                    Text("Current", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica, color: textIconColor),),
+                    currentLBS == 0
+                        ?  Text("•••", style: TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: textIconColor),)
+                        : Text(
+                      "$currentLBS $weightString",
+                      style: TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: progressColor),),
+                    _buildWeightConsumedWidget(weightProvider: weightProviderService, textIconColor: textIconColor)
                   ],
                 ),
+                )),
+                const VerticalDivider(),
+              Expanded(child: Padding(
+                padding: const EdgeInsets.only(right: 10.0, left: 10, bottom: 0),
+                child: Column(
+                  children: [
+                    Align(
+                        alignment: Alignment.topRight,
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: GestureDetector(
+                              onTap: toggleCardTap,
+                              child: Icon(
+                                Icons.more_horiz_rounded,
+                                color: isDarkTheme ? Colors.white : Colors.black,
+                              ),
+                            ),
+                          )),
+                    Text("Goal", style: TextStyle(fontSize: 16, fontFamily: fontFamilyHelvetica,  color: textIconColor),),
+                    Text("${weightProviderService.weightGoal} $weightString", style: TextStyle(fontSize: 28, fontFamily: fontFamilyHelvetica, color: progressColor),),
+                    _buildRemainingWeightWidget(weightProvider: weightProviderService,textIconColor: textIconColor)                              ],
+                ),
+              )
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        )
       );
     });
   }
 
-  Widget _buildWeightConsumedWidget({required WeightProvider weightProvider}){
+  Widget _buildWeightConsumedWidget({required WeightProvider weightProvider, required Color textIconColor}){
     int totalWeightConsumed = 0;
 
     for (var weight in weightProvider.weightConsumed) {
@@ -105,25 +93,25 @@ class RemainingWeightWidget extends StatelessWidget{
 
     int weight =  weightProvider.weightGoal == 0 ? 100 :weightProvider.weightGoal - totalWeightConsumed;
     return totalWeightConsumed == 0
-        ? const Text(
+        ? Text(
             "No Weight Recorded",
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16),
+            style: TextStyle(fontSize: 16, color: textIconColor),
           )
         : weight < 0
             ? Text(
                 "${weight.abs()} lbs Over Goal",
       textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 16),
+                style:  TextStyle(fontSize: 16, color: textIconColor),
               )
-            : const Text(
+            :  Text(
       "Weight",
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 16),
+      style: TextStyle(fontSize: 16, color: textIconColor),
     );
   }
 
-  Widget _buildRemainingWeightWidget({required WeightProvider weightProvider}){
+  Widget _buildRemainingWeightWidget({required WeightProvider weightProvider, required Color textIconColor}){
     int totalWeightConsumed = 0;
 
     for (var weight in weightProvider.weightConsumed) {
@@ -133,21 +121,21 @@ class RemainingWeightWidget extends StatelessWidget{
     int weight =  weightProvider.weightGoal == 0 ? 100 :weightProvider.weightGoal - totalWeightConsumed;
 
     return totalWeightConsumed == 0
-        ? const Text(
+        ?  Text(
       "Weight",
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 16),
+      style: TextStyle(fontSize: 16, color: textIconColor),
     )
         : weight > 0
         ? Text(
       "${weight.abs()} lbs Remaining",
       textAlign: TextAlign.center,
-      style: const TextStyle(fontSize: 16),
+      style:  TextStyle(fontSize: 16,  color: textIconColor),
     )
-        : const Text(
+        : Text(
       "Weight",
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 16),
+      style: TextStyle(fontSize: 16,  color: textIconColor),
     );
   }
 }

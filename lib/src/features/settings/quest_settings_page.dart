@@ -8,9 +8,10 @@ import 'package:quest_health_ledger/src/features/settings/widgets/privacy_policy
 import 'package:quest_health_ledger/src/features/settings/widgets/terms_of_service_page.dart';
 import 'package:quest_health_ledger/src/features/settings/widgets/themes_page.dart';
 import 'package:quest_health_ledger/src/features/settings/widgets/units_of_measurement_page.dart';
-import 'package:quest_health_ledger/src/helpers/page_open_helper.dart';
+import 'package:quest_health_ledger/src/helpers/url_launcher_helper.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
+import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 
 class QuestSettingsPage extends StatefulWidget{
@@ -22,7 +23,6 @@ class QuestSettingsPage extends StatefulWidget{
 
 class _QuestSettingsPageState extends State<QuestSettingsPage> {
 
-  bool _isVisible = false;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class _QuestSettingsPageState extends State<QuestSettingsPage> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        SettingsItemWidget(title: "Rate on App Store", expandedWidget: const AboutQuestWidget(), isExpandable: false, isDarkTheme: isDarkTheme,),
+                        SettingsItemWidget(title: "Rate on App Store", expandedWidget: const SizedBox(), isExpandable: false, isDarkTheme: isDarkTheme,onTap: _onRateUsClick,),
                         const SizedBox(height: 15,),
                         SettingsItemWidget(title: "About QUEST* Health Ledger", expandedWidget: const AboutQuestWidget(), isDarkTheme: isDarkTheme,),
                         const SizedBox(height: 15,),
@@ -55,7 +55,7 @@ class _QuestSettingsPageState extends State<QuestSettingsPage> {
                         const SizedBox(height: 15,),
                         SettingsItemWidget(title: "Privacy Policy", expandedWidget: const PrivacyPolicyDescription(), isDarkTheme: isDarkTheme,),
                         const SizedBox(height: 15,),
-                        SettingsItemWidget(title: "ACME X LLC • QUEST*  ` ", expandedWidget: const PrivacyPolicyDescription(), isExpandable: false, isDarkTheme: isDarkTheme,),
+                        SettingsItemWidget(title: "ACME X LLC • QUEST*", expandedWidget: const SizedBox(), isExpandable: false, isDarkTheme: isDarkTheme, onTap: _onAcmeXLLCQuestTap,),
                       ],
                     ),
                   )),
@@ -69,10 +69,20 @@ class _QuestSettingsPageState extends State<QuestSettingsPage> {
                       child: Image.asset(AppIcons.icNonActiveSettings, color: isDarkTheme ? Colors.white : Colors.black,)),
                   leadingWidth: 25,
                   title: TextButton(onPressed: (){
-                    // _toggleAnimation();
-                      PageOpenHelper.openPageFromBottom(
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        transitionDuration: const Duration(milliseconds: 500),
+                        reverseTransitionDuration: const Duration(milliseconds: 500),
+                        pageBuilder: (context, animation, secondaryAnimation) => FadeTransition(
+                          opacity: animation,
+                          child: const AnimatedWhySoSeriousPage(),
+                        ),
+                      ),
+                    );
+                     /* PageOpenHelper.openPageFromBottom(
                           context: context,
-                          child: AnimatedTextScreen(onTap: onTap),);
+                          child: const AnimatedTextScreen(),);*/
                   }, child: Text("ACME X LLC", style: TextStyle(fontSize: 11, color: isDarkTheme ? Colors.white : Colors.black),),)
               )
             ],
@@ -82,11 +92,11 @@ class _QuestSettingsPageState extends State<QuestSettingsPage> {
     );
   }
 
-  void _toggleAnimation() {
-    setState(()=> _isVisible = !_isVisible);
+  void _onRateUsClick()async{
+   await UrlLauncherHelper.launchAppUrl(url: appStoreUrl);
   }
 
-  void onTap(){
-    setState(()=> _isVisible = false);
+  void _onAcmeXLLCQuestTap()async{
+    await UrlLauncherHelper.launchAppUrl(url: acmeXLlcQuestUrl);
   }
 }

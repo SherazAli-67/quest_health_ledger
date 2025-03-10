@@ -14,7 +14,7 @@ class BulletPointTextItem extends StatelessWidget {
       widgetList.add(Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text("\t\t• "),
+          const Text("\t\t•  "),
           Expanded(
             child: Text(text, style:  TextStyle(fontSize: 14, fontFamily: fontFamilyHelvetica, color: isDarkTheme ? Colors.white : Colors.black),),
           ),

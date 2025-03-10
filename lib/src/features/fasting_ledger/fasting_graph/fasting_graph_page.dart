@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/helpers/filter_graph_data_helper.dart';
+import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
-import 'package:quest_health_ledger/src/res/app_text_styles.dart';
 import '../../../res/app_icons.dart';
 import 'fasting_graph_chart_widget.dart';
 
@@ -17,19 +18,24 @@ class FastingGraphPage extends StatefulWidget{
 
 class _FastingGraphPageState extends State<FastingGraphPage> {
   int selectedTabIndex = 0;
-  String? selectedDate;
-  String? selectedHours;
   late  bool isDarkTheme;
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<FastingProvider>(context);
     isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    List<FastModel> filteredFast = selectedTabIndex == 0
+        ? provider.completedFastList
+        : selectedTabIndex ==1
+        ? FilterGraphDataHelper.filterFastByYear(provider.completedFastList)
+        : selectedTabIndex == 2 ? FilterGraphDataHelper.filterFastByMonth(provider.completedFastList)
+        : FilterGraphDataHelper.filterFastByWeek(provider.completedFastList);
 
     return SizedBox(
       width: double.infinity,
       child: Card(
         color: bgColor,
+        margin: EdgeInsets.zero,
         child: Padding(
           padding: const EdgeInsets.only(top: 10.0),
           child: Column(
@@ -53,8 +59,13 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
                                   title: "All",
                               ),
                             ),
-                            if(selectedTabIndex == 2 || selectedTabIndex == 3)
-                              SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
+                            Opacity(
+                              opacity:(selectedTabIndex == 2 || selectedTabIndex == 3) ? 1 : 0,
+                              child: SvgPicture.asset(
+                                AppIcons.icVerticalDivider,
+                                height: 30,
+                              ),
+                            )
                           ],
                         ),
                       ),
@@ -69,8 +80,13 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
                                   title: "Year",
                                 ),
                               ),
-                              if(selectedTabIndex == 0 || selectedTabIndex == 3)
-                                SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
+                              Opacity(
+                                opacity: (selectedTabIndex == 0 || selectedTabIndex == 3) ? 1 : 0,
+                                child: SvgPicture.asset(
+                                  AppIcons.icVerticalDivider,
+                                  height: 30,
+                                ),
+                              )
                             ],
                           ),),
 
@@ -84,9 +100,14 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
                                   title: "Month",
                                 ),
                               ),
-                              if(selectedTabIndex == 0 || selectedTabIndex == 1)
-                                SvgPicture.asset(AppIcons.icVerticalDivider, height: 30,),
-                            ],
+                          Opacity(
+                            opacity: (selectedTabIndex == 0 || selectedTabIndex == 1) ? 1 : 0,
+                            child: SvgPicture.asset(
+                              AppIcons.icVerticalDivider,
+                              height: 30,
+                            ),
+                          )
+                        ],
                           )
                       ),
 
@@ -94,12 +115,10 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-
                               Expanded(
                                 child: _buildTabWidget(
                                   tabIndex: 3,
                                   title: "Week",
-
                                 ),
                               ),
                             ],
@@ -109,32 +128,14 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
                 ),
               ),
               const Divider(),
-              if(selectedDate != null && selectedHours != null)
-                Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-
-                  Text(selectedDate!, textAlign: TextAlign.center, style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  const CircleAvatar(
-                    radius: 3,
-                    backgroundColor: Colors.white,
-                  ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  Text(selectedHours!, textAlign: TextAlign.center,  style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
-                ],
-              ),
-              Expanded(child: FastingGraphChartWidget(fastingData: provider.completedFastList, trackedHours: trackedHours,))
+              Expanded(child: FastingGraphChartWidget(fastingData: filteredFast, isDarkTheme: isDarkTheme,))
             ],
           ),
         ),
       ),
     );
   }
+
 
   Widget _buildTabWidget(
       {required int tabIndex,
@@ -158,14 +159,6 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
         ),
       ),
     );
-  }
-
-
-
-  void trackedHours(String date, String hours){
-    selectedDate = date;
-    selectedHours = hours;
-    setState(() {});
   }
 
 }

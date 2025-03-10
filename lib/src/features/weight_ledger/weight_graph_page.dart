@@ -8,6 +8,7 @@ import 'package:quest_health_ledger/src/models/weight_model.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import '../../providers/theme_service_provider.dart';
 import '../../res/app_text_styles.dart';
 
 class WeightGraphPage extends StatefulWidget{
@@ -21,17 +22,24 @@ class _WeightGraphPageState extends State<WeightGraphPage> {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeServiceProvider>(context);
+    Color bgColor = themeProvider.isDarkTheme ?  AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
+    Color personalityColor = themeProvider.personalityColorHex;
+    Color textIconColor = themeProvider.isDarkTheme ? Colors.white : Colors.black;
     final weightProvider = Provider.of<WeightProvider>(context);
     return BlocBuilder<FoodLedgerTabChangeBloc, FoodLedgerTabChangeState>(builder: (ctx, state){
       return Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: AppColors.primaryBgColor
+              color: bgColor
           ),
           child: LineChartSample(
             weightLedgers: getFilteredData(weightProvider.weightConsumed, state.tabIndex),
             weightGoal: weightProvider.weightGoal,
+            personalityColor: personalityColor,
+            primaryBgColor: bgColor,
+            textIconColor: textIconColor
           ));
     });
   }
@@ -52,11 +60,17 @@ class _WeightGraphPageState extends State<WeightGraphPage> {
 class LineChartSample extends StatefulWidget {
   final List<WeightModel> weightLedgers;
   final int weightGoal;
-
+  final Color personalityColor;
+  final Color primaryBgColor;
+  final Color textIconColor;
   const LineChartSample(
       {super.key,
         required this.weightLedgers,
-        required this.weightGoal,});
+        required this.weightGoal,
+        required this.personalityColor,
+        required this.primaryBgColor,
+        required this.textIconColor
+      });
 
   @override
   State<LineChartSample> createState() => _LineChartSampleState();
@@ -74,17 +88,20 @@ class _LineChartSampleState extends State<LineChartSample> {
       activationMode: ActivationMode.longPress,
       tooltipAlignment: ChartAlignment.center,
       lineWidth: 1.5,
-      lineColor: Colors.white,
+      lineColor: widget.textIconColor,
       lineDashArray: const [8, 8], // Dotted trackball line
       tooltipDisplayMode: TrackballDisplayMode.floatAllPoints,
-      tooltipSettings: const InteractiveTooltip(
+      tooltipSettings:  InteractiveTooltip(
         enable: false,
         color: Colors.black,
-        textStyle: TextStyle(color: Colors.white, fontSize: 12),
+        textStyle: TextStyle(color: widget.textIconColor, fontSize: 12),
       ),
     );
-    selectedDate = DateFormat('MMMM d, yyyy').format(widget.weightLedgers[widget.weightLedgers.length-1].dateTime);
-    selectedWeight = widget.weightLedgers[widget.weightLedgers.length-1].weight;
+    if(widget.weightLedgers.isNotEmpty){
+      selectedDate = DateFormat('MMMM d, yyyy').format(widget.weightLedgers[widget.weightLedgers.length-1].dateTime);
+      selectedWeight = widget.weightLedgers[widget.weightLedgers.length-1].weight;
+    }
+
   }
 
   @override
@@ -95,14 +112,13 @@ class _LineChartSampleState extends State<LineChartSample> {
           Padding(padding: const EdgeInsets.only(bottom: 10), child:  Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-
               Text(selectedDate!, textAlign: TextAlign.center, style: AppTextStyles.headingTextStyle.copyWith(fontSize: 22),),
               const SizedBox(
                 width: 10,
               ),
-              const CircleAvatar(
+               CircleAvatar(
                 radius: 3,
-                backgroundColor: Colors.white,
+                backgroundColor: widget.textIconColor,
               ),
               const SizedBox(
                 width: 10,
@@ -114,19 +130,22 @@ class _LineChartSampleState extends State<LineChartSample> {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: AppColors.primaryBgColor,
+              color: widget.primaryBgColor,
             ),
             child: SfCartesianChart(
               margin: const EdgeInsets.only(right: 10),
               primaryXAxis: DateTimeAxis(
-                interval: 1,
-                intervalType: DateTimeIntervalType.months,
-                dateFormat: DateFormat("MMM ''d"),
-                edgeLabelPlacement: EdgeLabelPlacement.shift,
+                dateFormat: DateFormat.MMMd(),
                 majorGridLines: const MajorGridLines(width: 0),
-                axisLine: const AxisLine(width: 0),
-                labelStyle: const TextStyle(color: Colors.white),
-                labelAlignment: LabelAlignment.start,
+                intervalType: DateTimeIntervalType.months,
+                maximumLabels: 2, // Restricts to only two labels
+                desiredIntervals: 1, // Forces only one interval
+
+                minimum: widget.weightLedgers.isNotEmpty ? widget.weightLedgers.first.dateTime : null,
+                maximum: widget.weightLedgers.isNotEmpty ? widget.weightLedgers.last.dateTime : null,
+
+                labelIntersectAction: AxisLabelIntersectAction.hide,
+                edgeLabelPlacement: EdgeLabelPlacement.shift,
               ),
               primaryYAxis: NumericAxis(
                 minimum: 0,
@@ -148,7 +167,7 @@ class _LineChartSampleState extends State<LineChartSample> {
                     dashArray: const <double>[4, 4],
                     borderColor: AppColors.dividerColor,
                     text: widget.weightGoal.toString(),
-                    textStyle: const TextStyle(color: Colors.white, fontSize: 12),
+                    textStyle:  TextStyle(color: widget.textIconColor, fontSize: 12),
                     verticalTextAlignment: TextAnchor.start,
                     horizontalTextAlignment: TextAnchor.start,
                   ),
@@ -184,7 +203,7 @@ class _LineChartSampleState extends State<LineChartSample> {
                   dataSource: widget.weightLedgers,
                   xValueMapper: (WeightModel data, _) => data.dateTime,
                   yValueMapper: (WeightModel data, _) => data.weight,
-                  color: AppColors.progressBlueColor,
+                  color: widget.personalityColor,
                   width: 2.5,
                   markerSettings: const MarkerSettings(isVisible: true, shape: DataMarkerType.circle),
                 ),

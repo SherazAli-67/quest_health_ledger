@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 class AppColors {
   // static const primaryColorBlack = Colors.black;
 
-  static const progressBlueColor = Color(0xff64d3ff);
-  static const lightBlueColor = Color(0xff64D2FF);
+  // static const progressBlueColor = Color(0xff64d3ff);
+  // static const lightBlueColor = Color(0xff64D2FF);
   static const darkRedColor = Color(0xffbd2d2d);
   // static const dividerColor =  Color(0xff404040);
   // static const colorRed = Color(0xffBD2D2D);
@@ -26,6 +26,6 @@ class AppColors {
   // static const dividerColor =  Color(0xff404040);
   static const dividerColorWhite =  Color(0xffC0C0C0);
   static const nonActiveBtnColorWhite = Color(0xffE9E9E9);
-  static const progressRedColor = Color(0xffF40022);
+  // static const progressRedColor = Color(0xffF40022);
 
 }

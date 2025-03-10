@@ -25,18 +25,23 @@ class FastingLedgerItem extends StatefulWidget{
 class _FastingLedgerItemState extends State<FastingLedgerItem> {
   bool viewMore = false;
   late bool isDarkTheme;
+  FastModel? slidingFast; // Track the currently sliding item
+  late FastingProvider fastingProvider;
   @override
   Widget build(BuildContext context) {
     isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    fastingProvider = Provider.of<FastingProvider>(context);
+    bool isExpanded = fastingProvider.isExpanded(widget.monthKey);
+
     return AnimatedCrossFade(firstChild: _buildCollapsedWidget(widget.monthKey),
       secondChild: _buildExpandedWidget(widget.monthKey),
-      crossFadeState: viewMore ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+      crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
       duration: const Duration(milliseconds: 400),);
   }
 
-  _buildCollapsedWidget(String key) {
+ Widget _buildCollapsedWidget(String key) {
     return GestureDetector(
-      onTap: () => setState(() => viewMore = !viewMore),
+      onTap: () => fastingProvider.toggleExpanded(key),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: Row(
@@ -55,7 +60,7 @@ class _FastingLedgerItemState extends State<FastingLedgerItem> {
     );
   }
 
-  _buildExpandedWidget(String month) {
+  Widget _buildExpandedWidget(String month) {
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     return Column(
       children: [
@@ -65,56 +70,53 @@ class _FastingLedgerItemState extends State<FastingLedgerItem> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: widget.monthFasts.map((fast) {
-
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10.0),
-                child: Slidable(
-                  endActionPane: ActionPane(
-                    extentRatio: 0.15, // Adjust width
-                    motion: const BehindMotion(),
-                    children: [
-                      SlidableAction(
-                        onPressed: (context) {
-                          PageOpenHelper.openPageFromBottom(
-                              context: context,
-                              child: DeleteEntryPage(
-                                  title: "QUEST*",
-                                  subTitle: "ASTING LEDGER",
-                                  onConfirmTap: () {
-                                    context.read<FastingProvider>().removeFast(fast);
-                                    Navigator.pop(context, true);
-                                  }));
-                        },
-                        backgroundColor: AppColors.darkRedColor, // Red background
-                        foregroundColor: Colors.white,
-                        icon: Icons.cancel_outlined, // Close (X) icon
-                        borderRadius: const BorderRadius.only(
-                          topRight: Radius.circular(10),
-                          bottomRight: Radius.circular(10),
-                        ),
-                        padding: EdgeInsets.zero, // Remove default padding
-
-                      ),
-                    ],
-                  ),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
-                    decoration: BoxDecoration(
-                      color:  bgColor, // Dark background color
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child:Slidable(
+                    endActionPane: ActionPane(
+                      extentRatio: 0.16, // Adjust width
+                      motion: const BehindMotion(),
                       children: [
-                        Text(DateTimeHelper.getLedgerFastDate(fast.endDateTime),
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,fontFamily: fontFamilyHelvetica)),
-                        Text(
-                            '${elapsedTime(fast).inHours}:${elapsedTime(fast).inMinutes % 60}',
-                            style: const TextStyle(
+                        SlidableAction(
+                          onPressed: (context) {
+                            PageOpenHelper.openPageFromBottom(
+                                context: context,
+                                child: DeleteEntryPage(
+                                    title: "QUEST*",
+                                    subTitle: "FASTING LEDGER",
+                                    onConfirmTap: () => fastingProvider.removeFastFromLedgers(fast)));
+                          },
+                          backgroundColor: AppColors.darkRedColor, // Red background
+                          foregroundColor: Colors.white,
+                          icon: Icons.cancel_outlined, // Close (X) icon
+                          borderRadius: const BorderRadius.only(
+                            topRight: Radius.circular(10),
+                            bottomRight: Radius.circular(10),
+                          ),
+
+                        ),
+                      ],
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                      decoration: BoxDecoration(
+                        color:  bgColor, // Dark background color
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(DateTimeHelper.getLedgerFastDate(fast.endDateTime),
+                              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500,fontFamily: fontFamilyHelvetica)),
+                          Text(
+                              '${elapsedTime(fast).inHours}:${elapsedTime(fast).inMinutes % 60}',
+                              style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w500,
-                                )),
-                      ],
+                              )),
+                        ],
+                      ),
                     ),
                   ),
                 ),

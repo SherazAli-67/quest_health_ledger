@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/export/export_data.dart';
 import '../../../providers/theme_service_provider.dart';
 import '../../../res/app_strings.dart';
 
@@ -47,12 +48,25 @@ class _ExportDataWidgetState extends State<ExportDataWidget> {
           }),
         ),
         const SizedBox(height: 10,),
-        TextButton(onPressed: (){}, child: Row(
-          children: [
-            Text("Export All Data", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
-            const SizedBox(width: 10,),
-            Icon(Icons.arrow_forward, color: textIconColor,)
-          ],
+        TextButton(onPressed: (){}, child: TextButton(
+          onPressed: (){
+            if(selectedExportType == 'PDF'){
+              ExportData.exportToPDF(context: context);
+            }else if(selectedExportType == 'CSV'){
+              ExportData.exportToCSV(context: context);
+            }else if(selectedExportType == 'TXT'){
+              ExportData.exportToTXT(context: context);
+            }else if(selectedExportType == 'XML'){
+              ExportData.exportToXML(context: context);
+            }
+          },
+          child: Row(
+            children: [
+              Text("Export All Data", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
+              const SizedBox(width: 10,),
+              Icon(Icons.arrow_forward, color: textIconColor,)
+            ],
+          ),
         ))
       ],
     );
