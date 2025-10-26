@@ -54,37 +54,18 @@ class AnimatedWhySoSeriousPageState extends State<AnimatedWhySoSeriousPage> {
             curve: Curves.easeInOut,
             bottom: _isVisible ? 0 : -screenHeight, // Moves up
             left: 0,
-            right: 0,
+            right: 10,
             child: AnimatedContainer(
               duration: Duration(milliseconds: duration),
               curve: Curves.easeInOut,
               height: _isVisible ? screenHeight : screenHeight * 1.2, // Shrinks in size
               child: isDarkTheme
-                  ? Image.asset(AppIcons.icSnake)
-                  : Image.asset(AppIcons.icSnake, color: Colors.grey.shade300,),
-
-
-              /* isDarkTheme
-                  ? Stack(
-                children: [
-
-                  Image.asset(
-                    AppIcons.icSnake,
-                    fit: BoxFit.cover,
-                    height: screenHeight,
-                  ),
-                  Container(
-                    height: screenHeight,
-                    width: screenWidth,
-                    color: bgColor
-                  )
-                ],
-              )
-                  : Opacity(opacity: isDarkTheme ? 0.3 : 0.8, child: Image.asset(
-                isDarkTheme ? AppIcons.icSnake : AppIcons.icSnackWhiteTheme,
-                fit: BoxFit.cover,
-                height: screenHeight,
-              ),),*/
+                  ? Image.asset(AppIcons.icSnake,
+                color: Colors.grey.withOpacity(0.14))
+                  : Image.asset(
+                AppIcons.icSnake,
+                color: Colors.grey,
+              ),
             ),
           ),
 
@@ -111,7 +92,7 @@ class AnimatedWhySoSeriousPageState extends State<AnimatedWhySoSeriousPage> {
             duration:Duration(milliseconds: duration),
             curve: Curves.easeInOut,
             top: _isVisible ? screenHeight * 0.35 : -100, // Comes from top
-            left: screenWidth * 0.2,
+            left: screenWidth * 0.19,
             child: AnimatedOpacity(
               duration: Duration(milliseconds: duration),
               opacity: _isVisible ? 1.0 : 0.0,
@@ -126,7 +107,7 @@ class AnimatedWhySoSeriousPageState extends State<AnimatedWhySoSeriousPage> {
             duration: const Duration(milliseconds: 400),
             curve: Curves.easeInOut,
             top: screenHeight * 0.35 , // Comes from top
-            right: _isVisible ? screenWidth * 0.2 : -100, // Comes from right
+            right: _isVisible ? screenWidth * 0.21 : -100, // Comes from right
             child: AnimatedOpacity(
               duration: const Duration(milliseconds: 400),
               opacity: _isVisible ? 1.0 : 0.0,
@@ -142,7 +123,7 @@ class AnimatedWhySoSeriousPageState extends State<AnimatedWhySoSeriousPage> {
             duration: Duration(milliseconds: duration),
             curve: Curves.easeInOut,
             top: screenHeight * 0.45,
-            left: _isVisible ? screenWidth * 0.18 : -100, // Comes from left
+            left: _isVisible ? screenWidth * 0.17 : -100, // Comes from left
             child: AnimatedOpacity(
               duration: Duration(milliseconds: duration),
               opacity: _isVisible ? 1.0 : 0.0,
@@ -157,8 +138,8 @@ class AnimatedWhySoSeriousPageState extends State<AnimatedWhySoSeriousPage> {
           AnimatedPositioned(
             duration: Duration(milliseconds: duration),
             curve: Curves.easeInOut,
-            bottom: screenHeight * 0.2,
-            left: _isVisible ? screenWidth * 0.38 : -100, // Comes from left
+            bottom: screenHeight * 0.21,
+            left: _isVisible ? screenWidth * 0.37 : -100, // Comes from left
             child: AnimatedOpacity(
               duration: Duration(milliseconds: duration),
               opacity: _isVisible ? 1.0 : 0.0,

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/models/fast_model.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
@@ -26,10 +25,10 @@ class ElapsedTimeWidget extends StatelessWidget{
       children: [
         GestureDetector(
           onTap: toggleCard,
-          child: SvgPicture.asset(
-            AppIcons.icToggle,
+          child: Image.asset(
+            AppIcons.icTogglePng,
             height: 45,
-            colorFilter:  ColorFilter.mode(textIconColor, BlendMode.srcIn),
+            color: textIconColor,
           ),
         ),
         Text("Elapsed",
@@ -49,7 +48,7 @@ class ElapsedTimeWidget extends StatelessWidget{
   Widget _buildElapsedTimeWidget(FastingProvider fastingProvider, Color textIconColor) {
 
     final now = DateTime.now();
-    DateTime startDateTime = fastingProvider.startingTime ?? currentFast!.startDateTime;
+    DateTime startDateTime = fastingProvider.startingTime!;
 
     final elapsedTime = now.difference(startDateTime);
 

@@ -3,6 +3,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/features/food_ledger/edit_food_page.dart';
+import 'package:quest_health_ledger/src/helpers/formating_helper.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/widgets/delete_entry_page.dart';
@@ -20,10 +21,9 @@ class FoodLedgerItemWidget extends StatefulWidget{
   State<FoodLedgerItemWidget> createState() => _FoodLedgerItemWidgetState();
 }
 
-class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
+class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget>{
   bool viewMore = false;
   late bool isDarkTheme;
-
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeServiceProvider>(context);
@@ -60,14 +60,14 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             isTodayDate
-                ? Text('Today, $formattedDate', style: const TextStyle(fontSize: 19, color: Colors.black),)
+                ? Text('Today, $formattedDate', style: const TextStyle(fontSize: 19, color: Colors.white),)
                 : Text(formattedDate, style: TextStyle(fontSize: 19, color: isDarkTheme ? Colors.white : Colors.black),),
 
-            widget.foodsLedger.isEmpty  ? const Icon(Icons.more_horiz_rounded, color: Colors.black, size: 30,) : Text(
-              caloriesCount.toString(),
+            widget.foodsLedger.isEmpty  ? const Icon(Icons.more_horiz_rounded, color: Colors.white, size: 30,) : Text(
+              caloriesCount,
               style: TextStyle(
                   fontSize: 19,
-                  color: isTodayDate ? Colors.black : isDarkTheme
+                  color: isTodayDate ? Colors.white : isDarkTheme
                       ? Colors.white
                       : Colors.black),
             )
@@ -80,7 +80,8 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
   Widget _buildExpandedWidget({required Color bgColor, required Color personalityColor}) {
     return Container(
       decoration: BoxDecoration(
-        color: bgColor, // Dark background color
+        color: bgColor,
+        // Dark background color
         borderRadius: BorderRadius.circular(10),
       ),
       margin: const EdgeInsets.only(bottom: 10),
@@ -102,7 +103,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                   children: [
                     Slidable(
                       endActionPane: ActionPane(
-                        extentRatio: 0.35, // Adjust width
+                        extentRatio: 0.3, // Adjust width
                         motion: const ScrollMotion(),
                         children: [
                           SlidableAction(
@@ -111,7 +112,7 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                                   context: context,
                                   child:  EditFoodPage(food: food,));
                             },
-                            backgroundColor: Colors.white, // Red background
+                            backgroundColor: Colors.white,
                             foregroundColor: Colors.black,
                             icon: Icons.more_horiz_rounded,
                           ),
@@ -141,11 +142,11 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
                                     fontSize: 18,
                                     fontWeight: FontWeight.w500,
                                     fontFamily: fontFamilyHelvetica)),
-                            Text('${food.countUnit * food.caloriesCount}',
+                            Text(FormatingHelper.formatDouble(food.countUnit * food.caloriesCount),
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w500,
-                                 )),
+                                )),
                           ],
                         ),
                       ),
@@ -171,12 +172,12 @@ class _FoodLedgerItemWidgetState extends State<FoodLedgerItemWidget> {
     return date.year == now.year && date.month == now.month && date.day == now.day;
   }
 
-  int get caloriesCount {
-    int caloriesCount = 0;
+  String get caloriesCount {
+    double caloriesCount = 0;
     for (var food in widget.foodsLedger) {
       caloriesCount+= food.countUnit * food.caloriesCount;
     }
-    return caloriesCount;
+    return FormatingHelper.formatDouble(caloriesCount);
   }
 
   void _onDeleteFoodTap(FoodsModel food) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:quest_health_ledger/src/res/app_icons.dart';
 import 'package:quest_health_ledger/src/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,7 +10,7 @@ class ThemeServiceProvider extends ChangeNotifier {
   final String _personalityColorKey = 'personalityColor';
 
   Color _personalityColorHex = const Color(0xff64d3ff);
-  bool _isDarkTheme = true;
+  bool _isDarkTheme =  true;
   String _selectedIcon = '';
 
   String get selectedIcon => _selectedIcon;
@@ -36,15 +37,29 @@ class ThemeServiceProvider extends ChangeNotifier {
   }
 
   void setAppTheme({required ThemeData theme})async{
-    final prefs = await  SharedPreferences.getInstance();
     if(theme == AppTheme.darkTheme){
       _isDarkTheme = true;
     }else{
       _isDarkTheme = false;
     }
     notifyListeners();
+    try{
+      // const SharedPreferencesOptions sharedPreferencesOptions = SharedPreferencesOptions();
+      final prefs = await  SharedPreferences.getInstance();
+      /*await migrateLegacySharedPreferencesToSharedPreferencesAsyncIfNecessary(
+        legacySharedPreferencesInstance: prefs,
+        sharedPreferencesAsyncOptions: sharedPreferencesOptions,
+        migrationCompletedKey: 'migrationCompleted',
+      );*/
+      await prefs.setBool(_isDarkThemeKey, _isDarkTheme);
+    }catch(e){
+      String errorMessage = e.toString();
+      if(e is PlatformException){
+        errorMessage = e.message!;
+      }
+      debugPrint("Exception while toggling theme: $errorMessage");
+    }
 
-    await prefs.setBool(_isDarkThemeKey, _isDarkTheme);
   }
 
   void setPersonalityHexColor({required Color color})async{

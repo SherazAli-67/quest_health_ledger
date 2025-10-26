@@ -42,8 +42,7 @@ class _DailyCaloriesLimitEditState extends State<DailyCaloriesLimitEdit> {
       ),
       padding: const EdgeInsets.only(bottom: 20),
       child: Consumer<FoodsProvider>(builder: (ctx, foodProviderService, _){
-        int limit = foodProviderService.caloriesLimit;
-        _limitController.text = limit.toString();
+        _limitController.text = foodProviderService.caloriesLimit.toString();
         return Column(
           children: [
             Padding(
@@ -71,7 +70,7 @@ class _DailyCaloriesLimitEditState extends State<DailyCaloriesLimitEdit> {
                         TextButton(onPressed: (){
                         String limit = _limitController.text.trim();
                         if(limit.trim().isNotEmpty){
-                          int limitNumber = int.parse(limit);
+                          double limitNumber = double.parse(limit);
                           if(limitNumber > 0){
                             foodProviderService.setCaloriesLimit(limit: limitNumber);
                             widget.toggleCardTap();

@@ -16,8 +16,6 @@ class FastingProvider extends ChangeNotifier {
 
   bool isExpanded(String monthKey) => _expandedState[monthKey] ?? false;
 
-
-
   List<FastModel> _fastingLedgerList = [];
   DateTime? _startingTime;
   DateTime? _endingTime;
@@ -121,9 +119,27 @@ class FastingProvider extends ChangeNotifier {
 
   Future<void> updateSelectedFastingPlan({required String fastingPlan})async{
     _selectedPlan = fastingPlan;
+    //Updating the current running fast
+    List<FastModel> currentRunningFast = _fastingLedgerList.where((fast)=> fast.status == 'running').toList();
+    if(currentRunningFast.isNotEmpty){
+      DateTime updatedEndDateTime = currentRunningFast.first.startDateTime.add(const Duration(hours: 12));
+      /*Duration duration = DateTime.now().difference(currentRunningFast.first.startDateTime);
+      updatedEndDateTime = updatedEndDateTime.subtract(duration);*/
+      FastModel updatedFast = FastModel(
+          fastID: currentRunningFast.first.fastID,
+          startDateTime: currentRunningFast.first.startDateTime,
+          endDateTime: updatedEndDateTime,
+          status: 'running');
+
+      int index = currentRunningFast.indexWhere((fast)=> fast.fastID == updatedFast.fastID);
+      _fastingLedgerList[index] = updatedFast;
+      _endingTime = updatedEndDateTime;
+
+    }
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     prefs.setString(_selectedFastingPlanKey, fastingPlan);
+    prefs.setString(_endingTimeKey, _endingTime!.toIso8601String());
   }
 
   Future<void> toggleRemainingWidget()async{

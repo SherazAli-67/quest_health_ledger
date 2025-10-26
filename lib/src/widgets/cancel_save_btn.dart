@@ -17,9 +17,11 @@ class CancelSaveButton extends StatelessWidget {
       children: [
         Expanded(child: ElevatedButton(
             style: ElevatedButton.styleFrom(
+              elevation: 0,
                 backgroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5)
+                  borderRadius: BorderRadius.circular(5),
+                  side: const BorderSide(color: Color(0xFFD4D4D4), width: 1), // 1px border
                 )
             ),
             onPressed: ()=> Navigator.of(context).pop(),
@@ -36,7 +38,7 @@ class CancelSaveButton extends StatelessWidget {
         ),
         Expanded(child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: isDarkTheme ? Colors.white :  const Color(0xffD4D4D4),
+                backgroundColor: isDarkTheme ? Colors.white :  const Color(0xffd4d4d4),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5))
             ),
             onPressed: onSaveTap,

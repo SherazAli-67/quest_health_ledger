@@ -68,9 +68,11 @@ class DeleteEntryPage extends StatelessWidget{
                 Navigator.pop(context, false);
               },
               style: ElevatedButton.styleFrom(
+                elevation: 0,
                   backgroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10)
+                      borderRadius: BorderRadius.circular(10),
+                    side: const BorderSide(color: Color(0xFFD4D4D4), width: 1), // 1px border
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25)
               ), child: const Text("CANCEL",style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500, color: Colors.black),),
@@ -114,9 +116,12 @@ class DeleteEntryPage extends StatelessWidget{
                 Navigator.pop(context, false);
               },
               style: ElevatedButton.styleFrom(
+                elevation: 0,
                   backgroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
+
+                  side: const BorderSide(color: Color(0xFFD4D4D4), width: 1), // 1px border
                   padding:
                       const EdgeInsets.symmetric(vertical: 20, horizontal: 25)),
               child: const Text(
@@ -133,6 +138,7 @@ class DeleteEntryPage extends StatelessWidget{
                 Navigator.pop(context, false);
               },
               style: ElevatedButton.styleFrom(
+                elevation: 0,
                   backgroundColor: Colors.red[800],
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),

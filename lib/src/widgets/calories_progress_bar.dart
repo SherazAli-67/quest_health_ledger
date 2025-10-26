@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:quest_health_ledger/src/helpers/formating_helper.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
 
 class CalorieProgressBar extends StatelessWidget {
-  final int currentCalories;
-  final int goalCalories;
+  final double currentCalories;
+  final double goalCalories;
   final bool isEmpty;
   final Color progressColor;
   const CalorieProgressBar({
@@ -18,7 +19,8 @@ class CalorieProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    double progress = (currentCalories / goalCalories).clamp(0.0, 1.0);
+    double progressValue = (currentCalories / goalCalories).clamp(0.0, 1.0);
+    double progress = progressValue != 0 ? progressValue > 0.15 ? progressValue : 0.14 :0 ;
     double maxWidth = size.width*0.8; // Adjust as needed
     bool isCompleted = currentCalories >= goalCalories;
     return Stack(
@@ -53,7 +55,7 @@ class CalorieProgressBar extends StatelessWidget {
                 color: Colors.white)
                 :  TextStyle(
               fontSize:progress > .3 ? 18 : 14,
-              color: AppColors.primaryBgColor,
+              color: Colors.white,
             ),
           ),
         ),
@@ -65,7 +67,7 @@ class CalorieProgressBar extends StatelessWidget {
             bottom: 0,
             child: Center(
               child: Text(
-                isEmpty ? "" : "$goalCalories",
+                isEmpty ? "" : FormatingHelper.formatDouble(goalCalories),
                 style: const TextStyle(fontSize: 18, color: AppColors.primaryBgColor,),
               ),
             ),

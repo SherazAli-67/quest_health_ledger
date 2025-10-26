@@ -142,7 +142,7 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
         required String title,
       }) {
     bool isSelected = tabIndex == selectedTabIndex;
-    Color textColor = isDarkTheme && isSelected ? Colors.black : !isDarkTheme && isSelected ? Colors.white : isDarkTheme ? Colors.white : Colors.black;
+    Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
     return GestureDetector(
       onTap: ()=> setState(()=>  selectedTabIndex = tabIndex),
       child: Container(
@@ -150,12 +150,12 @@ class _FastingGraphPageState extends State<FastingGraphPage> {
         margin: const EdgeInsets.all(5),
         decoration: isSelected ? BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: isDarkTheme ? Colors.white : Colors.black
+            color:  Colors.white
         ): null,
-        child:  Text(
+        child: Text(
           title,
           textAlign: TextAlign.center,
-          style:  TextStyle(fontSize: 18, color: textColor),
+          style:  TextStyle(fontSize: 18, color:   isSelected ? Colors.black : textIconColor),
         ),
       ),
     );

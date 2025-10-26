@@ -62,7 +62,7 @@ class _FoodGraphPageState extends State<FoodGraphPage> {
 
 class LineChartSample extends StatefulWidget {
   final List<FoodsModel> foods;
-  final int caloriesLimit;
+  final double caloriesLimit;
   final bool isDarkTheme;
   final Color personalityColor;
   const LineChartSample(

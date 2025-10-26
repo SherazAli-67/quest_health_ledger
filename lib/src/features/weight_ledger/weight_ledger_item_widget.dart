@@ -32,8 +32,8 @@ class WeightLedgerItemWidget extends StatelessWidget{
                     context: context,
                     child: EditWeightPage(weight: weightLedger, isDarkTheme: isDarkTheme,));
               },
-              backgroundColor: isDarkTheme ? Colors.white : Colors.black,
-              foregroundColor: isDarkTheme ? Colors.black : Colors.white,
+              backgroundColor: Colors.white,
+              foregroundColor: Colors.black,
               icon: Icons.more_horiz_rounded, // Close (X) icon
               padding: EdgeInsets.zero,
       

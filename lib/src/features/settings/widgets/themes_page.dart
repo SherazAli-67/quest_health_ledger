@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
-import 'package:flutter_dynamic_icon/flutter_dynamic_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
-import 'package:quest_health_ledger/src/res/app_icons.dart';
 import 'package:quest_health_ledger/src/res/app_strings.dart';
 import 'package:quest_health_ledger/src/theme/app_theme.dart';
 
@@ -17,23 +16,13 @@ class SettingsThemesDropdownPage extends StatefulWidget{
 class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage> {
 
   String currentIconName = "?";
-  final List<Map<String, dynamic>> _appIcons = [
-    {
-      'icon' : AppIcons.icWhiteRedThemeIcon,
-      'title' : 'whitered'
-    },
-    {
-      'icon' : AppIcons.icRedWhiteThemeIcon,
-      'title' : 'redwhite'
-    },
-    {
-      'icon' :  AppIcons.icWhiteBlackThemeIcon,
-      'title' : 'whiteblack'
-    },
-    {
-      'icon' : AppIcons.icBlackWhiteThemeIcon,
-      'title' : 'blackwhite'
-    },
+  final MethodChannel platformChannel = const MethodChannel('com.example.change_icon/change_icon');
+
+  final List<String> icons = [
+    'AppIconWhiteRed',
+    'AppIconRedWhite',
+    'AppIconWhiteBlack',
+    'AppIconBlackWhite',
   ];
   
   final List<Color> _baseColors = [
@@ -55,11 +44,11 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
   @override
   void initState() {
     super.initState();
-    FlutterDynamicIcon.getAlternateIconName().then((v) {
+   /* FlutterDynamicIcon.getAlternateIconName().then((v) {
       setState(() {
         currentIconName = v ?? "`primary`";
       });
-    });
+    });*/
   }
   @override
   Widget build(BuildContext context) {
@@ -75,13 +64,13 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
             child: Text("Icons", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor, fontWeight: FontWeight.w500),),
           ),
           Wrap(
-            children: List.generate(_appIcons.length, (index){
-              String icon = _appIcons[index]['icon'];
+            children: List.generate(icons.length, (index){
+              String icon = icons[index];
               bool isSelected = themeServiceProvider.selectedIcon == icon;
               return GestureDetector(
                 onTap: () async {
                   themeServiceProvider.setAppIcon(icon);
-                  onIconChangeTap(_appIcons[index]['title']);
+                  _changeIcon(icon);
                 },
                 child: Container(
                   padding: const EdgeInsets.all(2),
@@ -92,7 +81,7 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(13),
-                    child: Image.asset(icon, width: 65, height: 65,),
+                    child: Image.asset('assets/$icon.png', width: 65, height: 65,),
                   ),
                 ),
               );
@@ -106,11 +95,13 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
 
           const SizedBox(height: 5,),
           GestureDetector(
-            onTap: ()=> themeServiceProvider.setAppTheme(theme: AppTheme.darkTheme),
+            onTap: (){
+              themeServiceProvider.setAppTheme(theme: AppTheme.darkTheme);
+            },
             child:  _buildColorItem(color: _baseColors[0], index: 0, isSelected: themeServiceProvider.isDarkTheme),
           ),
 
-          const SizedBox(height: 20,),
+          const SizedBox(height: 15,),
           GestureDetector(
             onTap: ()=> themeServiceProvider.setAppTheme(theme: AppTheme.lightTheme),
             child: _buildColorItem(color: _baseColors[1], index: 1, isSelected: !themeServiceProvider.isDarkTheme),
@@ -123,12 +114,43 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
             child: Text("Personality", style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),),
           ),
 
-          SizedBox(
+          Wrap(
+            children: List.generate(_personalityColor.length, (index){
+              Color icon = _personalityColor[index];
+              bool isSelected = themeServiceProvider.personalityColorHex == icon;
+              return GestureDetector(
+                onTap: () async {
+                  themeServiceProvider.setPersonalityHexColor(color: icon);
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(2),
+                  margin: const EdgeInsets.only(left: 10, right: 10, bottom: 10),
+                  decoration: BoxDecoration(
+                      borderRadius: isSelected ? BorderRadius.circular(13) : BorderRadius.circular(15),
+                      border: isSelected ? Border.all(color: Colors.white, width: 1) : null
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(13),
+                    child: Container(
+                      height: 65,
+                      width: 65,
+                      decoration: BoxDecoration(
+                        color: icon,
+                        borderRadius: BorderRadius.circular(13)
+                      ),
+                    )
+                  ),
+                ),
+              );
+            }),
+          ),
+          /*SizedBox(
             height: size.height*0.22,
             child: GridView.builder(
               physics: const NeverScrollableScrollPhysics(),
               itemCount: _personalityColor.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4, childAspectRatio: 3/2.9),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4, childAspectRatio: 1/0.5),
                 itemBuilder: (ctx, index) {
                   Color color =  index <= _personalityColor.length-1 ? _personalityColor[index] : _personalityColor[0];
               bool isSelected = themeServiceProvider.personalityColorHex.value == color.value;
@@ -137,14 +159,14 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
                     themeServiceProvider.setPersonalityHexColor(color: color);
                   },
                   child: Padding(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(0),
                       child:_buildColorItem(color: color, index: 0, isSelected: isSelected)
 
                   )
               );
 
             }),
-          ),
+          ),*/
           const SizedBox(height: 10,),
           _buildColorPicker(themeServiceProvider, size.height * 0.45, size.width * 0.91),
         ],
@@ -180,8 +202,8 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
     return Container(
       padding: index == 0 ? EdgeInsets.zero : const EdgeInsets.all(2),
       margin: const EdgeInsets.only(left: 10),
-      height: 70,
-      width: 70,
+      height: 65,
+      width: 65,
       decoration: BoxDecoration(
           color: color, borderRadius: BorderRadius.circular(13),
         border: isSelected ? Border.all(color: index == 0?  Colors.white : Colors.black, width: 2) : null
@@ -189,22 +211,11 @@ class _SettingsThemesDropdownPageState extends State<SettingsThemesDropdownPage>
     );
   }
 
-  void onIconChangeTap(appIcon) {
-  /*  try {
-      if (await FlutterDynamicIcon.supportsAlternateIcons) {
-        await FlutterDynamicIcon.setAlternateIconName(_appIcons[index]['title'], showAlert: true);
-        *//*ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                        content: Text("App icon change successful"),
-                      ));*//*
-        FlutterDynamicIcon.getAlternateIconName().then((v) {
-          setState(() {
-            currentIconName = v ?? "`primary`";
-          });
-        });
-        return;
-      }
-    } on PlatformException {
-    } catch (e) {}*/
+  Future<void> _changeIcon(String iconName) async {
+    try {
+      await platformChannel.invokeMethod('changeIcon', iconName);
+    } on PlatformException catch (e) {
+      debugPrint('Error changing icon: ${e.message}');
+    }
   }
 }

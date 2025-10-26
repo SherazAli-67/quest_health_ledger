@@ -7,45 +7,45 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Quest Health Ledger</string>
+	<string>QUEST*</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIcons</key>
 	<dict>
 		<key>CFBundleAlternateIcons</key>
 		<dict>
-			<key>blackwhite</key>
+			<key>AppIconBlackWhite</key>
 			<dict>
-				<key>CFBundleIconFiles</key>
+				<key>Icon files</key>
 				<array>
-					<string>blackwhite</string>
+					<string>AppIconBlackWhite</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
 			</dict>
-			<key>redwhite</key>
+			<key>AppIconRedWhite</key>
 			<dict>
-				<key>CFBundleIconFiles</key>
+				<key>Icon files</key>
 				<array>
-					<string>redwhite</string>
+					<string>AppIconRedWhite</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
 			</dict>
-			<key>whiteblack</key>
+			<key>AppIconWhiteBlack</key>
 			<dict>
-				<key>CFBundleIconFiles</key>
+				<key>Icon files</key>
 				<array>
-					<string>whiteblack</string>
+					<string>AppIconWhiteBlack</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
 			</dict>
-			<key>whitered</key>
+			<key>AppIconWhiteRed</key>
 			<dict>
-				<key>CFBundleIconFiles</key>
+				<key>Icon files</key>
 				<array>
-					<string>whitered</string>
+					<string>AppIconWhiteRed</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
@@ -55,18 +55,20 @@
 		<dict>
 			<key>CFBundleIconFiles</key>
 			<array>
-				<string>whitered</string>
+				<string>AppIcon</string>
 			</array>
 			<key>UIPrerenderedIcon</key>
 			<false/>
 		</dict>
 	</dict>
+	<key>NSUserDefaults</key>
+    <dict/>
 	<key>CFBundleIdentifier</key>
 	<string>com.acmeXllc.QUEST</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>QUEST Health Ledger</string>
+	<string>QUEST*</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

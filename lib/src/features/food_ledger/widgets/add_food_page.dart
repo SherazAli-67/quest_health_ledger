@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/helpers/formating_helper.dart';
 import 'package:quest_health_ledger/src/models/foods_model.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
@@ -12,7 +13,6 @@ import 'package:quest_health_ledger/src/widgets/title_row_widget.dart';
 import '../../../helpers/page_open_helper.dart';
 import '../../../providers/theme_service_provider.dart';
 import '../../../widgets/delete_entry_page.dart';
-import '../../weight_ledger/congrats_page.dart';
 
 class AddFoodPage extends StatefulWidget{
   const AddFoodPage({super.key});
@@ -71,7 +71,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
   }
 
   void _onSaveTap(){
-    int count = 1;
+    double count = 1;
     String foodName = _foodNameController.text.trim();
     String caloriesCountUnit = _caloriesController.text.trim();
     String number = _servicesCountController.text.replaceAll('x', '');
@@ -85,7 +85,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
 
     final foodProvider = Provider.of<FoodsProvider>(context, listen: false);
     try{
-      count = int.parse(number);
+      count = double.parse(number);
     }catch(e){
       debugPrint("Exception while parsing number: ${e.toString()}");
     }
@@ -100,7 +100,8 @@ class _AddFoodPageState extends State<AddFoodPage> {
 
     // debugPrint("Map: ${food.toJson()}");
     foodProvider.addFoodToConsumption(food);
-    if(foodProvider.totalFoodConsumed <= foodProvider.caloriesLimit){
+    Navigator.of(context).pop();
+   /* if(foodProvider.totalFoodConsumed <= foodProvider.caloriesLimit){
       Navigator.pushReplacement(
         context,
         PageRouteBuilder(
@@ -114,7 +115,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
       );
     }else{
       Navigator.of(context).pop();
-    }
+    }*/
 
   }
 
@@ -175,7 +176,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
                 ),
                 Expanded(child: TextField(
                   controller: _servicesCountController,
-                  keyboardType: TextInputType.number,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   textAlign: TextAlign.end,
                   onTapOutside: (_)=> FocusManager.instance.primaryFocus!.unfocus(),
                   style: TextStyle(fontSize: 18, fontFamily: fontFamilyHelvetica, color: textIconColor),
@@ -317,7 +318,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
                                                   ),
                                                 ),
                                                 Text(
-                                                  '${food.countUnit * food.caloriesCount}',
+                                                  FormatingHelper.formatDouble(food.countUnit * food.caloriesCount),
                                                   style: TextStyle(
                                                     fontSize: 18,
                                                     fontFamily: fontFamilyHelvetica,

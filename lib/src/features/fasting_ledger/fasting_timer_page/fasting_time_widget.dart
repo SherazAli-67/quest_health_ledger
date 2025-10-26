@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:quest_health_ledger/src/helpers/fasting_helper.dart';
 import 'package:quest_health_ledger/src/providers/fasting_provider.dart';
@@ -20,22 +19,23 @@ class FastingTimeWidget extends StatelessWidget{
       String selectedPlan = fastingServiceProvider.selectedPlan;
       Duration duration = FastingHelper.getFastingDuration(selectedPlan);
       return Column(
-        key: const ValueKey('FastingTime'), // Unique Key
+        key: const ValueKey('RemainingTime'), // Unique Key
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           GestureDetector(
             onTap: toggleCard,
-            child: SvgPicture.asset(
-              AppIcons.icToggle,
-              height: 40,
-              colorFilter:  ColorFilter.mode( isDarkTheme ? Colors.white : Colors.black, BlendMode.srcIn),
+            child: Image.asset(
+              AppIcons.icTogglePng,
+              height: 45,
+              color: isDarkTheme ? Colors.white : Colors.black
+              // colorFilter:  ColorFilter.mode(isDarkTheme ? Colors.white : Colors.black, BlendMode.srcIn),
             ),
           ),
           Text("Remaining",
               style: AppTextStyles.subHeadingTextStyle
                   .copyWith(fontFamily: fontFamilyHelvetica,)),
           currentFast != null
-              ? _buildRemainingWidget(duration, fastingServiceProvider)
+              ? _buildRemainingWidget(fastingServiceProvider)
               : Text('${duration.inHours}:00:00', style: AppTextStyles.titleLargeTextStyle),
           Text('$selectedPlan Fast',
               style: AppTextStyles.subHeadingTextStyle
@@ -45,40 +45,65 @@ class FastingTimeWidget extends StatelessWidget{
     });
   }
 
-  Text _buildRemainingWidget(Duration duration, FastingProvider fastingProvider) {
+  Text _buildRemainingWidget(FastingProvider fastingProvider) {
     if (fastingProvider.startingTime != null && fastingProvider.endingTime != null) {
       DateTime now = DateTime.now();
       DateTime startingTime = fastingProvider.startingTime!;
       DateTime endingTime = fastingProvider.endingTime!;
 
-      // Check if fasting has started
-      if (now.isBefore(startingTime)) {
-        debugPrint("Fasting has not started yet.");
+      /*
+      * flutter: Difference: 16:00:00.000000
+flutter: Difference From Start: 15:57:34.202175
+      * */
+      // debugPrint("Difference: ${endingTime.difference(startingTime)}");
+      // debugPrint("Difference From Start: ${endingTime.difference(now)}");
+
+      final totalDuration = endingTime.difference(startingTime);
+      //Total Duration - Elapsed time
+      final elapsedTime = now.difference(startingTime);
+
+      // debugPrint("Total: $totalDuration, Elapsed: ${now.difference(startingTime)}, Remaining: ${totalDuration - elapsedTime}");
+      // debugPrint("Elapsed time: ${totalDuration - elapsedTime}");
+     /* if (now.isAfter(endingTime)) {
+        debugPrint("Fasting time is over.");
+        return Text(
+          "00:00:00",
+          style: AppTextStyles.titleLargeTextStyle.copyWith(fontFamily: 'Helvetica'),
+        );
       }
-      // Check if fasting is ongoing
-      else if (now.isAfter(startingTime) && now.isBefore(endingTime)) {
-        Duration remainingDuration = endingTime.difference(now);
+
+      if (now.isBefore(startingTime)){
+
+        debugPrint("Fasting time has not started yet.");
+        Duration remainingDuration = endingTime.difference(startingTime);
 
         int hours = remainingDuration.inHours;
         String minutes = (remainingDuration.inMinutes % 60).toString().padLeft(2, '0');
         String seconds = (remainingDuration.inSeconds % 60).toString().padLeft(2, '0');
 
         return Text(
-            '$hours:$minutes:$seconds',
-            style: AppTextStyles.titleLargeTextStyle.copyWith(fontFamily: fontFamilyHelvetica));
-      }
-      else {
-        debugPrint("Fasting time is over.");
-      }
+          '$hours:$minutes:$seconds',
+          style: AppTextStyles.titleLargeTextStyle.copyWith(fontFamily: 'Helvetica'),
+        );
+      }*/
+
+      // Calculate remaining time based on endingTime and now.
+      Duration remainingDuration = totalDuration - elapsedTime;
+
+      int hours = remainingDuration.inHours;
+      String minutes = (remainingDuration.inMinutes % 60).toString().padLeft(2, '0');
+      String seconds = (remainingDuration.inSeconds % 60).toString().padLeft(2, '0');
+
+      return Text(
+        '$hours:$minutes:$seconds',
+        style: AppTextStyles.titleLargeTextStyle.copyWith(fontFamily: 'Helvetica'),
+      );
     }
-    /*DateTime startDateTime = fastingProvider.startingTime ?? currentFast!.startDateTime;
-    DateTime endDateTime = fastingProvider.endingTime ?? currentFast!.endDateTime;
-*/
 
-    Duration remainingDuration = FastingHelper.calculateRemainingTime(currentFast!.startDateTime, duration);
-
+    // Default case: Return zero time if fasting times are null
     return Text(
-            '${remainingDuration.inHours}:${(remainingDuration.inMinutes % 60).toString().padLeft(2, '0')}:${(remainingDuration.inSeconds % 60).toString().padLeft(2, '0')}',
-            style: AppTextStyles.titleLargeTextStyle.copyWith(fontFamily: fontFamilyHelvetica));
+      "00:00:00",
+      style: AppTextStyles.titleLargeTextStyle.copyWith(fontFamily: 'Helvetica'),
+    );
   }
 }

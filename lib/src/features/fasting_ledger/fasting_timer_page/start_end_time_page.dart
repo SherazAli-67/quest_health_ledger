@@ -7,16 +7,16 @@ import 'package:quest_health_ledger/src/res/app_colors.dart';
 import '../../../res/app_text_styles.dart';
 
 class StartEndTimePage extends StatefulWidget{
-  const StartEndTimePage({super.key, required this.comingForStartTime});
+  const StartEndTimePage({super.key, required this.comingForStartTime,});
   final bool comingForStartTime;
   @override
   State<StartEndTimePage> createState() => _StartEndTimePageState();
 }
 
 class _StartEndTimePageState extends State<StartEndTimePage> {
-  int selectedHour = DateTime.now().hour;
-  int selectedMinute = DateTime.now().minute;
-  String selectedPeriod = DateTime.now().hour >= 12 ? "PM" : "AM";
+  late int selectedHour;
+  late int selectedMinute;
+  late String selectedPeriod;
 
   late FastingProvider fastingProvider;
 
@@ -29,6 +29,7 @@ class _StartEndTimePageState extends State<StartEndTimePage> {
   @override
   Widget build(BuildContext context) {
     bool isDarkTheme = Provider.of<ThemeServiceProvider>(context).isDarkTheme;
+    fastingProvider =  Provider.of<FastingProvider>(context);
     Color textIconColor = isDarkTheme ? Colors.white : Colors.black;
     return Scaffold(
       backgroundColor: isDarkTheme ? Colors.black : Colors.white,
@@ -49,11 +50,6 @@ class _StartEndTimePageState extends State<StartEndTimePage> {
                   )
                 ],
               ),
-              /*Expanded(
-                  child: CupertinoDatePicker(
-                    onDateTimeChanged: (DateTime value) {},
-                    mode: CupertinoDatePickerMode.time,
-              )),*/
               Expanded(
                   child: CustomTimePicker(
                       onHourChange: onHourChange,
@@ -61,58 +57,6 @@ class _StartEndTimePageState extends State<StartEndTimePage> {
                       onPeriodChange: onPeriodChange,
                     isDarkTheme: isDarkTheme,
                   )),
-              /* Expanded(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Hours Picker (1 to 24)
-                    Expanded(
-                      child: CupertinoPicker(
-                        itemExtent: 60,
-                        scrollController: FixedExtentScrollController(initialItem: selectedHour - 1),
-                        onSelectedItemChanged: (index) {
-                          setState(() {
-                            selectedHour = index + 1;
-                          });
-                        },
-                        children: List.generate(24, (index) {
-                          return _pickerItem("${index + 1}", index + 1 == selectedHour);
-                        }),
-                      ),
-                    ),
-
-                    // Minutes Picker (0 to 59)
-                    Expanded(
-                      child: CupertinoPicker(
-                        itemExtent: 60,
-                        scrollController: FixedExtentScrollController(initialItem: selectedMinute),
-                        onSelectedItemChanged: (index) {
-                          setState(() {
-                            selectedMinute = index;
-                          });
-                        },
-                        children: List.generate(60, (index) {
-                          return _pickerItem(index.toString().padLeft(2, '0'), index == selectedMinute);
-                        }),
-                      ),
-                    ),
-
-                    // AM/PM Picker
-                    Expanded(
-                      child: CupertinoPicker(
-                        itemExtent: 60,
-                        scrollController: FixedExtentScrollController(initialItem: selectedPeriod == "AM" ? 0 : 1),
-                        onSelectedItemChanged: (index) {
-                          setState(() {
-                            selectedPeriod = index == 0 ? "AM" : "PM";
-                          });
-                        },
-                        children: ["AM", "PM"].map((e) => _pickerItem(e, e == selectedPeriod)).toList(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),*/
               const SizedBox(height: 20),
               Row(
                 children: [
@@ -122,9 +66,11 @@ class _StartEndTimePageState extends State<StartEndTimePage> {
                         Navigator.pop(context);
                       },
                       style: ElevatedButton.styleFrom(
+                        elevation: 0,
                           backgroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)
+                              borderRadius: BorderRadius.circular(10),
+                            side: const BorderSide(color: Color(0xffD4D4D4), width: 1)
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 25)
                       ), child: const Text("CANCEL",style: TextStyle(fontSize: 25, fontWeight: FontWeight.w500, color: Colors.black),),
@@ -153,17 +99,35 @@ class _StartEndTimePageState extends State<StartEndTimePage> {
   }
 
   void _initTime() {
-    fastingProvider = Provider.of<FastingProvider>(context, listen: false);
+    DateTime now = DateTime.now();
+    selectedHour = now.hour;
+    selectedMinute = now.minute;
+    selectedPeriod = now.hour >= 12 ? "PM" : "AM";
+
+   /* fastingProvider = Provider.of<FastingProvider>(context, listen: false);
+    FastModel? currentFast;
+    List<FastModel> fastingList = fastingProvider.fastingLedgerList.where((fast) => fast.status == 'running',).toList();
+    if (fastingList.isNotEmpty) {
+      currentFast = fastingList.first;
+    }
     late DateTime timeFromStorage;
     if(widget.comingForStartTime){
-      timeFromStorage = fastingProvider.startingTime ?? DateTime.now();
+      timeFromStorage = fastingProvider.startingTime != null
+          ? fastingProvider.startingTime!
+          : currentFast != null
+          ? currentFast.startDateTime
+          : DateTime.now();
     }else{
-      timeFromStorage = fastingProvider.endingTime ?? DateTime.now();
+      timeFromStorage = fastingProvider.endingTime != null
+          ? fastingProvider.endingTime!
+          : currentFast != null
+          ? currentFast.endDateTime
+          : DateTime.now();
     }
 
     selectedHour = timeFromStorage.hour;
     selectedMinute = timeFromStorage.minute;
-    selectedPeriod = timeFromStorage.hour >= 12 ? "PM" : "AM";
+    selectedPeriod = timeFromStorage.hour >= 12 ? "PM" : "AM";*/
     setState(() {});
   }
 
@@ -180,7 +144,6 @@ class _StartEndTimePageState extends State<StartEndTimePage> {
   }
 
   void onSaveTap()async{
-    DateTime now = DateTime.now();
     int hour = selectedHour;
     if (selectedPeriod == "PM" && selectedHour != 12) {
       hour += 12;
@@ -188,18 +151,29 @@ class _StartEndTimePageState extends State<StartEndTimePage> {
       hour = 0; // Midnight case
     }
 
+    fastingProvider = Provider.of<FastingProvider>(context, listen: false);
 // Create DateTime object with today's date
-    DateTime selectedDateTime = DateTime(
-      now.year,
-      now.month,
-      now.day,
-      hour,
-      selectedMinute,
-    );
+
 
     if(widget.comingForStartTime){
-      await fastingProvider.setStartTime(selectedDateTime);
+      DateTime startingTime = fastingProvider.startingTime ?? DateTime.now();
+      DateTime selectedDateTime = DateTime(
+        startingTime.year,
+        startingTime.month,
+        startingTime.day,
+        hour,
+        selectedMinute,
+      );
+      await  fastingProvider.setStartTime(selectedDateTime);
     }else{
+      DateTime endingTime = fastingProvider.endingTime ?? DateTime.now();
+      DateTime selectedDateTime = DateTime(
+        endingTime.year,
+        endingTime.month,
+        endingTime.day,
+        hour,
+        selectedMinute,
+      );
       await fastingProvider.setEndTime(selectedDateTime);
     }
     _onPopup();
@@ -216,7 +190,7 @@ class CustomTimePicker extends StatefulWidget {
       required this.onHourChange,
       required this.onMinuteChange,
       required this.onPeriodChange,
-      required this.isDarkTheme
+      required this.isDarkTheme,
       });
   final Function(int hour) onHourChange;
   final Function(int hour) onMinuteChange;
@@ -236,15 +210,19 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
   final List<String> minutes = List.generate(60, (index) => index.toString().padLeft(2, '0'));
   final List<String> periods = ["AM", "PM"];
 
-  int selectedHour = 11;
-  int selectedMinute = 37;
-  String selectedPeriod = "AM";
+  late int selectedHour;
+  late int selectedMinute;
+  late String selectedPeriod;
 
   @override
   void initState() {
     super.initState();
     int middleHour = (loopMultiplier ~/ 2) * hours.length;
     int middleMinute = (loopMultiplier ~/ 2) * minutes.length;
+    DateTime now = DateTime.now();
+    selectedHour = now.hour;
+    selectedMinute = now.minute;
+    selectedPeriod = now.hour >= 12 ?  'PM' : 'AM';
 
     _hourController = FixedExtentScrollController(initialItem: middleHour + selectedHour - 1);
     _minuteController = FixedExtentScrollController(initialItem: middleMinute + selectedMinute);

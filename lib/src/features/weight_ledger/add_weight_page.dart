@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:quest_health_ledger/src/features/weight_ledger/congrats_page.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
 import 'package:quest_health_ledger/src/providers/weight_provider.dart';
 import 'package:quest_health_ledger/src/res/app_colors.dart';
@@ -179,13 +178,13 @@ class _AddWeightPageState extends State<AddWeightPage> {
   }
 
   void _onSaveTap(){
-    final weightProvider = Provider.of<WeightProvider>(context,listen: false);
     if(_weightController.text.trim().isNotEmpty && _selectedDateTime != null){
       int weight = int.parse(_weightController.text.trim());
       DateTime dateTime = DateTime.now();
       context.read<WeightProvider>().addWeightToConsumption(weight, dateTime);
     }
-    if(weightProvider.totalWeightConsumed < weightProvider.weightGoal){
+    Navigator.of(context).pop();
+   /* if(weightProvider.totalWeightConsumed < weightProvider.weightGoal){
       Navigator.pushReplacement(
         context,
         PageRouteBuilder(
@@ -199,6 +198,6 @@ class _AddWeightPageState extends State<AddWeightPage> {
       );
     }else{
       Navigator.of(context).pop();
-    }
+    }*/
   }
 }

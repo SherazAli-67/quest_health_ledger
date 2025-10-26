@@ -3,14 +3,14 @@ class FoodsModel {
   final String foodName;
   final int caloriesCount;
   final DateTime createdAt;
-  final int countUnit;
+  final double countUnit;
 
   FoodsModel({
     required this.foodID,
     required this.foodName,
     required this.caloriesCount,
     required this.createdAt,
-    this.countUnit = 1,
+    this.countUnit = 1.0,
   });
 
   // Convert a FoodsModel object to a JSON map

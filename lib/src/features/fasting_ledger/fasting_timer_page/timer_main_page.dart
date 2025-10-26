@@ -14,7 +14,6 @@ import 'dart:math';
 
 import '../../../providers/theme_service_provider.dart';
 import '../../../widgets/delete_entry_page.dart';
-import '../../weight_ledger/congrats_page.dart';
 import 'elapsed_time_widget.dart';
 import 'fasting_time_widget.dart';
 import 'start_end_time_page.dart';
@@ -64,15 +63,7 @@ class _TimerMainPageState extends State<TimerMainPage> with TickerProviderStateM
     final primaryBgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     final textIconColor = isDarkTheme ? Colors.white : Colors.black;
 
-    FastModel? currentFast;
-    List<FastModel> fastingList = fastingProvider.fastingLedgerList.where((fast) => fast.status == 'running',).toList();
-    if (fastingList.isNotEmpty) {
-      currentFast = fastingList.first;
-      startTimer(currentFast);
-    }
-
-    //Starting Time: 2025-03-06T16:18:31.718520, Ending Time: 2025-03-07T04:18:31.718520
-    // debugPrint("Starting Time: ${fastingProvider.startingTime?.toIso8601String()}, Ending Time: ${fastingProvider.endingTime?.toIso8601String()}");
+    FastModel? currentFast = _getCurrentFast(fastingProvider);
     return Column(
       children: [
         Expanded(
@@ -125,16 +116,6 @@ class _TimerMainPageState extends State<TimerMainPage> with TickerProviderStateM
     );
   }
 
- /* void _toggleCard() {
-    if (showElapsedTime) {
-      _controller.forward();
-    } else {
-      _controller.reverse();
-    }
-    fastingProvider.toggleRemainingWidget();
-    setState(() => showElapsedTime = !showElapsedTime);
-  }*/
-
   void _toggleCard() {
     final pageProvider = Provider.of<FastingProvider>(context, listen: false);
 
@@ -155,35 +136,19 @@ class _TimerMainPageState extends State<TimerMainPage> with TickerProviderStateM
       // If fasting period is defined, check completion
       if (fastingProvider.startingTime != null && fastingProvider.endingTime != null) {
         if (now.isAfter(fastingProvider.endingTime!)) {
-          fastTimeCompleted(currentFast);
-          timer.cancel(); // Stop the timer after fasting ends
+       /*   fastTimeCompleted(currentFast);
+          timer.cancel(); // Stop the timer after fasting ends*/
         }
       }
       // If no ending time is provided, check remaining duration
       else if (currentFast.remainingTime <= Duration.zero) {
-        fastTimeCompleted(currentFast);
-        timer.cancel(); // Stop the timer after fasting is completed
+        /*fastTimeCompleted(currentFast);*/
+        /*timer.cancel(); // Stop the timer after fasting is completed*/
       }
 
       if (mounted) setState(() {}); // Update UI only if the widget is mounted
     });
   }
- /* void startTimer(FastModel currentFast) {
-    timer?.cancel();
-    timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if(fastingProvider.startingTime != null && fastingProvider.endingTime != null){
-        DateTime now = DateTime.now();
-        if(now.isAfter(fastingProvider.endingTime!)){
-          endFast(currentFast);
-        }
-      }else{
-        if (currentFast.remainingTime.inMinutes <= 0) {
-          fastTimeCompleted(currentFast);
-        }
-      }
-      setState(() {});
-    });
-  }*/
 
   Future<void> fastTimeCompleted(FastModel currentFast) async {
     final endedFast = FastModel(
@@ -198,17 +163,7 @@ class _TimerMainPageState extends State<TimerMainPage> with TickerProviderStateM
     fastingProvider.resetStartAndEndTime();
 
     setState(()=> timer?.cancel());
-    Navigator.push(
-      context,
-      PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 500),
-        reverseTransitionDuration: const Duration(milliseconds: 500),
-        pageBuilder: (context, animation, secondaryAnimation) => FadeTransition(
-          opacity: animation,
-          child: const CongratsPage(),
-        ),
-      ),
-    );
+
   }
 
   Widget _buildStartEndTimeCard(FastModel? currentFast, Color textIconColor, Color primaryBgColor) {
@@ -270,9 +225,6 @@ class _TimerMainPageState extends State<TimerMainPage> with TickerProviderStateM
     if (currentFast == null) return const SizedBox();
     DateTime startDateTime = fastingProvider.startingTime ?? currentFast.startDateTime;
     DateTime endDateTime = fastingProvider.endingTime ?? currentFast.endDateTime;
-
-    //Start Time: 2025-03-06T16:18:31.718520, EndTime: 2025-03-07T04:18:31.718520
-    // debugPrint("Start Time: ${fastingProvider.startingTime?.toIso8601String()}, EndTime: ${fastingProvider.endingTime?.toIso8601String()}");
     return Row(
       children: [
         _buildTimeSection("Start Time", true, textIconColor, startDateTime),
@@ -409,13 +361,14 @@ class _TimerMainPageState extends State<TimerMainPage> with TickerProviderStateM
     );
   }
 
-  void onStartAndEndTimeTap({required bool comingForStart}) {
+  void onStartAndEndTimeTap({required bool comingForStart,}) {
     Navigator.push(
       context,
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 600),
         reverseTransitionDuration: const Duration(milliseconds: 600),
-        pageBuilder: (context, animation, secondaryAnimation) => StartEndTimePage(comingForStartTime: comingForStart),
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            StartEndTimePage(comingForStartTime: comingForStart,),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return SlideTransition(
             position: Tween<Offset>(
@@ -430,5 +383,16 @@ class _TimerMainPageState extends State<TimerMainPage> with TickerProviderStateM
         },
       ),
     );
+  }
+
+  FastModel? _getCurrentFast(FastingProvider fastingProvider) {
+    FastModel? currentFast;
+    List<FastModel> fastingList = fastingProvider.fastingLedgerList.where((fast) => fast.status == 'running',).toList();
+    if (fastingList.isNotEmpty) {
+      currentFast = fastingList.first;
+      startTimer(currentFast);
+    }
+    
+    return currentFast;
   }
 }

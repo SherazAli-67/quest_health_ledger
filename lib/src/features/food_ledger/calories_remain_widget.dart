@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:quest_health_ledger/src/helpers/formating_helper.dart';
 import 'package:quest_health_ledger/src/models/foods_model.dart';
 import 'package:quest_health_ledger/src/providers/foods_provider.dart';
 import 'package:quest_health_ledger/src/providers/theme_service_provider.dart';
@@ -19,14 +20,17 @@ class CaloriesRemainWidget extends StatelessWidget{
     Color bgColor = isDarkTheme ? AppColors.primaryBgColor : AppColors.primaryBgColorWhite;
     Size size = MediaQuery.of(context).size;
     return Consumer<FoodsProvider>(builder: (ctx, foodLedger, _){
-      int? limit = foodLedger.caloriesLimit;
+      double? limit = foodLedger.caloriesLimit;
       List<FoodsModel> foodsConsumed = foodLedger.foodsConsumed;
-      int caloriesCount = 0;
+      double caloriesCount = 0;
 
       for (var food in foodsConsumed) {
-        caloriesCount+= food.countUnit * food.caloriesCount;
+        DateTime now = DateTime.now();
+        if(food.createdAt.year == now.year && food.createdAt.month == now.month && food.createdAt.day == now.day){
+          caloriesCount+= food.countUnit * food.caloriesCount;
+        }
       }
-      int remainingCalories = limit - caloriesCount;
+      double remainingCalories = limit - caloriesCount;
       return Container(
         width: double.infinity,
         height: size.height*0.15,
@@ -47,7 +51,15 @@ class CaloriesRemainWidget extends StatelessWidget{
                 ),
               ),
             ),
-            Text(remainingCalories < 0 ? "${remainingCalories.abs()} Calories Over" : "$remainingCalories Calories Remain", style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600, ),),
+            Text(
+              remainingCalories < 0
+                  ? "${FormatingHelper.formatDouble(remainingCalories)} Calories Over"
+                  : "${FormatingHelper.formatDouble(remainingCalories)} Calories Remain",
+              style: const TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             const SizedBox(height: 10,),
             CalorieProgressBar(
               currentCalories: caloriesCount,

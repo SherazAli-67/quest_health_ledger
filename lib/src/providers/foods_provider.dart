@@ -11,7 +11,7 @@ class FoodsProvider extends ChangeNotifier{
 
 
   bool _areFoodsInitialized = false;
-  int _caloriesLimit = 2000;
+  double _caloriesLimit = 2000;
   List<FoodsModel> _myFoods = [];
   List<FoodsModel> get myFoods => _myFoods;
 
@@ -21,11 +21,11 @@ class FoodsProvider extends ChangeNotifier{
      return _foodsConsumed;
   }
 
-  int get caloriesLimit => _caloriesLimit;
+  double get caloriesLimit => _caloriesLimit;
   bool get areFoodsInitialized => _areFoodsInitialized;
 
-  int get totalFoodConsumed {
-    int totalWeightConsumed = 0;
+  double get totalFoodConsumed {
+    double totalWeightConsumed = 0;
     for (var food in _foodsConsumed) {
       totalWeightConsumed += food.caloriesCount * food.countUnit;
     }
@@ -80,15 +80,15 @@ class FoodsProvider extends ChangeNotifier{
 
   void _initCaloriesLimit() async{
     final prefs = await SharedPreferences.getInstance();
-    _caloriesLimit = prefs.getInt(_caloriesLimitKey) ?? 2000;
+    _caloriesLimit = prefs.getDouble(_caloriesLimitKey) ?? 2000;
     notifyListeners();
   }
 
-  Future<void> setCaloriesLimit({required int limit})async{
+  Future<void> setCaloriesLimit({required double limit})async{
     _caloriesLimit = limit;
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_caloriesLimitKey, limit);
+    await prefs.setDouble(_caloriesLimitKey, limit);
   }
 
   Future<void> addFoodToConsumption(FoodsModel food) async {
